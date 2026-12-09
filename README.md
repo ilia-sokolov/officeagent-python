@@ -1,5 +1,10 @@
 # officeagent
 
+[![PyPI](https://img.shields.io/pypi/v/officeagent)](https://pypi.org/project/officeagent/)
+[![Python](https://img.shields.io/pypi/pyversions/officeagent)](https://pypi.org/project/officeagent/)
+[![ci](https://github.com/ilia-sokolov/officeagent-python/actions/workflows/ci.yml/badge.svg)](https://github.com/ilia-sokolov/officeagent-python/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Edit existing Word, PowerPoint and Excel files from Python with one API: preview every change,
 apply it safely, and get a verified result.
 
@@ -7,21 +12,78 @@ apply it safely, and get a verified result.
 pip install officeagent
 ```
 
-No .NET and no Office are needed. The work is done by the OfficeAgent engine, a self-contained
-executable that pip installs from the `officeagent-engine` wheel for your platform (Windows,
-Linux and macOS, x64 and Arm64).
+Start from the documents your organisation already has: a Word template, a deck on the company
+master, a financial model. officeagent changes only what you ask for, shows every change before
+it writes, and keeps the styles, numbering, comments, tracked changes, charts and formulas that
+were already there. No .NET and no Office are needed.
+
+## What it does
+
+- **Fill your company's Word templates**, one file or a whole batch: content controls,
+  bookmarks and repeating table rows. A batch is checked before anything is written and is all
+  or nothing.
+- **Revise contracts and reports with tracked changes and comments** under a named author, so
+  reviewers accept or reject each edit in Word.
+- **Update PowerPoint decks on their own template**: fill named shapes and tables and replace
+  the data of native charts, which keep their type, colours and layout.
+- **Change Excel inputs and formulas** without losing cell styles; the workbook recalculates
+  when it is opened.
+- **Preview before writing**: every edit reports what it would change, and an edit a format
+  cannot make is refused before anything changes.
+- **Save safely**: a save refuses a file that changed since it was opened, never leaves a half
+  written file, and an interrupted save can be settled afterwards.
+- **Refresh reports and compare drafts**: update a Word or PowerPoint report from a workbook,
+  and compare or merge Word documents.
+- **Command line**: an `officeagent` command with JSON output and exit codes, for scripts and
+  for AI agents that run shell commands.
+
+It runs on Windows, macOS and Linux, x64 and Arm64. pip installs the OfficeAgent engine, a
+self-contained executable, from the `officeagent-engine` wheel for your platform.
+
+## Quick start
+
+Fill a Word template whose content controls or bookmarks are named fields:
 
 ```python
 import officeagent
 
-with officeagent.open("contract.docx", track_changes=True, author="Legal bot") as doc:
-    doc.replace("within thirty days", "within forty-five days")
-    report = doc.preview()          # what would change; nothing is changed yet
-    doc.save()                      # refused if contract.docx changed since it was opened
+with officeagent.open("quote-template.docx") as doc:
+    print([slot["tag"] for slot in doc.slots])   # ['CustomerName', ...]
+    doc.fill("CustomerName", "Northwind Traders")
+    doc.save_as("northwind-quote.docx")
 ```
 
-The edit is a tracked change by "Legal bot". Comments, styles, numbering and the rest of the
-document are kept.
+Review a contract with tracked changes and a comment, and check the changes before saving:
+
+```python
+with officeagent.open("supplier-agreement.docx", track_changes=True, author="Legal review") as doc:
+    doc.replace("capped at the fees paid", "capped at twice the fees paid")
+    doc.comment("total liability", "Agreed with the supplier on the 3 March call")
+    for change in doc.preview()["changes"]:      # nothing is written yet
+        print(change["verb"], change["before"], "->", change["after"])
+    doc.save()                                   # refused if the file changed since it was opened
+```
+
+Each edit is matched against the document as it was opened, so a later edit in the same batch
+cannot target text an earlier one adds. The replacement is a tracked change by "Legal review";
+the existing comments, styles and numbering are kept.
+
+## When to use it
+
+Use officeagent when the file already exists and must come back intact: someone else's
+template, a contract under review, a deck on the corporate master, a model with formulas. It is
+built for code and AI agents that edit real business documents and have to show what they will
+change before they change it.
+
+## From an AI agent
+
+An agent that writes and runs Python can call the library directly: read the document's
+fields and text, stage edits, show the user what `preview()` reports, then save. Errors are
+typed and say what to fix, for example the exact text that was not found, so the agent can
+correct its next call instead of guessing. Agents that only run shell commands can use the
+`officeagent` command with `--json`. If your agent host speaks MCP, use the
+[OfficeAgent MCP server](https://github.com/ilia-sokolov/OfficeAgent.NET) (`uvx officeagent-mcp --stdio`)
+instead; it runs on the same engine.
 
 ## Each format
 
@@ -123,7 +185,7 @@ Every exception derives from `OfficeAgentError` and carries the engine's wire co
 Installing the package also installs an `officeagent` command (or run `python -m officeagent`):
 
 ```bash
-officeagent replace contract.docx "30 days" "45 days" --all --track -o contract-v2.docx
+officeagent replace agreement.docx "twelve months" "twenty-four months" --all --track -o agreement-v2.docx
 officeagent fill letter.dotx --set ClientName="Northwind" -o letter.docx
 officeagent preview deck.pptx plan.json
 ```
