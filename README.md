@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/officeagent)](https://pypi.org/project/officeagent/)
 [![ci](https://github.com/ilia-sokolov/officeagent-python/actions/workflows/ci.yml/badge.svg)](https://github.com/ilia-sokolov/officeagent-python/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
 
 Edit existing Word, PowerPoint and Excel files from Python with one API: preview every change,
 apply it safely, and get a verified result.
@@ -16,6 +17,10 @@ Start from the documents your organisation already has: a Word template, a deck 
 master, a financial model. officeagent changes only what you ask for, shows every change before
 it writes, and keeps the styles, numbering, comments, tracked changes, charts and formulas that
 were already there. No .NET and no Office are needed.
+
+Try it in your browser first: the [fill-your-template notebook](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb) opens in Google Colab,
+lets you upload your own Word or PowerPoint template, shows its fields, fills them and gives you
+the file back.
 
 ## What it does
 
