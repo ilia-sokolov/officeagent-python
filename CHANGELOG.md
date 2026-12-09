@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-09
 
 First release. Library contract 0.1.0; needs `officeagent-engine` 1.4.0 or later within 1.x.
 
