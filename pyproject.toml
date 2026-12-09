@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "officeagent"
+version = "0.1.0"
+description = "Edit existing Word, PowerPoint and Excel files from Python with one API: preview every change, apply it safely, and get a verified result."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ilia Sokolov" }]
+requires-python = ">=3.10"
+# Any engine of contract major 0 with this package's contract minor. The client checks the
+# engine's contract version at start and names the versions it needs if they differ.
+dependencies = ["officeagent-engine>=1.4.0,<2"]
+keywords = ["docx", "pptx", "xlsx", "word", "powerpoint", "excel", "office", "tracked-changes", "templates", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Office Suites",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+officeagent = "officeagent._cli:run"
+
+[project.urls]
+Homepage = "https://github.com/ilia-sokolov/officeagent-python"
+Engine = "https://github.com/ilia-sokolov/OfficeAgent.NET"
+Issues = "https://github.com/ilia-sokolov/officeagent-python/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+officeagent = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

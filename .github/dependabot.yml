@@ -1,0 +1,13 @@
+# Keeps the hash-pinned GitHub Actions current with weekly grouped pull requests. The package's
+# one runtime dependency, officeagent-engine, is a deliberate range tied to the library contract
+# (see CONTRIBUTING), so it is not updated automatically.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

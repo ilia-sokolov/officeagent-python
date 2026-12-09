@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/ilia-sokolov/officeagent-python/security/advisories/new
+    about: Do not open a public issue for a suspected vulnerability. See SECURITY.md.
+  - name: Ask a question
+    url: https://github.com/ilia-sokolov/officeagent-python/discussions/categories/q-a
+    about: How do I...? Questions about using officeagent go to Discussions, where answers stay findable.
+  - name: Propose or discuss an idea
+    url: https://github.com/ilia-sokolov/officeagent-python/discussions/categories/ideas
+    about: Talk through a design before it becomes an issue.
+  - name: The engine (OfficeAgent.NET)
+    url: https://github.com/ilia-sokolov/OfficeAgent.NET/issues
+    about: A document read, validated or written wrongly, whatever the language, is usually an engine issue.

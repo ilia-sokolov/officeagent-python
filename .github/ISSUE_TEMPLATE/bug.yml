@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a defect in the officeagent Python library.
+labels: [bug, python]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: officeagent and officeagent-engine versions
+      description: The output of `pip show officeagent officeagent-engine`, or just the two version numbers.
+      placeholder: "officeagent 0.1.0, officeagent-engine 1.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Document format
+      options:
+        - Word (.docx, .dotx)
+        - PowerPoint (.pptx, .potx)
+        - Excel (.xlsx, .xltx)
+        - Several / not format-specific
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What did you expect, what happened instead, and the smallest code and synthetic document that show it. Include the exception and its `code`.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS and architecture:
+        - Python version:
+        - Installed with (pip, uv, poetry...):

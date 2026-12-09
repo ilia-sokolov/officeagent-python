@@ -1,0 +1,106 @@
+name: publish
+
+# Publishes officeagent to PyPI when a GitHub release is published. The tag must be v<version>
+# with the version in pyproject.toml. The sdist and wheel are built once, tested on Ubuntu,
+# Windows and macOS against officeagent-engine from PyPI, and uploaded through PyPI trusted
+# publishing with its attestations. The upload waits for the pypi environment's approval.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Upload to PyPI after the tests pass. Leave off to build and test only.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+
+      - name: Check the tag names the package version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "$TAG" != "v$version" ]; then
+            echo "release tag $TAG does not match pyproject.toml version $version" >&2
+            exit 1
+          fi
+
+      - name: Check the generated contract module is current
+        run: python scripts/generate_contract.py --check
+
+      - name: Build the sdist and wheel
+        run: |
+          python -m pip install build
+          python -m build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 30
+
+  test:
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      # The built wheel with its engine from PyPI, as a user installs it. The tests run from a
+      # copy so they import the installed package, not the checkout.
+      - name: Install the wheel and run the tests
+        shell: bash
+        run: |
+          python -m pip install dist/*.whl pytest
+          python -m pip check
+          cp -r tests "$RUNNER_TEMP/tests"
+          cd "$RUNNER_TEMP/tests"
+          python -m pytest -ra -p no:cacheprovider .
+
+  publish:
+    needs: test
+    if: ${{ github.event_name == 'release' || inputs.publish }}
+    runs-on: ubuntu-latest
+    environment: pypi     # matches the PyPI trusted publisher; enables approval gating
+    permissions:
+      id-token: write     # PyPI trusted publishing and its attestations
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist
