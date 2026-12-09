@@ -10,12 +10,20 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    # The name stays "test (<os>, <python>)" so the ruleset's required checks keep matching.
+    name: test (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.runner || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ['3.10', '3.13']
+        include:
+          # On macos-latest (macOS 26) this job was cancelled without a runner four times
+          # on 2026-12-09, so it runs on a fixed image.
+          - os: macos-latest
+            python: '3.10'
+            runner: macos-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
