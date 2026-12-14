@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "officeagent"
 version = "0.1.0"
-description = "Edit existing Word, PowerPoint and Excel files from Python with one API: preview every change, apply it safely, and get a verified result."
+description = "Edit existing Word, PowerPoint and Excel files from Python: tracked changes, comments, templates, tables and charts, previewed before anything is saved."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -14,7 +14,8 @@ requires-python = ">=3.10"
 # Any engine of contract major 0 with this package's contract minor. The client checks the
 # engine's contract version at start and names the versions it needs if they differ.
 dependencies = ["officeagent-engine>=1.4.0,<2"]
-keywords = ["docx", "pptx", "xlsx", "word", "powerpoint", "excel", "office", "tracked-changes", "templates", "agents"]
+keywords = ["docx", "pptx", "xlsx", "word", "powerpoint", "excel", "office", "tracked-changes", "redline",
+            "comments", "templates", "mail-merge", "python-docx", "llm", "agents", "mcp", "langchain"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -26,7 +27,9 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
     "Topic :: Office/Business :: Office Suites",
+    "Topic :: Text Processing :: Markup",
     "Typing :: Typed",
 ]
 
@@ -35,6 +38,8 @@ officeagent = "officeagent._cli:run"
 
 [project.urls]
 Homepage = "https://github.com/ilia-sokolov/officeagent-python"
+Documentation = "https://github.com/ilia-sokolov/officeagent-python/tree/main/docs"
+Changelog = "https://github.com/ilia-sokolov/officeagent-python/blob/main/CHANGELOG.md"
 Engine = "https://github.com/ilia-sokolov/OfficeAgent.NET"
 Issues = "https://github.com/ilia-sokolov/officeagent-python/issues"
 

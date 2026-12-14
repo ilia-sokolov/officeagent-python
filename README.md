@@ -73,6 +73,18 @@ Each edit is matched against the document as it was opened, so a later edit in t
 cannot target text an earlier one adds. The replacement is a tracked change by "Legal review";
 the existing comments, styles and numbering are kept.
 
+## Guides
+
+Step-by-step examples, each runnable as it is against a sample file:
+
+- [Tracked changes in Word](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/word-tracked-changes.md): revise a contract as a redline,
+  comment and reply, and turn two plain drafts into tracked changes.
+- [Fill a Word template](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/word-templates.md): one document, or a batch from a CSV file.
+- [Update a PowerPoint deck](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/powerpoint.md): named shapes, text and chart data.
+- [Update an Excel workbook](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/excel.md): inputs and formulas, keeping the formatting.
+- [LangChain agent with approval](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/langchain.md): a person sees the preview of every change
+  before it is saved.
+
 ## When to use it
 
 Use officeagent when the file already exists and must come back intact: someone else's
@@ -85,7 +97,8 @@ change before they change it.
 An agent that writes and runs Python can call the library directly: read the document's
 fields and text, stage edits, show the user what `preview()` reports, then save. Errors are
 typed and say what to fix, for example the exact text that was not found, so the agent can
-correct its next call instead of guessing. Agents that only run shell commands can use the
+correct its next call instead of guessing. The [LangChain guide](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/langchain.md) shows the pattern with a human approval step.
+Agents that only run shell commands can use the
 `officeagent` command with `--json`. If your agent host speaks MCP, use the
 [OfficeAgent MCP server](https://github.com/ilia-sokolov/OfficeAgent.NET) (`uvx officeagent-mcp --stdio`)
 instead; it runs on the same engine.

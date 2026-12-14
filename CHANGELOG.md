@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Guides under `docs/` for tracked changes, Word templates, PowerPoint, Excel and a LangChain
+  agent with human approval, each with a sample file; CI runs every example in them.
+- The package description, keywords and links on PyPI now name tracked changes, comments and
+  templates, and link the guides and this changelog.
+
 ## 0.1.0 — 2026-12-09
 
 First release. Library contract 0.1.0; needs `officeagent-engine` 1.4.0 or later within 1.x.
