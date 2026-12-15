@@ -4,7 +4,7 @@ Edit existing Word, PowerPoint and Excel files. Create a Word redline that revie
 or reject, generate quotes from CSV rows or update the data behind a PowerPoint chart.
 Preview your edits before saving a copy.
 
-[Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
+[Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
 
 ## Try a Word redline
 

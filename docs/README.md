@@ -7,6 +7,8 @@ about liability. With OfficeAgent, you can change the payment period and add a q
 
 [Run the first example](recipes/tracked-changes.md) · [Open the result in Word](outputs/reviewed.docx)
 
+For C#, the CLI and MCP setup, visit the [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/).
+
 ## Start with your task
 
 | What you need | Follow the full example | Inspect the files |
