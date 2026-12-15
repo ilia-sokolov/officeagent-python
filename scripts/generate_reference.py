@@ -27,6 +27,7 @@ def members(node, prefix):
         yield f"### `{name}`"
         if not any(ast.unparse(d) == "property" for d in method.decorator_list):
             args = ast.unparse(method.args).removeprefix("self, ").removeprefix("self")
+            args = args.replace("=STARTUP_TIMEOUT", f"={officeagent._engine.STARTUP_TIMEOUT}")
             result = f" -> {ast.unparse(method.returns)}" if method.returns and name != prefix else ""
             yield f"```text\n{name}({args}){result}\n```"
         else:
@@ -49,6 +50,7 @@ def api():
            "A document has `path`, `format`, `name` and `sha256`. Use `help(officeagent.Document)` offline.")
     yield "## Shared client functions"
     yield from members(module("__init__.py"), "officeagent")
+    yield from members(module("_client.py"), "officeagent")
     for cls in module("_client.py").body:
         if isinstance(cls, ast.ClassDef):
             yield f"## {cls.name}"
@@ -106,6 +108,10 @@ def operations(client):
 def index():
     yield "# OfficeAgent for Python"
     yield "> Local Python library for editing existing DOCX, PPTX and XLSX files. Install with pip install officeagent."
+    yield "## Downloadable Markdown"
+    yield ("- [Agent instructions](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/agents.md)\n"
+           "- [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)\n"
+           "- [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)")
     yield "## Guides and recipes"
     for path in sorted(DOCS.rglob("*.md"), key=lambda p: p.as_posix().lower()):
         title = path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")

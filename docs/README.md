@@ -29,7 +29,7 @@ Only the LangChain and OpenAI examples call a model. Run each guide in a fresh d
 The download steps use public files and can replace same-named inputs.
 
 Prefer a browser? [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb).
-Use the sample if the document must stay on your machine.
+Colab runs remotely. Use the public sample there, or run Python locally for private files.
 
 ## Explore the library
 

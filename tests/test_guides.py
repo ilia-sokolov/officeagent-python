@@ -179,3 +179,18 @@ def test_comparison_refuses_incomplete_input(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="unsupported-existing-revisions"):
         exec(code, {})
     assert not Path("agreement-redline.docx").exists()
+
+
+def test_stale_comparison_cannot_be_applied_to_changed_copy(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    for name in ("agreement-ours.docx", "agreement-theirs.docx"):
+        shutil.copy(DOCS / "outputs" / name, name)
+    prior = officeagent.compare("agreement-ours.docx", "agreement-theirs.docx")
+    assert prior["isComplete"] and prior["plan"]
+    with officeagent.open("agreement-ours.docx") as doc:
+        doc.replace("thirty days", "ninety days").save()
+    monkeypatch.setattr(officeagent, "compare", lambda *_: prior)
+    code, = BLOCK.findall((DOCS / "recipes/compare-docx.md").read_text(encoding="utf-8"))
+    with pytest.raises(ValueError, match="Compare the current original again"):
+        exec(code, {})
+    assert not Path("agreement-redline.docx").exists()

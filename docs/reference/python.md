@@ -62,6 +62,18 @@ officeagent.merge(sources: Any, output: PathLike, **options: Any) -> dict
 
 Preview and join compatible Word sources in order. An existing output requires overwrite=True.
 
+### `officeagent.reconcile`
+
+```text
+officeagent.reconcile(error: WriteOutcomeUnknownError) -> str
+```
+
+Settles an unknown write by hashing the destination.
+
+Returns `"committed"` when the file holds the new content, `"not_written"` when it still
+holds what was there before (or is still absent), and `"changed"` when it holds neither:
+something else wrote it meanwhile, so look before doing anything.
+
 ## Client
 
 One engine process and the documents opened through it.
@@ -72,7 +84,7 @@ shared, but they do not run in parallel: for parallel work use one client per th
 ### `Client`
 
 ```text
-Client(executable: Optional[PathLike]=None, *, startup_timeout: float=STARTUP_TIMEOUT)
+Client(executable: Optional[PathLike]=None, *, startup_timeout: float=60.0)
 ```
 
 One engine process and the documents opened through it.

@@ -93,8 +93,7 @@ An edit a format does not support is refused with a `ValidationError` before any
 - `save()` refuses with `VersionConflictError` if the current file changed on disk since opening or saving,
   and leaves that file as it is. Reopen it and review the edits again.
 - `save_as(path)` refuses with `AlreadyExistsError` if `path` exists, unless `overwrite=True`.
-- A file is never left half written: the engine writes a temporary file beside it and renames
-  it into place.
+- The engine writes a temporary file beside the destination and renames it into place.
 - If the engine stops during a save (killed, or the machine went down), the call raises
   `WriteOutcomeUnknownError`. `officeagent.reconcile(error)` hashes the file and returns
   `"committed"`, `"not_written"` or `"changed"` (something else wrote it meanwhile).

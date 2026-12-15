@@ -2,6 +2,12 @@
 
 > Local Python library for editing existing DOCX, PPTX and XLSX files. Install with pip install officeagent.
 
+## Downloadable Markdown
+
+- [Agent instructions](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/agents.md)
+- [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)
+- [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)
+
 ## Guides and recipes
 
 - [Use OfficeAgent from a Python coding agent](https://ilia-sokolov.github.io/officeagent-python/agents/)

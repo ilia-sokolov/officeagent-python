@@ -188,11 +188,13 @@ To try it with the sample, first make a clean copy with every earlier change acc
 ```python
 with officeagent.open("services-agreement.docx") as doc:
     doc.add({"op": "revision", "target": {"kind": "revision", "path": "all"}, "action": "Accept"})
+    print(checked_preview(doc)["changes"])
     doc.save_as("agreement-ours.docx")
 
 with officeagent.open("agreement-ours.docx") as doc:
     doc.replace("twelve months unless", "twenty-four months unless")
     doc.replace("Northwind Traders Ltd", "Northwind Traders Group plc")
+    print(checked_preview(doc)["changes"])
     doc.save_as("agreement-theirs.docx")
 ```
 
