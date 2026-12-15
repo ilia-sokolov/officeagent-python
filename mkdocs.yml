@@ -31,6 +31,7 @@ markdown_extensions:
       permalink: true
 nav:
   - Get started: README.md
+  - OfficeAgent hub: https://ilia-sokolov.github.io/OfficeAgent.NET/
   - Choosing a library: choosing.md
   - Coding agents: agents.md
   - Walkthroughs:
