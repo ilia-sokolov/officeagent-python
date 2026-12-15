@@ -112,6 +112,11 @@ def index():
     yield ("- [Agent instructions](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/agents.md)\n"
            "- [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)\n"
            "- [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)")
+    yield "## Installable agent skills"
+    for path in sorted((DOCS.parent / "skills").glob("*/SKILL.md")):
+        name = path.parent.name
+        title = next(line[2:] for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("# "))
+        yield f"- [{title}](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/{name}/SKILL.md)"
     yield "## Guides and recipes"
     for path in sorted(DOCS.rglob("*.md"), key=lambda p: p.as_posix().lower()):
         title = path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")

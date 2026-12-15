@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel cell edits"
+  short_description: "Update Excel inputs and formulas in an existing XLSX"
+  default_prompt: "Use $xlsx-cell-edit to update these Excel inputs and check which formulas still need recalculation."

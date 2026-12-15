@@ -61,6 +61,12 @@ Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name
 
 ## Working with an agent
 
+Install a [task skill](https://ilia-sokolov.github.io/officeagent-python/skills/) for Word tracked changes, Word templates, Excel cells or PowerPoint charts. Each includes a preview script, sample input and expected output. For example, from a project with Node.js available, run
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes --project
+```
+
 A coding agent can use the same Python directly. Give it a file, an exact change and a way to verify the result.
 
 > Use the Python package `officeagent` on services-agreement.docx. Change the payment term from thirty to

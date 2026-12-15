@@ -1,0 +1,9 @@
+{
+  "find": "thirty days",
+  "replace": "forty-five days",
+  "author": "Legal review",
+  "comment": {
+    "find": "each undisputed invoice",
+    "text": "Can we agree on 45 days?"
+  }
+}

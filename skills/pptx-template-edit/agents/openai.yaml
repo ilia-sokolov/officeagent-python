@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint template edits"
+  short_description: "Update named slide fields and native PowerPoint charts"
+  default_prompt: "Use $pptx-template-edit to fill the title and update the revenue chart in the supplied deck."
