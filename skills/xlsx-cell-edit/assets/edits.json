@@ -1,0 +1,14 @@
+{
+  "sheet": "Pricing",
+  "cells": {
+    "B2": {
+      "value": 15
+    },
+    "C6": {
+      "value": "Discount 10%"
+    },
+    "D6": {
+      "formula": "-ROUND(D5*0.1,2)"
+    }
+  }
+}

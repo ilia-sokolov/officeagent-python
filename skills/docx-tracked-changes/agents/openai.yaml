@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word tracked changes"
+  short_description: "Redline an existing DOCX and verify the revisions"
+  default_prompt: "Use $docx-tracked-changes to change the payment term in this agreement with tracked changes and preserve earlier reviews."

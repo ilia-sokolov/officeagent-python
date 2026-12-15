@@ -8,6 +8,16 @@
 - [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)
 - [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)
 
+## Installable agent skills
+
+- [Word template fill](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-template-fill/SKILL.md)
+
+- [Word tracked changes](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-tracked-changes/SKILL.md)
+
+- [PowerPoint template edits](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/pptx-template-edit/SKILL.md)
+
+- [Excel cell edits](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/xlsx-cell-edit/SKILL.md)
+
 ## Guides and recipes
 
 - [Use OfficeAgent from a Python coding agent](https://ilia-sokolov.github.io/officeagent-python/agents/)
@@ -49,6 +59,8 @@
 - [Operation dictionaries and results](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
 
 - [Python API for OfficeAgent](https://ilia-sokolov.github.io/officeagent-python/reference/python/)
+
+- [Install OfficeAgent skills for Python](https://ilia-sokolov.github.io/officeagent-python/skills/)
 
 - [Fill a Word template from Python](https://ilia-sokolov.github.io/officeagent-python/word-templates/)
 

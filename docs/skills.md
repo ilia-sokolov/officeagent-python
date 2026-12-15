@@ -1,0 +1,43 @@
+# Install OfficeAgent skills for Python
+
+Give a coding agent a reusable workflow for an existing file. Each skill works independently and includes a Python script, a JSON edit plan, a sample document and an example result. The scripts use local files and need no model key or MCP server.
+
+## Choose a task
+
+| Ask your agent | Skill and source | What to verify |
+| --- | --- | --- |
+| “Redline the payment term and keep the earlier comments.” | [docx-tracked-changes](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-tracked-changes) | Revision author, old and new wording, earlier review |
+| “Make a quote with two items from this Word template.” | [docx-template-fill](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-template-fill) | Customer fields, row count and remaining placeholders |
+| “Change the days to 15 and the discount to 10%.” | [xlsx-cell-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/xlsx-cell-edit) | Inputs, stored formulas and totals after Excel recalculates |
+| “Update the deck title and add Q4 to this chart.” | [pptx-template-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/pptx-template-edit) | Named shape, chart values, embedded workbook and slide layout |
+
+## Install for one project
+
+Run these commands from your project. Use a Python 3.10+ environment for the scripts and Node.js for the skills installer. Review the selected skill and choose the agent you use when prompted.
+
+```sh
+python -m pip install officeagent
+npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes --project
+```
+
+Replace the skill name with one from the table, or install all four for Codex and Claude Code together.
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes docx-template-fill xlsx-cell-edit pptx-template-edit --agent codex claude-code --project
+```
+
+Without Node.js, copy the complete skill folder from GitHub into your project's `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep the `scripts` and `assets` folders together. Start a fresh session in that project and check that the skill appears. You can also [use the Python API directly](agents.md).
+
+## Try a preview
+
+With the Word redline skill installed, ask the agent to try the fictional contract.
+
+> Use docx-tracked-changes with its sample agreement and edits.json. Preview the changes to the payment term. Show the previous interest rate revision and liability comment. Wait for approval before saving a new file in this project.
+
+The script returns a preview key. When saving is authorised, the agent repeats the command with `--save` and the key. A changed input, edit plan or destination requires another preview. The key detects changes and can be computed by anyone with the inputs. Enforce any required human approval in the host.
+
+The script compares the reopened file's hash with the save receipt. Verify the edits separately using the checklist in the skill. For a second agent, share the authorised file path, plan, outcome, and remaining checks. Keep sensitive document contents and previews inside the authorised environment.
+
+## Use your own files
+
+Choose a fresh output name and make a separate JSON plan in your workspace. The sample values, chart paths and cell addresses apply to the bundled files. Inspect your actual document before editing. If it is accessible only through a managed connection, use the [configured tools](https://ilia-sokolov.github.io/OfficeAgent.NET/agents/) for that connection.

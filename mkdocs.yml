@@ -34,6 +34,7 @@ nav:
   - OfficeAgent hub: https://ilia-sokolov.github.io/OfficeAgent.NET/
   - Choosing a library: choosing.md
   - Coding agents: agents.md
+  - Install agent skills: skills.md
   - Walkthroughs:
       - Track Word edits: word-tracked-changes.md
       - Generate quotes: word-templates.md

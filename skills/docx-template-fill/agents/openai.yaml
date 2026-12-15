@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word template fill"
+  short_description: "Fill Word content controls and repeating table rows"
+  default_prompt: "Use $docx-template-fill to fill this quote template with the supplied customer and line items."
