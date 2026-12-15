@@ -1,12 +1,9 @@
 # Update an Excel workbook from Python
 
-A pricing model, a forecast, a budget: the workbook has formulas, number formats, notes and
-layout that people rely on, and the job is to change a few inputs. openpyxl's documentation
-warns that it does not read everything in a workbook, so images and charts in an existing file
-can be lost when it saves, and pandas does not keep formatting at all.
+Sales changed the consulting days and discount. Update the inputs, revise the discount
+formula and leave a note for the next person who opens the model.
 
-This guide changes only the cells you name. Formulas, styles and everything else in the
-workbook stay as they were, and Excel recalculates the results when it opens the file.
+[Original workbook](samples/pricing-model.xlsx) · [Edited workbook before recalculation](outputs/pricing-model-v2.xlsx) · [Short recipe](recipes/excel-formulas.md)
 
 ```bash
 pip install officeagent
@@ -64,7 +61,10 @@ with officeagent.open("pricing-model.xlsx") as book:
     book.add({"op": "comment", "target": {"sheetId": 1, "address": "D6"},
               "text": "Discount approved by sales on 12 December.", "author": "Sales ops"})
 
-    for change in book.preview()["changes"]:       # nothing is written yet
+    report = book.preview()
+    if not report["isValid"]:
+        raise ValueError(report["errors"])
+    for change in report["changes"]:
         print(change["context"], "|", change["before"], "->", change["after"])
 
     book.save_as("pricing-model-v2.xlsx")
@@ -96,9 +96,11 @@ Opened in Excel, the saved workbook shows the new totals:
 | D6 `=-ROUND(D5*0.1,2)` | -1,275 | -1,985 |
 | D8 `=D5+D6+D7` | 18,870 | 21,438 |
 
-A program that reads the file without calculating, such as pandas or openpyxl with
-`data_only=True`, sees the results stored at the last calculation until Excel, or another
-calculating program, opens and saves the file.
+Immediately after saving, the cached result for D6 is empty. D2 and D8 still store their old
+values (11400 and 18870). A reader using `data_only=True` can therefore see both missing and
+stale data. Recalculate and save in Excel before reading totals or refreshing a report.
+For a pandas workflow, use your DataFrame to choose the new inputs, then write just those
+cells to a copy. Check D8 against 21438 after recalculation.
 
 ## Excel tables
 

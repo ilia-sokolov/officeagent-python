@@ -83,7 +83,7 @@ jobs:
         run: |
           python -m pip install dist/*.whl pytest
           python -m pip check
-          cp -r tests "$RUNNER_TEMP/tests"
+          cp -r tests docs README.md "$RUNNER_TEMP/"
           cd "$RUNNER_TEMP/tests"
           python -m pytest -ra -p no:cacheprovider .
 

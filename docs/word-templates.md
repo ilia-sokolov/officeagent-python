@@ -1,12 +1,12 @@
 # Fill a Word template from Python
 
-Most companies already have the Word template a document has to come out in: the quote, the
-offer letter, the statement of work. Rebuilding it in code loses the styles, numbering and
-layout someone spent time on, and text-replacement scripts break as soon as a placeholder is
-split across formatting runs.
+Your sales team already maintains a quote in Word. Keep their template and use Python to
+insert customer details and one table row per line item. Try one quote, then check an
+entire CSV batch before writing any files.
 
-This guide fills the template you already have, without changing anything but its fields: one
-document, then a batch from a CSV file, checked before anything is written.
+[Template](samples/quote-template.docx) · [CSV](samples/quotes.csv) · [Completed quote](outputs/quote-northwind.docx) · [Two-line quote](outputs/Q-2026-0143.docx)
+
+![Completed quotation with two line items](images/quote.png)
 
 ```bash
 pip install officeagent
@@ -51,25 +51,36 @@ table#0 ['Description', 'Quantity', 'UnitPrice']
 ## Fill one document
 
 ```python
-with officeagent.open("quote-template.docx") as doc:
-    doc.fill("QuoteNumber", "Q-2026-0142")
-    doc.fill("QuoteDate", "14 December 2026")
-    doc.fill("CustomerName", "Northwind Traders")
-    doc.fill("ValidUntil", "13 January 2027")
-    for change in doc.preview()["changes"]:
-        print(change["before"], "->", change["after"])
-    doc.save_as("quote-northwind.docx")
+def quotation(number, customer, lines):
+    return {
+        "outputName": f"{number}.docx",
+        "binding": {
+            "values": {
+                "QuoteNumber": number, "CustomerName": customer,
+                "QuoteDate": "14 December 2026", "ValidUntil": "13 January 2027",
+            },
+            "repeatingTables": [{
+                "tablePath": line_items["tablePath"],
+                "templateRowIndex": line_items["templateRowIndex"],
+                "records": lines,
+            }],
+        },
+    }
+
+item = quotation("Q-2026-0142", "Northwind Traders", [
+    {"Description": "Design workshop", "Quantity": "2", "UnitPrice": "950.00"}
+])
+item["outputName"] = "quote-northwind.docx"
+check = officeagent.preview_batch("quote-template.docx", [item])
+if not check["isValid"]:
+    raise ValueError(check["items"], check["diagnostics"])
+print(check["items"])
+officeagent.populate("quote-template.docx", [item], ".", token=check["token"])
 ```
 
-```text
-[Quote number] -> Q-2026-0142
-[Date] -> 14 December 2026
-[Customer name] -> Northwind Traders
-[Valid until] -> 13 January 2027
-```
-
-The template is only read; the filled copy is a new file. Each value takes the formatting of
-the field it replaces, and everything around the fields is left as it was.
+Open `quote-northwind.docx`. The sample row should now contain a design workshop, quantity 2
+and unit price 950.00. The terms below the table should still be there.
+For a [template with scalar fields only](recipes/content-controls.md), use `doc.fill`.
 
 ## Fill a batch from a CSV file
 
@@ -79,14 +90,7 @@ CSV file with one row per line item, grouped by quote number:
 ```python
 import csv
 
-with open("quotes.csv", "w", newline="") as file:
-    file.write(
-        "QuoteNumber,CustomerName,Description,Quantity,UnitPrice\n"
-        "Q-2026-0143,Contoso Ltd,Discovery workshop,2,\"1,800.00\"\n"
-        "Q-2026-0143,Contoso Ltd,Implementation (days),15,950.00\n"
-        "Q-2026-0144,Fabrikam Inc,Support (months),12,310.00\n"
-    )
-
+urlretrieve(SAMPLES + "quotes.csv", "quotes.csv")
 quotes = {}
 with open("quotes.csv", newline="") as file:
     for row in csv.DictReader(file):
@@ -94,22 +98,7 @@ with open("quotes.csv", newline="") as file:
         quote["lines"].append({key: row[key] for key in ("Description", "Quantity", "UnitPrice")})
 
 items = [
-    {
-        "outputName": f"{number}.docx",
-        "binding": {
-            "values": {
-                "QuoteNumber": number,
-                "QuoteDate": "14 December 2026",
-                "CustomerName": quote["customer"],
-                "ValidUntil": "13 January 2027",
-            },
-            "repeatingTables": [{
-                "tablePath": line_items["tablePath"],
-                "templateRowIndex": line_items["templateRowIndex"],
-                "records": quote["lines"],
-            }],
-        },
-    }
+    quotation(number, quote["customer"], quote["lines"])
     for number, quote in quotes.items()
 ]
 ```
@@ -121,6 +110,8 @@ token to `populate` makes it refuse if the template or the batch changed since t
 from pathlib import Path
 
 preview = officeagent.preview_batch("quote-template.docx", items)
+if not preview["isValid"]:
+    raise ValueError(preview["items"], preview["diagnostics"])
 print(preview["isValid"], [(item["outputName"], item["rowCount"]) for item in preview["items"]])
 
 Path("quotes").mkdir(exist_ok=True)
@@ -145,7 +136,8 @@ every problem by output name, and writes no file at all:
 ```python
 incomplete = [{"outputName": "Q-2026-0145.docx", "binding": {"values": {"QuoteNumber": "Q-2026-0145"}}}]
 try:
-    officeagent.populate("quote-template.docx", items + incomplete, "quotes", overwrite=True)
+    valid = quotation("Q-2026-0146", "Contoso Ltd", quotes["Q-2026-0143"]["lines"])
+    officeagent.populate("quote-template.docx", [valid] + incomplete, "quotes")
 except officeagent.ValidationError as error:
     for problem in error.errors:
         print(problem["target"], problem["code"], problem["message"])

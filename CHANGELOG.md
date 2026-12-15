@@ -1,11 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - Documentation and examples
 
-- Guides under `docs/` for tracked changes, Word templates, PowerPoint, Excel and a LangChain
-  agent with human approval, each with a sample file; CI runs every example in them.
-- The package description, keywords and links on PyPI now name tracked changes, comments and
-  templates, and link the guides and this changelog.
+- Searchable documentation, runnable task recipes, downloadable inputs and outputs, a Python API and plan dictionary reference, and a coding agent guide.
+- A contract redline quick start on PyPI and GitHub, with checks for ambiguous edits and incomplete comparisons in the guides.
+- Expanded Python help and examples. No changes to the engine contract or runtime dependencies.
 
 ## 0.1.0 - 2026-12-09
 

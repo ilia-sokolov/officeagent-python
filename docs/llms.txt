@@ -1,0 +1,49 @@
+# OfficeAgent for Python
+
+> Local Python library for editing existing DOCX, PPTX and XLSX files. Install with pip install officeagent.
+
+## Guides and recipes
+
+- [Use OfficeAgent from a Python coding agent](https://ilia-sokolov.github.io/officeagent-python/agents/)
+
+- [Which Python library should I use for Office files?](https://ilia-sokolov.github.io/officeagent-python/choosing/)
+
+- [Update an Excel workbook from Python](https://ilia-sokolov.github.io/officeagent-python/excel/)
+
+- [Connect Python data and model workflows to OfficeAgent](https://ilia-sokolov.github.io/officeagent-python/integrations/)
+
+- [Let a LangChain agent propose Word edits for human approval](https://ilia-sokolov.github.io/officeagent-python/langchain/)
+
+- [Update a PowerPoint deck from Python](https://ilia-sokolov.github.io/officeagent-python/powerpoint/)
+
+- [Edit Word, PowerPoint and Excel files with Python](https://ilia-sokolov.github.io/officeagent-python/)
+
+- [Let an AI agent propose Word edits with human approval](https://ilia-sokolov.github.io/officeagent-python/recipes/agent-approval/)
+
+- [Add, reply to and resolve Word comments with Python](https://ilia-sokolov.github.io/officeagent-python/recipes/comments/)
+
+- [Compare two DOCX files and create a redline in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/compare-docx/)
+
+- [Fill Word content controls and bookmarks with Python](https://ilia-sokolov.github.io/officeagent-python/recipes/content-controls/)
+
+- [Generate Word documents from CSV rows in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/csv-to-word/)
+
+- [Update Excel cells and formulas with Python](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-formulas/)
+
+- [Update an existing PowerPoint chart in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/powerpoint-chart/)
+
+- [Python recipes for Office files](https://ilia-sokolov.github.io/officeagent-python/recipes/)
+
+- [Replace text in Word while keeping surrounding formatting](https://ilia-sokolov.github.io/officeagent-python/recipes/replace-text/)
+
+- [Read, accept and reject tracked changes in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/revisions/)
+
+- [Add tracked changes to a Word document in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/tracked-changes/)
+
+- [Operation dictionaries and results](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
+
+- [Python API for OfficeAgent](https://ilia-sokolov.github.io/officeagent-python/reference/python/)
+
+- [Fill a Word template from Python](https://ilia-sokolov.github.io/officeagent-python/word-templates/)
+
+- [Tracked changes in Word with Python](https://ilia-sokolov.github.io/officeagent-python/word-tracked-changes/)

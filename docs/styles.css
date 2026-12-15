@@ -1,0 +1,14 @@
+:root {
+  --md-primary-fg-color: #132f43;
+  --md-primary-fg-color--dark: #0c2231;
+  --md-primary-bg-color: white;
+  --md-typeset-a-color: #006c65;
+  --md-text-font: system-ui;
+  --md-code-font: ui-monospace, Consolas;
+}
+.md-typeset h1, .md-typeset h2 { color: #132f43; font-weight: 650; letter-spacing: -.025em; }
+.md-typeset img { border: 1px solid #d6e0e5; border-radius: .35rem; }
+.md-typeset table:not([class]) th { background: #eaf3f3; color: #132f43; }
+.md-typeset a:not(.headerlink):hover { text-decoration: underline; }
+.md-typeset pre > code { border-left: .16rem solid #218078; }
+.md-header { box-shadow: none; }
