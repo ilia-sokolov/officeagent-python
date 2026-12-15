@@ -62,10 +62,12 @@ class Client:
 
     @property
     def engine_version(self) -> str:
+        """Version of the running executable."""
         return self._engine.hello["engineVersion"]
 
     @property
     def contract_version(self) -> str:
+        """Version of the negotiated library contract."""
         return self._engine.hello["contractVersion"]
 
     def call(self, operation: str, **params: Any) -> Any:
@@ -88,6 +90,7 @@ class Client:
         return Document(self, opened)
 
     def capabilities(self) -> Dict[str, Any]:
+        """Return formats with supported operations, modes and node kinds."""
         return self._engine.request("capabilities")
 
     # ── Workflows ─────────────────────────────────────────────────────
@@ -204,30 +207,37 @@ class Document:
 
     @property
     def text(self) -> str:
+        """Join inspected paragraph text with newlines."""
         return "\n".join(paragraph.get("text", "") for paragraph in self.paragraphs)
 
     @property
     def paragraphs(self) -> List[Dict[str, Any]]:
+        """Paragraphs with text and styleId in document order."""
         return self._inspected().get("paragraphs", [])
 
     @property
     def slots(self) -> List[Dict[str, Any]]:
+        """Named fields. Use each tag as the key for fill()."""
         return self._inspected().get("structuralAnchors", [])
 
     @property
     def nodes(self) -> List[Dict[str, Any]]:
+        """Structural nodes with kind, path and summary, including Word revisions and comments."""
         return self._inspected().get("nodes", [])
 
     @property
     def tables(self) -> List[Dict[str, Any]]:
+        """Table nodes. Pass the path to fill_table or append_rows."""
         return [node for node in self.nodes if node.get("kind") in ("table", "spreadsheetTable")]
 
     @property
     def sheets(self) -> List[Dict[str, Any]]:
+        """Excel worksheet names and IDs."""
         return self._inspected().get("worksheets", [])
 
     @property
     def cells(self) -> List[Dict[str, Any]]:
+        """Inspected Excel cells with anchors, formatted values and formulas."""
         return self._inspected().get("cells", [])
 
     def find(self, pattern: str, *, case_sensitive: bool = False, whole_word: bool = False, regex: bool = False) -> List[Dict[str, Any]]:
@@ -250,15 +260,18 @@ class Document:
         return self.add({"op": "changeText", "target": _target(find, match, case_sensitive, whole_word), "with": with_})
 
     def delete(self, find: str, *, match: Match = None) -> "Document":
+        """Queue removal of matching text. Use a zero-based match index for repeated text."""
         return self.replace(find, "", match=match)
 
     def comment(self, find: str, text: str, *, author: Optional[str] = None, match: Match = None) -> "Document":
+        """Queue a comment on matching text. Pass the comment author explicitly."""
         operation: Dict[str, Any] = {"op": "comment", "target": _target(find, match, False, False), "text": text}
         if author:
             operation["author"] = author
         return self.add(operation)
 
     def insert_paragraph_after(self, find: str, text: str, *, style: Optional[str] = None, match: Match = None) -> "Document":
+        """Queue a new paragraph following the paragraph containing the match."""
         operation: Dict[str, Any] = {"op": "insert", "target": _target(find, match, False, False), "position": "After", "text": text}
         if style:
             operation["styleId"] = style
@@ -273,6 +286,7 @@ class Document:
         return self.add({"op": "fillTable", "target": self._node(table), "rows": _rows(rows)})
 
     def append_rows(self, table: Union[str, Mapping[str, Any]], rows: Iterable[Sequence[Any]]) -> "Document":
+        """Queue rows for an existing Excel table without a totals row."""
         return self.add({"op": "appendTableRows", "target": self._node(table), "rows": _rows(rows)})
 
     def set_cell(self, sheet: Union[int, str], address: str, value: Any = None, *, formula: Optional[str] = None) -> "Document":
@@ -330,9 +344,9 @@ class Document:
         return result
 
     def save(self) -> Dict[str, Any]:
-        """Applies queued edits and saves over the file this document was opened from.
+        """Applies queued edits and saves to the current path.
 
-        Refused with :class:`VersionConflictError` if the file changed on disk since it was opened.
+        Refused with :class:`VersionConflictError` if the file changed on disk since opening or saving.
         """
         self.apply()
         return self._save({"handle": self.handle})

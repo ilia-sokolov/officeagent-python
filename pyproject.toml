@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "officeagent"
-version = "0.1.0"
-description = "Edit existing Word, PowerPoint and Excel files from Python: tracked changes, comments, templates, tables and charts, previewed before anything is saved."
+version = "0.1.1"
+description = "Edit existing Word, PowerPoint and Excel files from Python: tracked changes, comments, templates and charts with a preview before saving."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -38,7 +38,7 @@ officeagent = "officeagent._cli:run"
 
 [project.urls]
 Homepage = "https://github.com/ilia-sokolov/officeagent-python"
-Documentation = "https://github.com/ilia-sokolov/officeagent-python/tree/main/docs"
+Documentation = "https://ilia-sokolov.github.io/officeagent-python/"
 Changelog = "https://github.com/ilia-sokolov/officeagent-python/blob/main/CHANGELOG.md"
 Engine = "https://github.com/ilia-sokolov/OfficeAgent.NET"
 Issues = "https://github.com/ilia-sokolov/officeagent-python/issues"

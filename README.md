@@ -1,107 +1,75 @@
-# officeagent
+# OfficeAgent for Python
 
-[![PyPI](https://img.shields.io/pypi/v/officeagent)](https://pypi.org/project/officeagent/)
-[![Python](https://img.shields.io/pypi/pyversions/officeagent)](https://pypi.org/project/officeagent/)
-[![ci](https://github.com/ilia-sokolov/officeagent-python/actions/workflows/ci.yml/badge.svg)](https://github.com/ilia-sokolov/officeagent-python/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
+Edit existing Word, PowerPoint and Excel files. Create a Word redline that reviewers can accept
+or reject, generate quotes from CSV rows or update the data behind a PowerPoint chart.
+Preview your edits before saving a copy.
 
-Edit existing Word, PowerPoint and Excel files from Python with one API: preview every change,
-apply it safely, and get a verified result.
+[Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
+
+## Try a Word redline
+
+A client asks for 45 days to pay. The contract already has a proposed interest rate change and a question
+about liability. Change the payment period and add a comment while keeping the earlier review.
+
+![Clause 3 in Word with the new payment period and the earlier interest rate change](https://ilia-sokolov.github.io/officeagent-python/images/payment.png)
+
+[Original DOCX](https://ilia-sokolov.github.io/officeagent-python/samples/services-agreement.docx) · [Reviewed DOCX](https://ilia-sokolov.github.io/officeagent-python/outputs/reviewed.docx) · [Python script](https://ilia-sokolov.github.io/officeagent-python/examples/redline.py)
+
+Use Python 3.10+ in an empty folder. pip installs the local engine for Windows, Linux or macOS
+(x64 or Arm64). No Office, separate .NET installation, model or MCP server is needed.
 
 ```bash
-pip install officeagent
+python -m pip install officeagent
 ```
 
-Start from the documents your organisation already has: a Word template, a deck on the company
-master, a financial model. officeagent changes only what you ask for, shows every change before
-it writes, and keeps the styles, numbering, comments, tracked changes, charts and formulas that
-were already there. No .NET and no Office are needed.
-
-Try it in your browser first: the [fill-your-template notebook](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb) opens in Google Colab,
-lets you upload your own Word or PowerPoint template, shows its fields, fills them and gives you
-the file back.
-
-## What it does
-
-- **Fill your company's Word templates**, one file or a whole batch: content controls,
-  bookmarks and repeating table rows. A batch is checked before anything is written and is all
-  or nothing.
-- **Revise contracts and reports with tracked changes and comments** under a named author, so
-  reviewers accept or reject each edit in Word.
-- **Update PowerPoint decks on their own template**: fill named shapes and tables and replace
-  the data of native charts, which keep their type, colours and layout.
-- **Change Excel inputs and formulas** without losing cell styles; the workbook recalculates
-  when it is opened.
-- **Preview before writing**: every edit reports what it would change, and an edit a format
-  cannot make is refused before anything changes.
-- **Save safely**: a save refuses a file that changed since it was opened, never leaves a half
-  written file, and an interrupted save can be settled afterwards.
-- **Refresh reports and compare drafts**: update a Word or PowerPoint report from a workbook,
-  and compare or merge Word documents.
-- **Command line**: an `officeagent` command with JSON output and exit codes, for scripts and
-  for AI agents that run shell commands.
-
-It runs on Windows, macOS and Linux, x64 and Arm64. pip installs the OfficeAgent engine, a
-self-contained executable, from the `officeagent-engine` wheel for your platform.
-
-## Quick start
-
-Fill a Word template whose content controls or bookmarks are named fields:
-
 ```python
+from urllib.request import urlopen
 import officeagent
 
-with officeagent.open("quote-template.docx") as doc:
-    print([slot["tag"] for slot in doc.slots])   # ['CustomerName', ...]
-    doc.fill("CustomerName", "Northwind Traders")
-    doc.save_as("northwind-quote.docx")
+url = "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/samples/services-agreement.docx"
+with urlopen(url, timeout=30) as response:
+    contract = response.read()
+
+with officeagent.open(contract, name="contract.docx", track_changes=True, author="Legal review") as doc:
+    doc.replace("thirty days", "forty-five days")
+    doc.comment("each undisputed invoice", "Can we agree on 45 days?", author="Legal review")
+    report = doc.preview()
+    if not report["isValid"]:
+        raise ValueError(report["errors"])
+    for change in report["changes"]:
+        print(change["verb"], change["context"], "->", change["after"])
+    doc.save_as("reviewed.docx")
 ```
 
-Review a contract with tracked changes and a comment, and check the changes before saving:
+Open `reviewed.docx` in Word and select **Review > All Markup**. In clause 3, **Legal review**
+changes **thirty days** to **forty-five days**. The earlier interest rate revision is still
+pending. For your own document, skip the download and pass its path to `officeagent.open`.
+Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name on each run.
 
-```python
-with officeagent.open("supplier-agreement.docx", track_changes=True, author="Legal review") as doc:
-    doc.replace("capped at the fees paid", "capped at twice the fees paid")
-    doc.comment("total liability", "Agreed with the supplier on the 3 March call")
-    for change in doc.preview()["changes"]:      # nothing is written yet
-        print(change["verb"], change["before"], "->", change["after"])
-    doc.save()                                   # refused if the file changed since it was opened
-```
+## Choose a task
 
-Each edit is matched against the document as it was opened, so a later edit in the same batch
-cannot target text an earlier one adds. The replacement is a tracked change by "Legal review";
-the existing comments, styles and numbering are kept.
+| Goal | Start with | Example |
+| --- | --- | --- |
+| Review a contract | `track_changes=True`, `replace`, `comment` | [Word revisions and replies](https://ilia-sokolov.github.io/officeagent-python/word-tracked-changes/) |
+| Compare two clean drafts | `compare`, `isComplete`, `diagnostics` | [Create a DOCX redline](https://ilia-sokolov.github.io/officeagent-python/recipes/compare-docx/) |
+| Generate quotations from CSV | `discover_template`, `preview_batch`, `populate` | [Word templates and repeating rows](https://ilia-sokolov.github.io/officeagent-python/word-templates/) |
+| Update a quarterly deck | `fill`, `set_chart_data` | [PowerPoint before and after](https://ilia-sokolov.github.io/officeagent-python/powerpoint/) |
+| Change spreadsheet inputs | `set_cell` | [Excel formulas and recalculation](https://ilia-sokolov.github.io/officeagent-python/excel/) |
+| Review proposed AI edits | `preview`, `save_as` | [LangChain with approval](https://ilia-sokolov.github.io/officeagent-python/langchain/) |
 
-## Guides
+[pandas and OpenAI examples](https://ilia-sokolov.github.io/officeagent-python/integrations/) · [Compare Python libraries](https://ilia-sokolov.github.io/officeagent-python/choosing/) · [All recipes](https://ilia-sokolov.github.io/officeagent-python/recipes/) · [Operation dictionaries](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
 
-Step-by-step examples, each runnable as it is against a sample file:
+## Working with an agent
 
-- [Tracked changes in Word](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/word-tracked-changes.md): revise a contract as a redline,
-  comment and reply, and turn two plain drafts into tracked changes.
-- [Fill a Word template](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/word-templates.md): one document, or a batch from a CSV file.
-- [Update a PowerPoint deck](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/powerpoint.md): named shapes, text and chart data.
-- [Update an Excel workbook](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/excel.md): inputs and formulas, keeping the formatting.
-- [LangChain agent with approval](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/langchain.md): a person sees the preview of every change
-  before it is saved.
+A coding agent can use the same Python directly. Give it a file, an exact change and a way to verify the result.
 
-## When to use it
+> Use the Python package `officeagent` on services-agreement.docx. Change the payment term from thirty to
+> forty-five days as a tracked revision by Legal review. Show me the preview and wait for approval.
+> Save a new reviewed.docx, then reopen it and confirm the earlier revisions and comment remain.
 
-Use officeagent when the file already exists and must come back intact: someone else's
-template, a contract under review, a deck on the corporate master, a model with formulas. It is
-built for code and AI agents that edit real business documents and have to show what they will
-change before they change it.
-
-## From an AI agent
-
-An agent that writes and runs Python can call the library directly: read the document's
-fields and text, stage edits, show the user what `preview()` reports, then save. Errors are
-typed and say what to fix, for example the exact text that was not found, so the agent can
-correct its next call instead of guessing. The [LangChain guide](https://github.com/ilia-sokolov/officeagent-python/blob/main/docs/langchain.md) shows the pattern with a human approval step.
-Agents that only run shell commands can use the
-`officeagent` command with `--json`. If your agent host speaks MCP, use the
-[OfficeAgent MCP server](https://github.com/ilia-sokolov/OfficeAgent.NET) (`uvx officeagent-mcp --stdio`)
-instead; it runs on the same engine.
+See the [agent guide](https://ilia-sokolov.github.io/officeagent-python/agents/) for ambiguous targets and approval checks.
+Shell users can use `officeagent --help`. Hosts that require MCP can use
+[OfficeAgent MCP](https://github.com/ilia-sokolov/OfficeAgent.NET) with `uvx officeagent-mcp --stdio`.
 
 ## Each format
 
@@ -120,73 +88,19 @@ instead; it runs on the same engine.
 
 An edit a format does not support is refused with a `ValidationError` before anything changes.
 
-### Word: fill a template for many customers
-
-```python
-template = "quote-template.docx"
-rows = officeagent.discover_template(template)["repeatingRows"][0]
-
-def quote(customer, lines):
-    return {
-        "outputName": f"{customer}.docx",
-        "binding": {
-            "values": {"CustomerName": customer},
-            "repeatingTables": [{
-                "tablePath": rows["tablePath"],
-                "templateRowIndex": rows["templateRowIndex"],
-                "records": lines,
-            }],
-        },
-    }
-
-officeagent.populate(template, [
-    quote("Acme", [{"Description": "Consulting", "Quantity": "2", "Price": "1200.00"}]),
-    quote("Contoso", [{"Description": "Support", "Quantity": "1", "Price": "300.00"}]),
-], "quotes")
-```
-
-The batch is all or nothing. If one item is invalid, for example a missing `CustomerName`,
-`populate` raises `ValidationError` listing every problem by output name, and no file is
-written. Fix or drop those items and submit the batch again.
-
-### PowerPoint: fill a deck and update a chart
-
-```python
-with officeagent.open("quarterly.pptx") as deck:
-    deck.fill("ClientName", "Contoso Ltd")
-    chart = next(node for node in deck.nodes if node["kind"] == "chart")
-    deck.set_chart_data(chart["path"], ["Q1", "Q2", "Q3"], {"Revenue": [10.5, 12.0, 14.25]})
-    deck.save_as("quarterly-contoso.pptx")
-```
-
-The chart keeps its type, colours and layout; only its data changes.
-
-### Excel: change inputs, keep the formulas
-
-```python
-with officeagent.open("model.xlsx") as book:
-    book.set_cell("Inputs", "B2", 25)
-    book.set_cell("Inputs", "B3", formula="B2*1.2")
-    book.save()
-```
-
-Cell styles are kept, and the workbook is marked to recalculate when it is opened, so formulas
-that read the changed cells show new results in Excel.
-
 ## Saving safely
 
-- `save()` refuses with `VersionConflictError` if the file changed on disk since it was opened,
-  and leaves that file as it is. Save to another path with `save_as()` instead.
+- `save()` refuses with `VersionConflictError` if the current file changed on disk since opening or saving,
+  and leaves that file as it is. Reopen it and review the edits again.
 - `save_as(path)` refuses with `AlreadyExistsError` if `path` exists, unless `overwrite=True`.
-- A file is never left half written: the engine writes a temporary file beside it and renames
-  it into place.
+- The engine writes a temporary file beside the destination and renames it into place.
 - If the engine stops during a save (killed, or the machine went down), the call raises
   `WriteOutcomeUnknownError`. `officeagent.reconcile(error)` hashes the file and returns
   `"committed"`, `"not_written"` or `"changed"` (something else wrote it meanwhile).
 
 ## Errors
 
-Every exception derives from `OfficeAgentError` and carries the engine's wire code in `code`.
+Engine refusals carry a wire code in `OfficeAgentError.code`. Invalid local arguments can raise `ValueError`.
 
 | Exception | When |
 | --- | --- |

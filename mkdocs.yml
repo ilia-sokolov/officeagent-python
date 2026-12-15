@@ -1,0 +1,57 @@
+site_name: OfficeAgent for Python
+site_description: Edit existing DOCX, PPTX and XLSX files with Python. Try tracked changes, Word templates, PowerPoint charts, Excel formulas and agent approval.
+site_url: https://ilia-sokolov.github.io/officeagent-python/
+repo_url: https://github.com/ilia-sokolov/officeagent-python
+repo_name: officeagent-python
+edit_uri: blob/main/docs/
+site_dir: build/site
+theme:
+  name: material
+  font: false
+  icon:
+    logo: material/file-document-edit-outline
+  palette:
+    primary: custom
+    accent: teal
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+extra_css:
+  - styles.css
+plugins:
+  - search
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Get started: README.md
+  - Choosing a library: choosing.md
+  - Coding agents: agents.md
+  - Walkthroughs:
+      - Track Word edits: word-tracked-changes.md
+      - Generate quotes: word-templates.md
+      - Update a deck: powerpoint.md
+      - Adjust a pricing model: excel.md
+      - pandas and OpenAI: integrations.md
+      - LangChain approval: langchain.md
+  - Recipes:
+      - All recipes: recipes/README.md
+      - Track a replacement: recipes/tracked-changes.md
+      - Compare DOCX drafts: recipes/compare-docx.md
+      - Accept or reject: recipes/revisions.md
+      - Reply to comments: recipes/comments.md
+      - Keep formatting: recipes/replace-text.md
+      - Fill content controls: recipes/content-controls.md
+      - CSV to Word: recipes/csv-to-word.md
+      - Update a chart: recipes/powerpoint-chart.md
+      - Change formulas: recipes/excel-formulas.md
+      - Approve a proposal: recipes/agent-approval.md
+  - Reference:
+      - Python API: reference/python.md
+      - Operation dictionaries: reference/operations.md

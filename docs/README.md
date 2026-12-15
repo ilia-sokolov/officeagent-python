@@ -1,22 +1,41 @@
-# Guides
+# Edit Word, PowerPoint and Excel files with Python
 
-Each guide is a complete example you can run as it is: it downloads a sample file, makes the
-changes, and shows what they were before anything is saved. Every example runs in CI against
-the files in [samples](samples).
+A client asks for 45 days to pay. The contract already has a proposed interest rate change and a question
+about liability. With OfficeAgent, you can change the payment period and add a question while keeping the earlier review in Word.
 
-| Guide | What it shows |
-| --- | --- |
-| [Tracked changes in Word](word-tracked-changes.md) | Revise a contract as tracked changes under your name, comment and reply, accept earlier changes, and turn two plain drafts into a redline |
-| [Fill a Word template](word-templates.md) | Fill content controls and repeating table rows for one document or a batch from a CSV file, checked before anything is written |
-| [Update a PowerPoint deck](powerpoint.md) | Fill named shapes, change text, replace a chart's data, add a slide on the deck's own layout, and comment |
-| [Update an Excel workbook](excel.md) | Change inputs and formulas without losing formatting, add a cell note, and know when results are calculated |
-| [LangChain agent with approval](langchain.md) | Give an agent Word tools, and show a person the engine's preview of every change before it is saved |
+![Word showing the marked payment period and comments from two reviewers](images/payment.png)
 
-Sample files:
+[Run the first example](recipes/tracked-changes.md) · [Open the result in Word](outputs/reviewed.docx)
 
-| File | Used in |
-| --- | --- |
-| [services-agreement.docx](samples/services-agreement.docx) | Tracked changes, LangChain |
-| [quote-template.docx](samples/quote-template.docx) | Word template |
-| [quarterly-review.pptx](samples/quarterly-review.pptx) | PowerPoint |
-| [pricing-model.xlsx](samples/pricing-model.xlsx) | Excel |
+## Start with your task
+
+| What you need | Follow the full example | Inspect the files |
+| --- | --- | --- |
+| Review a contract | [Word tracked changes, comments and revisions](word-tracked-changes.md) | [Original](samples/services-agreement.docx) · [Full review](outputs/services-agreement-reviewed.docx) |
+| Create quotes from CSV | [Fill Word templates and repeating rows](word-templates.md) | [Template](samples/quote-template.docx) · [CSV](samples/quotes.csv) · [Quote](outputs/Q-2026-0143.docx) |
+| Update a sales presentation | [PowerPoint charts, text and slides](powerpoint.md) | [Q3 deck](samples/quarterly-review.pptx) · [Q4 deck](outputs/quarterly-review-q4.pptx) |
+| Change a pricing model | [Excel inputs, formulas and recalculation](excel.md) | [Original](samples/pricing-model.xlsx) · [Edited](outputs/pricing-model-v2.xlsx) |
+| Review AI edits before saving | [LangChain proposal and human approval](langchain.md) | [Sample contract](samples/services-agreement.docx) |
+
+## Run locally or in a notebook
+
+```bash
+python -m pip install officeagent
+```
+
+Use Python 3.10+ on Windows, Linux or macOS (x64 or Arm64). pip installs a local engine.
+The Python examples run without Microsoft Office, a separate .NET installation or an AI service.
+Only the LangChain and OpenAI examples call a model. Run each guide in a fresh directory, top to bottom.
+The download steps use public files and can replace same-named inputs.
+
+Prefer a browser? [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb).
+Colab runs remotely. Use the public sample there, or run Python locally for private files.
+
+## Explore the library
+
+- **Working with DataFrames or model output?** [Connect pandas and OpenAI](integrations.md).
+
+- **Choosing a tool?** [Compare Python libraries](choosing.md) using the supplied files.
+- **Working with a coding agent?** [Inspect, edit, verify and recover](agents.md).
+- **Looking for a small script?** [Browse ten standalone recipes](recipes/README.md).
+- **Integrating into an application?** [Python signatures and errors](reference/python.md) · [Operation fields and formats](reference/operations.md).

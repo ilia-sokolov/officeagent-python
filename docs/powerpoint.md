@@ -1,13 +1,13 @@
 # Update a PowerPoint deck from Python
 
-The quarterly review, the client pitch, the board pack: the deck already exists on the company
-master, and every quarter someone changes the names, the numbers and the charts by hand.
-python-pptx can write text into shapes, but updating a chart means rebuilding its data in code,
-and it is easy to lose the formatting along the way.
+The quarter has closed. Your client expects the same deck with a new revenue series and a slide
+of next steps. Update the chart and its embedded data, then save a separate copy.
 
-This guide updates an existing deck in place: named shapes, text anywhere on a slide, the data
-behind a native chart, a new slide on the deck's own layout, and a comment for the reviewers.
-The deck keeps its master, layouts, fonts and colours.
+[Q3 deck](samples/quarterly-review.pptx) · [Q4 deck](outputs/quarterly-review-q4.pptx) · [Chart recipe](recipes/powerpoint-chart.md)
+
+| Before | After |
+| --- | --- |
+| ![Original chart for three quarters](images/q3.png) | ![Updated chart with Q4 revenue and target](images/q4.png) |
 
 ```bash
 pip install officeagent
@@ -82,7 +82,10 @@ with officeagent.open("quarterly-review.pptx") as deck:
     deck.add({"op": "comment", "target": {"kind": "slide", "path": "slide#258"},
               "text": "Q4 revenue is provisional until the close on 9 January.", "author": "Finance"})
 
-    for change in deck.preview()["changes"]:      # nothing is written yet
+    report = deck.preview()
+    if not report["isValid"]:
+        raise ValueError(report["errors"])
+    for change in report["changes"]:
         print(change["verb"], "|", change["before"], "->", change["after"])
 
     deck.save_as("quarterly-review-q4.pptx")
@@ -101,7 +104,7 @@ comment |  -> Q4 revenue is provisional until the close on 9 January.
 All the edits are applied together. If one cannot be made, for example text that is not on any
 slide, none is, and the error says which edit and why.
 
-`set_chart_data` works on any native chart, including one made in PowerPoint, and also updates
+`set_chart_data` updates supported native charts and
 the workbook embedded in the chart, so **Edit Data** in PowerPoint shows the new numbers.
 Scatter, bubble, surface and stock charts are refused.
 
@@ -120,6 +123,9 @@ for client, revenue in clients.items():
         deck.fill("Subtitle 2", client)
         chart = next(node for node in deck.nodes if node["kind"] == "chart")
         deck.set_chart_data(chart["path"], ["Q1", "Q2", "Q3", "Q4"], {"Revenue": revenue})
+        report = deck.preview()
+        if not report["isValid"]:
+            raise ValueError(report["errors"])
         deck.save_as(f"review-{client.split()[0].lower()}.pptx")
 ```
 

@@ -1,13 +1,15 @@
 # Tracked changes in Word with Python
 
-Lawyers, editors and reviewers expect a redline: every edit shown as a tracked change under a
-name, so they can accept or reject it in Word. The usual Python library for Word, python-docx,
-edits text directly and has no API for tracked changes, so the reviewer cannot see what changed.
+A supplier proposes a change to the late payment rate. Your colleague has questioned
+the liability cap. You need to revise the terms without losing either review.
+Word shows your edits under **Legal review** and lets the recipient accept or reject them.
 
-This guide uses `officeagent` to revise a contract the way a reviewer would: tracked
-replacements, deletions and insertions under your name, comments and replies, accepting earlier
-changes, and turning two plain drafts into a redline. Every step shows what it will change
-before anything is saved.
+[Original](samples/services-agreement.docx) · [Completed review](outputs/services-agreement-reviewed.docx) · [Payment example](examples/redline.py)
+
+![Payment example in Word showing the 45-day proposal and existing interest rate revision](images/payment.png)
+
+Try the [short payment recipe](recipes/tracked-changes.md) first. The longer review
+below leaves payment timing alone and changes the liability cap and contract term.
 
 ```bash
 pip install officeagent
@@ -16,7 +18,7 @@ pip install officeagent
 ## Get the sample contract
 
 The guide uses a short services agreement that already has a tracked change and a comment from
-an earlier review. Any `.docx` of your own works the same way.
+an earlier review. With your own file, inspect text and revision paths first. Encrypted files are refused.
 
 ```python
 from urllib.request import urlretrieve
@@ -29,6 +31,12 @@ urlretrieve(SAMPLES + "services-agreement.docx", "services-agreement.docx")
 
 ```python
 import officeagent
+
+def checked_preview(doc):
+    report = doc.preview()
+    if not report["isValid"]:
+        raise ValueError(report["errors"])
+    return report
 
 with officeagent.open("services-agreement.docx") as doc:
     for paragraph in doc.paragraphs[:11]:
@@ -65,7 +73,8 @@ with officeagent.open("services-agreement.docx", track_changes=True, author="Leg
     )
     doc.comment("total liability", "Cap agreed with the supplier on the 3 March call.", author="Legal review")
 
-    for change in doc.preview()["changes"]:     # nothing is written yet
+    report = checked_preview(doc)
+    for change in report["changes"]:
         print(change["verb"], "|", change["before"], "->", change["after"])
 
     doc.save_as("services-agreement-reviewed.docx")
@@ -80,13 +89,10 @@ comment |  -> Cap agreed with the supplier on the 3 March call.
 
 A few things to know:
 
-- Edits are queued, then applied together when you call `preview()`, `apply()` or a save. If
-  one edit cannot be made, none is, and nothing is written.
-- Each edit finds its text in the document as it was opened, so the insertion above can anchor
-  on the sentence the first edit changes.
-- `save_as` writes a new file and leaves the original as it was. `save()` writes over the
-  original, and refuses if the file changed on disk since you opened it.
-- Existing tracked changes, comments, styles and numbering are kept.
+- `preview()` validates the queue. It changes neither the document nor the queue. Check `isValid` before using `changes`.
+- `apply()` commits a valid batch in memory and clears the queue. Targets refer to the document at the start of each batch.
+- `save_as()` applies pending edits and writes a new copy. Later `save()` calls write to that copy and check whether it changed on disk.
+- A rejected batch stays queued. Close and reopen before retrying. Unsaved changes are discarded.
 
 ## Mark only the words that change
 
@@ -102,7 +108,7 @@ with officeagent.open("services-agreement-reviewed.docx", track_changes=True, au
         "with": "continues for twenty-four months unless",
         "granularity": "Minimal",
     })
-    change = doc.preview()["changes"][0]
+    change = checked_preview(doc)["changes"][0]
     print(change["before"], "->", change["after"])
     doc.save()
 ```
@@ -126,9 +132,11 @@ with officeagent.open("services-agreement-reviewed.docx", track_changes=True, au
              "author": "Legal review"})
     doc.add({"op": "revision", "target": {"kind": "revision", "path": "author:OfficeAgent"},
              "action": "Accept"})
+    print(checked_preview(doc)["changes"])
     doc.apply()
 
     doc.add({"op": "comment", "target": {"kind": "comment", "path": "comment#1"}, "action": "Resolve"})
+    print(checked_preview(doc)["changes"])
     doc.save()
 ```
 
@@ -159,6 +167,16 @@ more surrounding text. Candidates - match 0 (body): …Master Services Agreement
 Pass `match=` an index, or `match="all"` to change every occurrence, or use more of the
 surrounding text. A refused edit stays queued, so open the document again before the next try.
 
+The index starts at zero. Inspect the context before selecting a specific match.
+
+```python
+with officeagent.open("services-agreement.docx", track_changes=True, author="Legal review") as doc:
+    hits = doc.find("Agreement")
+    if hits and hits[0]["context"] == "Master Services Agreement":
+        doc.replace("Agreement", "Contract", match=0)
+        print(checked_preview(doc))  # discard on close
+```
+
 ## Turn two plain drafts into a redline
 
 The other side sent back a clean copy with their changes and no tracking. `compare` finds the
@@ -170,25 +188,39 @@ To try it with the sample, first make a clean copy with every earlier change acc
 ```python
 with officeagent.open("services-agreement.docx") as doc:
     doc.add({"op": "revision", "target": {"kind": "revision", "path": "all"}, "action": "Accept"})
+    print(checked_preview(doc)["changes"])
     doc.save_as("agreement-ours.docx")
 
 with officeagent.open("agreement-ours.docx") as doc:
     doc.replace("twelve months unless", "twenty-four months unless")
     doc.replace("Northwind Traders Ltd", "Northwind Traders Group plc")
+    print(checked_preview(doc)["changes"])
     doc.save_as("agreement-theirs.docx")
 ```
 
 Then compare them and apply the differences as tracked changes under the other side's name:
 
 ```python
-result = officeagent.compare("agreement-ours.docx", "agreement-theirs.docx")
-
 with officeagent.open("agreement-ours.docx", track_changes=True, author="Northwind legal") as doc:
+    with officeagent.open("agreement-theirs.docx") as revised:
+        result = officeagent.compare(doc, revised)
+    if not result["isComplete"] or result["plan"] is None:
+        raise ValueError(result["diagnostics"])
+    if doc.sha256 != result["originalSha256"]:
+        raise ValueError("Compare the current original again")
     for operation in result["plan"]["operations"]:
-        doc.add({**operation, "granularity": "Minimal"})
-    for change in doc.preview()["changes"]:
-        print(change["before"], "->", change["after"])
-    doc.save_as("agreement-redline.docx")
+        if operation["op"] == "changeText":
+            operation = {**operation, "granularity": "Minimal"}
+        doc.add(operation)
+    if doc.pending:
+        report = doc.preview()
+        if not report["isValid"]:
+            raise ValueError(report["errors"])
+        for change in report["changes"]:
+            print(change["before"], "->", change["after"])
+        doc.save_as("agreement-redline.docx")
+    else:
+        print("No changes to mark")
 ```
 
 ```text
@@ -196,12 +228,9 @@ Ltd -> Group plc
 twelve -> twenty-four
 ```
 
-Both documents must have no tracked changes pending; otherwise the result's `isComplete` is
-false and its `diagnostics` say why.
+Keep the original open through comparison, preview and save. Pending revisions, formatting,
+comments or structural differences can prevent a complete plan. Inspect `diagnostics` and stop
+if coverage is incomplete. Accepting all prior revisions here only prepares synthetic inputs.
+Ask the reviewer how to handle real pending revisions.
 
-## Next
-
-- [Fill a Word template](word-templates.md) for one customer or a whole batch.
-- [Give an AI agent these tools with LangChain](langchain.md), with a person approving each
-  change before it is saved.
-- The [README](../README.md) lists every operation by format.
+[Download the comparison](outputs/agreement-redline.docx) · [Compare your own drafts](recipes/compare-docx.md) · [Operation reference](reference/operations.md)
