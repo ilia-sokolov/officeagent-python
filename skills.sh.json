@@ -1,0 +1,20 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Word",
+      "description": "Redline a contract, add a comment or fill a DOCX template with repeating rows.",
+      "skills": ["docx-tracked-changes", "docx-template-fill"]
+    },
+    {
+      "title": "Excel",
+      "description": "Update inputs and formulas in an existing XLSX workbook.",
+      "skills": ["xlsx-cell-edit"]
+    },
+    {
+      "title": "PowerPoint",
+      "description": "Fill named text fields and update native charts in a PPTX deck.",
+      "skills": ["pptx-template-edit"]
+    }
+  ]
+}
