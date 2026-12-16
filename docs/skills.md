@@ -20,7 +20,27 @@ python -m pip install officeagent
 npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes --project
 ```
 
-Replace the skill name with one from the table, or install all four for Codex and Claude Code together.
+To see the available skills without installing them, run
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --list
+```
+
+For a Word template, an Excel workbook or a PowerPoint presentation, choose the corresponding command.
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --skill docx-template-fill --project
+```
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --skill xlsx-cell-edit --project
+```
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --skill pptx-template-edit --project
+```
+
+To install all four for Codex and Claude Code together, run
 
 ```sh
 npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes docx-template-fill xlsx-cell-edit pptx-template-edit --agent codex claude-code --project

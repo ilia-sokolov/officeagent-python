@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OfficeAgent for Python",
+  "description": "The officeagent Python package edits existing Word (DOCX), Excel (XLSX) and PowerPoint (PPTX) files locally. It supports tracked changes, comments, comparing drafts, filling templates and repeating rows, changing cells and formulas, and updating slide fields and native charts. Edits can be previewed before saving a copy.",
+  "folders": ["docs", "skills"],
+  "excludeFolders": ["docs/images", "docs/outputs", "docs/samples", "assets"],
+  "excludeFiles": ["llms.txt"],
+  "rules": [
+    "Use the officeagent Python package for the direct Python API. It runs locally without a separate MCP server.",
+    "Inspect the current file before editing. Resolve ambiguous text matches and use the actual slot names, chart paths or worksheet addresses from that file.",
+    "For queued edits check preview()['isValid'] before saving. Respect any approval step and use save_as() for a new copy. Reopen the result to check the requested edits.",
+    "For template batches, validate all items with preview_batch() and pass its token with the unchanged items to populate().",
+    "Recalculate Excel formulas in a calculating application before relying on totals. Cached values can be stale."
+  ]
+}
