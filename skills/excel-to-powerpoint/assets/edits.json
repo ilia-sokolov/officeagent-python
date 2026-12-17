@@ -1,0 +1,24 @@
+{
+  "sheet": "Quarterly",
+  "categories": [
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "series": {
+    "Revenue": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "Target": [
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  },
+  "chart": "chart#258/3"
+}

@@ -10,9 +10,17 @@
 
 ## Installable agent skills
 
+- [Generate Word quotes from CSV](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/csv-to-word/SKILL.md)
+
+- [Compare Word drafts](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-compare/SKILL.md)
+
+- [Reply to a Word review comment](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-review-comments/SKILL.md)
+
 - [Word template fill](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-template-fill/SKILL.md)
 
 - [Word tracked changes](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-tracked-changes/SKILL.md)
+
+- [Refresh a PowerPoint chart from Excel](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/excel-to-powerpoint/SKILL.md)
 
 - [PowerPoint template edits](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/pptx-template-edit/SKILL.md)
 

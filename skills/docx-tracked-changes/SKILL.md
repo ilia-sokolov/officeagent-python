@@ -1,6 +1,6 @@
 ---
 name: docx-tracked-changes
-description: Redline an existing Word DOCX from local Python with OfficeAgent. Use for tracked replacements, reviewer attribution and optional comments while retaining earlier revisions. For filling tagged fields use a template workflow.
+description: Redline a contract in Word using Python and OfficeAgent. Make tracked changes in an existing DOCX, add a reviewer comment and preserve earlier revisions and comments. Use for explicit wording edits, not comparing two drafts.
 ---
 
 # Word tracked changes

@@ -1,6 +1,6 @@
 ---
 name: docx-template-fill
-description: Fill an existing Word DOCX template with OfficeAgent in Python. Use for tagged content controls, bookmarks, customer quotes and repeating line items. For tracked edits to prose use a redline workflow.
+description: Fill a Word template in Python with OfficeAgent. Populate DOCX content controls, bookmarks and repeating table rows for a single quote or form. Use csv-to-word for a batch of quotes.
 ---
 
 # Word template fill

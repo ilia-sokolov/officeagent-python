@@ -1,0 +1,7 @@
+{
+  "path": "comment#1",
+  "expect": "Is a twelve-month cap acceptable here, or should it be the full contract value?",
+  "author": "Alex",
+  "reply": "The twelve-month cap is acceptable.",
+  "resolve": false
+}

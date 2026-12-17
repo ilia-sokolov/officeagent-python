@@ -18,6 +18,10 @@ with officeagent.open("pricing-model.xlsx") as book:
     book.save_as("updated.xlsx")
 ```
 
+## Calculate Excel formulas
+
+The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+
 ## Check the result
 
 Check the style and formula in D6 and recalculate before using the result. The library does not evaluate formulas. [See the expected totals and cached values](../excel.md).

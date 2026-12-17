@@ -54,18 +54,20 @@ Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name
 | Compare two clean drafts | `compare`, `isComplete`, `diagnostics` | [Create a DOCX redline](https://ilia-sokolov.github.io/officeagent-python/recipes/compare-docx/) |
 | Generate quotations from CSV | `discover_template`, `preview_batch`, `populate` | [Word templates and repeating rows](https://ilia-sokolov.github.io/officeagent-python/word-templates/) |
 | Update a quarterly deck | `fill`, `set_chart_data` | [PowerPoint before and after](https://ilia-sokolov.github.io/officeagent-python/powerpoint/) |
-| Change spreadsheet inputs | `set_cell` | [Excel formulas and recalculation](https://ilia-sokolov.github.io/officeagent-python/excel/) |
+| Change spreadsheet inputs | `set_cell` | [Calculate Excel formulas and check cached values](https://ilia-sokolov.github.io/officeagent-python/excel/) |
 | Review proposed AI edits | `preview`, `save_as` | [LangChain with approval](https://ilia-sokolov.github.io/officeagent-python/langchain/) |
 
 [pandas and OpenAI examples](https://ilia-sokolov.github.io/officeagent-python/integrations/) · [Compare Python libraries](https://ilia-sokolov.github.io/officeagent-python/choosing/) · [All recipes](https://ilia-sokolov.github.io/officeagent-python/recipes/) · [Operation dictionaries](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
 
 ## Working with an agent
 
-Install a [task skill](https://ilia-sokolov.github.io/officeagent-python/skills/) for Word tracked changes, Word templates, Excel cells or PowerPoint charts. Each includes a preview script, sample input and expected output. For example, from a project with Node.js available, run
+Install a [task skill](https://ilia-sokolov.github.io/officeagent-python/skills/) for Word redlines, comparisons, comment replies, template fills, CSV batches, Excel cells, PowerPoint charts or Excel-to-PowerPoint updates. Each includes a preview script, sample input and expected output. For example, from a project with Node.js available, run
 
 ```sh
 npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes --project
 ```
+
+To bundle the eight workflows for OpenAI hosts, [build the skills plugin](https://github.com/ilia-sokolov/officeagent-python/tree/main/integrations/openai). For an MCP session, see the [VS Code and Cursor setup](https://ilia-sokolov.github.io/OfficeAgent.NET/editors/).
 
 A coding agent can use the same Python directly. Give it a file, an exact change and a way to verify the result.
 
