@@ -208,6 +208,19 @@ def test_workflow(tmp_path, skill, sources):
     check_workflow(skill, output)
     assert "new output path" in run("--save", key, success=False)
     assert [p.read_bytes() for p in inputs] == originals
+    if skill == "docx-review-comments":
+        decision = json.loads(plan.read_text())
+        decision["resolve"] = True
+        plan.write_text(json.dumps(decision))
+        output = tmp_path / "resolved.docx"
+        assert "Preview key mismatch" in run("--save", key, success=False)
+        assert not output.exists()
+        run("--save", run()["previewKey"])
+        with ZipFile(output) as package:
+            parent, reply = ET.fromstring(package.read("word/commentsExtended.xml"))
+            ns = "{http://schemas.microsoft.com/office/word/2012/wordml}"
+            assert parent.get(ns + "done") in ("true", "1")
+            assert reply.get(ns + "paraIdParent") == parent.get(ns + "paraId")
 
 
 @pytest.mark.parametrize("skill", WORKFLOWS)

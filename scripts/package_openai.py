@@ -43,7 +43,10 @@ def package(output):
             data = path.read_bytes()
             if path.suffix in {".md", ".py", ".json", ".csv"} or name == "LICENSE":
                 data = data.replace(b"\r\n", b"\n")
-            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+            entry = ZipInfo(name)
+            entry.create_system = 3  # Same ZIP metadata on Windows and Unix builds.
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
 
 
 if __name__ == "__main__":
