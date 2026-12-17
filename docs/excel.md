@@ -86,9 +86,10 @@ Pricing!D6 |  -> Discount approved by sales on 12 December.
 
 ## When the results are calculated
 
-officeagent does not calculate formulas. It marks the workbook so that Excel recalculates
-everything when the file is opened, and clears the stale result of each formula it wrote.
-Opened in Excel, the saved workbook shows the new totals:
+The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+
+Python clears the stored result of each formula it writes. Here is how the totals change
+after Excel recalculates the example workbook.
 
 | Cell | Before | After, in Excel |
 | --- | --- | --- |

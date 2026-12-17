@@ -3,8 +3,8 @@
   "groupings": [
     {
       "title": "Word",
-      "description": "Redline a contract, add a comment or fill a DOCX template with repeating rows.",
-      "skills": ["docx-tracked-changes", "docx-template-fill"]
+      "description": "Redline or compare Word drafts, reply to comments and fill DOCX templates with repeating rows from JSON or CSV.",
+      "skills": ["docx-tracked-changes", "docx-template-fill", "docx-compare", "docx-review-comments", "csv-to-word"]
     },
     {
       "title": "Excel",
@@ -13,8 +13,8 @@
     },
     {
       "title": "PowerPoint",
-      "description": "Fill named text fields and update native charts in a PPTX deck.",
-      "skills": ["pptx-template-edit"]
+      "description": "Fill named slide fields and update PowerPoint chart data from JSON or Excel.",
+      "skills": ["pptx-template-edit", "excel-to-powerpoint"]
     }
   ]
 }

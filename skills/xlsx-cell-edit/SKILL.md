@@ -1,6 +1,6 @@
 ---
 name: xlsx-cell-edit
-description: Update cells or formulas in an existing Excel XLSX pricing model, budget or workbook using OfficeAgent in Python. Use for targeted input changes with a preview. Use Excel or a calculating application for fresh totals.
+description: Edit an existing XLSX spreadsheet in Python with OfficeAgent. Change workbook inputs, update Excel formulas and check the stored formula before recalculation. Use for targeted cell edits in pricing models and budgets.
 ---
 
 # Excel cell edits
@@ -25,6 +25,8 @@ Read the JSON preview and compare it with the requested changes. Stop here for a
 
 ## Check the copy
 
-The script reopens the file and checks its hash against the receipt. Reopen the copy and verify the input values, stored formulas and retained number formats. OfficeAgent does not calculate the workbook. Cached totals may be absent or stale. Recalculate in Excel before reporting totals, or disclose that recalculation is pending. The example sets Pricing!B2 to 15 and changes the discount to 10%. After recalculation D8 should be 21,438.
+The script reopens the file and checks its hash against the receipt. Reopen the copy and verify the input values, stored formulas and retained number formats. The Python API does not calculate the workbook. Cached totals may be absent or stale. Recalculate in Excel before reporting totals, or disclose that recalculation is pending. The example sets Pricing!B2 to 15 and changes the discount to 10%. After recalculation D8 should be 21,438.
+
+The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
 
 [Example input](assets/pricing-model.xlsx) · [Expected output](assets/expected.xlsx) · [Error recovery](https://ilia-sokolov.github.io/officeagent-python/agents/#recover-without-guessing)

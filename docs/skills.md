@@ -10,6 +10,10 @@ Give a coding agent a reusable workflow for an existing file. Each skill works i
 | “Make a quote with two items from this Word template.” | [docx-template-fill](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-template-fill) | Customer fields, row count and remaining placeholders |
 | “Change the days to 15 and the discount to 10%.” | [xlsx-cell-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/xlsx-cell-edit) | Inputs, stored formulas and totals after Excel recalculates |
 | “Update the deck title and add Q4 to this chart.” | [pptx-template-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/pptx-template-edit) | Named shape, chart values, embedded workbook and slide layout |
+| "Compare the two clean drafts and mark the differences." | [`docx-compare`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-compare) | Author, coverage and revision pairs |
+| "Reply to the liability question and leave it open." | [`docx-review-comments`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-review-comments) | Parent thread and resolution state |
+| "Generate a quote per customer order from this CSV." | [`csv-to-word`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/csv-to-word) | Quote numbers, customers and row counts |
+| "Refresh the chart from this workbook." | [`excel-to-powerpoint`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/excel-to-powerpoint) | Categories, numeric series and embedded workbook |
 
 ## Install for one project
 
@@ -40,10 +44,19 @@ npx skills add ilia-sokolov/officeagent-python --skill xlsx-cell-edit --project
 npx skills add ilia-sokolov/officeagent-python --skill pptx-template-edit --project
 ```
 
-To install all four for Codex and Claude Code together, run
+For comparisons, comment replies, CSV batches or a chart refresh from Excel, choose one of these commands.
 
 ```sh
-npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes docx-template-fill xlsx-cell-edit pptx-template-edit --agent codex claude-code --project
+npx skills add ilia-sokolov/officeagent-python --skill docx-compare --project
+npx skills add ilia-sokolov/officeagent-python --skill docx-review-comments --project
+npx skills add ilia-sokolov/officeagent-python --skill csv-to-word --project
+npx skills add ilia-sokolov/officeagent-python --skill excel-to-powerpoint --project
+```
+
+To install all eight for Codex and Claude Code together, run
+
+```sh
+npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes docx-template-fill xlsx-cell-edit pptx-template-edit docx-compare docx-review-comments csv-to-word excel-to-powerpoint --agent codex claude-code --project
 ```
 
 Without Node.js, copy the complete skill folder from GitHub into your project's `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep the `scripts` and `assets` folders together. Start a fresh session in that project and check that the skill appears. You can also [use the Python API directly](agents.md).

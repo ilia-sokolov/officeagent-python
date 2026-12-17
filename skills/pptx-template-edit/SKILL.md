@@ -1,6 +1,6 @@
 ---
 name: pptx-template-edit
-description: Edit an existing PowerPoint PPTX template or quarterly deck with OfficeAgent in Python. Use to fill named text shapes or replace native chart categories and series while retaining the slide layout.
+description: Edit a PPTX template in Python with OfficeAgent. Fill named slide placeholders, change presentation titles or update native PowerPoint chart data while keeping the deck layout. Use excel-to-powerpoint for workbook inputs.
 ---
 
 # PowerPoint template edits

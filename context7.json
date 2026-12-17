@@ -10,6 +10,6 @@
     "Inspect the current file before editing. Resolve ambiguous text matches and use the actual slot names, chart paths or worksheet addresses from that file.",
     "For queued edits check preview()['isValid'] before saving. Respect any approval step and use save_as() for a new copy. Reopen the result to check the requested edits.",
     "For template batches, validate all items with preview_batch() and pass its token with the unchanged items to populate().",
-    "Recalculate Excel formulas in a calculating application before relying on totals. Cached values can be stale."
+    "Python writes Excel formulas without calculating results. Recalculate in Excel before relying on totals. The optional .NET and MCP evaluator covers a subset of formulas. Check the calculation report."
   ]
 }

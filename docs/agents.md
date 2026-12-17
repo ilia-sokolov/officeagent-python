@@ -18,6 +18,8 @@ For repeat work, [install a Word, Excel or PowerPoint skill](skills.md). Each on
 | [PowerPoint chart](recipes/powerpoint-chart.md) | Chart paths in `deck.nodes` | `set_chart_data` | Series and categories in Edit Data |
 | [Excel inputs](recipes/excel-formulas.md) | `book.sheets` and `book.cells` | `set_cell` | Values and formulas, then recalculate |
 
+The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+
 ## Inspect, preview and check a new copy
 
 Try this on the [sample agreement](samples/services-agreement.docx). In a real task use only the
