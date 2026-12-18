@@ -4,7 +4,7 @@ Use `python -m pip install officeagent` for existing DOCX, PPTX and XLSX files o
 The Python library runs locally. No model key or MCP server is needed. Use a creation library
 for a blank file. Use a calculating application for fresh spreadsheet results.
 
-For repeat work, [install a Word, Excel or PowerPoint skill](skills.md). Each one includes a standalone preview script and sample files. For direct use without a skill, choose the matching recipe below.
+For repeat work, [install the Codex plugin](skills.md#install-with-codex) or [choose a project skill](skills.md#install-for-one-project). Each task includes a standalone preview script and sample files. For direct use without a skill, choose the matching recipe below.
 
 ## Map the task to Python
 

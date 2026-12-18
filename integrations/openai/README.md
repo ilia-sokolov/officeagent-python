@@ -1,6 +1,21 @@
 # OfficeAgent Skills for OpenAI
 
-Build from the repository root with `python scripts/package_openai.py`. The output is `dist/officeagent-skills.zip`. Upload only this ZIP to the [OpenAI Plugins dashboard](https://platform.openai.com/plugins) after choosing the verified publisher. This package has its own version. Increase it when submitting a changed ZIP. Keep MCP distribution separate because the [submission guide](https://developers.openai.com/plugins/deploy/submission) currently excludes adding a server to an existing skills-only listing.
+[Install from GitHub with Codex](../../docs/skills.md#install-with-codex) to use the eight Python workflows and their selection guide. No MCP server is bundled.
+
+## Update the marketplace
+
+Edit the sources in `skills/` and `integrations/openai/`. Bump the plugin version in `plugin.json` here when the installed contents change. The plugin and Python package have independent versions.
+
+From the repository root, run
+
+```sh
+python scripts/package_openai.py --sync-marketplace
+python scripts/package_openai.py --check-marketplace
+```
+
+Commit the generated files in `.agents/plugins/officeagent-skills/` with the source changes. Codex loads the directory directly from the Git snapshot. CI checks it against the files in `dist/officeagent-skills.zip`. Review unexpected files manually. The generator never removes them. Keep private documents outside the installable tree.
+
+To test a branch, use a fresh Codex profile outside the checkout and add the repository with `--ref BRANCH` before installing the plugin. The [OpenAI Plugins dashboard](https://platform.openai.com/plugins) is a separate distribution channel. Check eligibility before uploading a ZIP there.
 
 ## Review checklist
 

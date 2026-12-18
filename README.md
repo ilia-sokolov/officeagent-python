@@ -61,13 +61,23 @@ Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name
 
 ## Working with an agent
 
-Install a [task skill](https://ilia-sokolov.github.io/officeagent-python/skills/) for Word redlines, comparisons, comment replies, template fills, CSV batches, Excel cells, PowerPoint charts or Excel-to-PowerPoint updates. Each includes a preview script, sample input and expected output. For example, from a project with Node.js available, run
+**Codex** users can install all eight workflows and a guide that selects the right one. Use the Python 3.10+ environment where Codex will run the scripts.
+
+```sh
+python -m pip install officeagent
+codex plugin marketplace add ilia-sokolov/officeagent-python
+codex plugin add officeagent-skills@officeagent
+```
+
+Start a new session and try the [sample preview](https://ilia-sokolov.github.io/officeagent-python/skills/#try-a-preview). The [Codex setup guide](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-codex) covers checks, updates and removal.
+
+For **one project**, install a [task skill](https://ilia-sokolov.github.io/officeagent-python/skills/) for Word redlines, comparisons, comment replies, template fills, CSV batches, Excel cells, PowerPoint charts or Excel-to-PowerPoint updates. Each includes a preview script, sample input and expected output. For example, from a project with Node.js available, run
 
 ```sh
 npx skills add ilia-sokolov/officeagent-python --skill docx-tracked-changes --project
 ```
 
-To bundle the eight workflows for OpenAI hosts, [build the skills plugin](https://github.com/ilia-sokolov/officeagent-python/tree/main/integrations/openai). For an MCP session, see the [VS Code and Cursor setup](https://ilia-sokolov.github.io/OfficeAgent.NET/editors/).
+For an MCP session, see the [VS Code and Cursor setup](https://ilia-sokolov.github.io/OfficeAgent.NET/editors/).
 
 A coding agent can use the same Python directly. Give it a file, an exact change and a way to verify the result.
 
