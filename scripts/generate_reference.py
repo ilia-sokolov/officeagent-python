@@ -113,6 +113,8 @@ def index():
            "- [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)\n"
            "- [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)")
     yield "## Installable agent skills"
+    yield ("- [Install the eight workflows from the OfficeAgent GitHub marketplace for Codex]"
+           "(https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-codex)")
     for path in sorted((DOCS.parent / "skills").glob("*/SKILL.md")):
         name = path.parent.name
         title = next(line[2:] for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("# "))
