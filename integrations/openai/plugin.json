@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "officeagent-skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Preview changes to existing Word, Excel and PowerPoint files with OfficeAgent for Python. Compare drafts, review comments, generate quotes and refresh native charts.",
   "author": {"name": "Ilia Sokolov", "url": "https://github.com/ilia-sokolov"},
   "homepage": "https://ilia-sokolov.github.io/officeagent-python/",

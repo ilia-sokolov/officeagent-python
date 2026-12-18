@@ -1,6 +1,7 @@
 """Check the exact portable plugin layout without installing anything into a host."""
 import json
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -37,7 +38,15 @@ def test_package(tmp_path):
             assert 48 <= width == height <= 4096
         expected = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
         assert {n.split("/")[1] for n in names if n.endswith("/SKILL.md")} == expected | {"officeagent-workflows"}
+        for entry in names:
+            if not entry.endswith("/SKILL.md"):
+                continue
+            instructions = package.read(entry).decode("utf-8")
+            assert not re.search(r"https?://", instructions, re.IGNORECASE), entry
+            for target in re.findall(r"\]\(([^)]+)\)", instructions):
+                assert f"{entry.rsplit('/', 1)[0]}/{target}" in names, (entry, target)
         for skill in expected:
+            assert b"## Recover safely" in package.read(f"skills/{skill}/SKILL.md")
             assert f"skills/{skill}/scripts/edit.py" in names
             assert f"skills/{skill}/assets/edits.json" in names
             assert any(n.startswith(f"skills/{skill}/assets/expected") for n in names)
