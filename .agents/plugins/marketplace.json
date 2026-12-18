@@ -1,0 +1,20 @@
+{
+  "name": "officeagent",
+  "interface": {
+    "displayName": "OfficeAgent"
+  },
+  "plugins": [
+    {
+      "name": "officeagent-skills",
+      "source": {
+        "source": "local",
+        "path": "./.agents/plugins/officeagent-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

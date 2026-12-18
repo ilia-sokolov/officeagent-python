@@ -2,6 +2,8 @@
 
 Give a coding agent a reusable workflow for an existing file. Each skill works independently and includes a Python script, a JSON edit plan, a sample document and an example result. The scripts use local files and need no model key or MCP server.
 
+Install [all eight workflows in Codex](#install-with-codex) or [select skills for one project](#install-for-one-project). Choose one route to avoid duplicate skills.
+
 ## Choose a task
 
 | Ask your agent | Skill and source | What to verify |
@@ -14,6 +16,37 @@ Give a coding agent a reusable workflow for an existing file. Each skill works i
 | "Reply to the liability question and leave it open." | [`docx-review-comments`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-review-comments) | Parent thread and resolution state |
 | "Generate a quote per customer order from this CSV." | [`csv-to-word`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/csv-to-word) | Quote numbers, customers and row counts |
 | "Refresh the chart from this workbook." | [`excel-to-powerpoint`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/excel-to-powerpoint) | Categories, numeric series and embedded workbook |
+
+## Install with Codex
+
+The [OfficeAgent marketplace on GitHub](https://github.com/ilia-sokolov/officeagent-python/blob/main/.agents/plugins/marketplace.json) offers **OfficeAgent Skills**. It includes the eight tasks above and a guide called `officeagent-workflows` that helps Codex choose between them. This is a GitHub installation, independent of the public OpenAI directory.
+
+Use Git, a Codex CLI with `codex plugin add` and Python 3.10+ in the environment where Codex runs commands. The plugin is installed for your Codex profile. Install the Python package separately in each project environment that needs it.
+
+```sh
+python -m pip install officeagent
+codex plugin marketplace add ilia-sokolov/officeagent-python
+codex plugin add officeagent-skills@officeagent
+codex plugin list --marketplace officeagent
+```
+
+Look for `officeagent-skills@officeagent` with status `installed, enabled`. Start a new Codex session in the project and [try the sample preview](#try-a-preview). If the CLI lacks plugin commands, use the project installation below.
+
+To refresh the GitHub catalog and check the installed version, run
+
+```sh
+codex plugin marketplace upgrade officeagent
+codex plugin list --marketplace officeagent
+```
+
+To remove the plugin and its catalog from this profile, run
+
+```sh
+codex plugin remove officeagent-skills@officeagent
+codex plugin marketplace remove officeagent
+```
+
+The Python package and your documents remain in place. See [OpenAI's marketplace guide](https://developers.openai.com/plugins/build/plugins) for Git references and desktop setup.
 
 ## Install for one project
 

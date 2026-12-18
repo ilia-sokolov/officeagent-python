@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "officeagent-skills",
+  "version": "0.1.0",
+  "description": "Preview changes to existing Word, Excel and PowerPoint files with OfficeAgent for Python. Compare drafts, review comments, generate quotes and refresh native charts.",
+  "author": {"name": "Ilia Sokolov", "url": "https://github.com/ilia-sokolov"},
+  "homepage": "https://ilia-sokolov.github.io/officeagent-python/",
+  "repository": "https://github.com/ilia-sokolov/officeagent-python",
+  "license": "MIT",
+  "keywords": ["docx", "tracked changes", "xlsx", "formulas", "pptx", "charts", "templates", "python"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OfficeAgent Skills",
+        "shortDescription": "Edit Word, Excel and slides",
+        "longDescription": "Preview a contract redline, compare clean drafts or reply to a Word comment. Fill a Word template with line items or create a batch of quotes from CSV. Change Excel inputs and formulas or update a PowerPoint chart from verified workbook values. Each workflow includes fictional files and a Python helper that previews edits before writing a new copy. Requires a host with local file access, Python 3.10+ and the officeagent package. Excel formula evaluation requires a calculating application. This skills package provides no storage connection or MCP server.",
+        "developerName": "Ilia Sokolov",
+        "category": "Productivity",
+        "websiteURL": "https://ilia-sokolov.github.io/officeagent-python/",
+        "supportURL": "https://github.com/ilia-sokolov/officeagent-python/issues",
+        "capabilities": ["Review Word documents", "Fill templates", "Update cells and formulas", "Refresh native charts"],
+        "defaultPrompt": [
+          "Preview a tracked payment term change in my Word agreement and keep the earlier revisions.",
+          "Check the discount formula in my Excel workbook and preview a change to 10%.",
+          "Preview a PowerPoint chart update using the verified values in my quarterly workbook."
+        ],
+        "brandColor": "#155D64",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

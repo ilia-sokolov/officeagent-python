@@ -10,6 +10,8 @@
 
 ## Installable agent skills
 
+- [Install the eight workflows from the OfficeAgent GitHub marketplace for Codex](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-codex)
+
 - [Generate Word quotes from CSV](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/csv-to-word/SKILL.md)
 
 - [Compare Word drafts](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/skills/docx-compare/SKILL.md)

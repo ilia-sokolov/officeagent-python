@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "slide256/Title 1": "Q4 Client Review"
+  },
+  "chart": {
+    "path": "chart#258/3",
+    "categories": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "series": {
+      "Revenue": [
+        41,
+        44.5,
+        47,
+        52.5
+      ],
+      "Target": [
+        40,
+        45,
+        50,
+        52
+      ]
+    }
+  }
+}
