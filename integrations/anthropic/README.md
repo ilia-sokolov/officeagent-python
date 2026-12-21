@@ -4,7 +4,7 @@ The root marketplace points to `plugins/officeagent-python`. The GitHub plugin i
 
 ## Prepare a directory submission
 
-Use the repository subdirectory `integrations/anthropic/review` for the guidance-only candidate. It contains nine Markdown skills, the MIT license and a Claude manifest. It assumes OfficeAgent for Python is already available. The included instructions describe the direct API. The GitHub distribution adds the runnable helpers and synthetic files. Never advertise those helpers as bundled in the directory edition.
+Use the repository subdirectory `integrations/anthropic/review` for the guidance-only candidate. It contains nine Markdown skills, the MIT license, an icon and a Claude manifest. It assumes OfficeAgent for Python is already available. The included instructions describe the direct API. The GitHub distribution adds the runnable helpers and synthetic files. Never advertise those helpers as bundled in the directory edition.
 
 Suggested listing text
 
@@ -15,6 +15,8 @@ Example requests
 - Compare my clean Word drafts and flag any changes that cannot be represented.
 - Preview a discount formula update and tell me whether the total is current.
 - Refresh the editable sales chart from my verified Excel values.
+
+[Privacy policy](../../PRIVACY.md) · [Support](../../SUPPORT.md)
 
 ## Release checks
 
