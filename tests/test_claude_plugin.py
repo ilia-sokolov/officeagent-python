@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 
@@ -20,6 +21,13 @@ def test_claude_catalog_and_skills():
     for edition in (FULL, REVIEW):
         meta = json.loads((edition / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         assert meta["name"] == catalog["name"] == entry["name"] == "officeagent-python"
+        assert meta["displayName"] == "OfficeAgent for Python"
+        assert meta["privacyPolicyUrl"] == meta["repository"] + "/blob/main/PRIVACY.md"
+        assert (ROOT / "PRIVACY.md").is_file()
+        icon = (edition / meta["icon"]).read_bytes()
+        assert icon.startswith(b"\x89PNG\r\n\x1a\n") and len(icon) < 2_000_000
+        width, height = struct.unpack(">II", icon[16:24])
+        assert 512 <= width == height <= 2048
         assert not {"mcpServers", "hooks", "agents"} & meta.keys()
         assert {p.parent.name for p in edition.glob("skills/*/SKILL.md")} == expected
         for name in expected:
@@ -34,7 +42,7 @@ def test_claude_catalog_and_skills():
                     assert (edition / file.parent / target).is_file()
             else:
                 assert not re.search(r"https?://|```|\bpip\b|\bnpx\b|\binstall\b|--save|\$\{?", body, re.I)
-    assert all(p.name in {"LICENSE", "plugin.json", "SKILL.md"}
+    assert all(p.name in {"LICENSE", "plugin.json", "SKILL.md", "icon.png"}
                for p in REVIEW.rglob("*") if p.is_file())
 
 
