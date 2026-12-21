@@ -20,7 +20,9 @@ Example requests
 
 ## Release checks
 
-Bump the version in `integrations/anthropic/plugin.json` for each release. Edit the canonical skills under `skills/`, the shared router in `integrations/openai/workflows.md` and the API notes in `scripts/package_claude.py`. Regenerate and review both trees.
+For a directory release, bump the version in `integrations/anthropic/directory.json`. Its local Python guide lives in `integrations/anthropic/workflows.md`. Keep the API notes in `scripts/package_claude.py` limited to authorised local copies.
+
+For a GitHub marketplace release, bump `integrations/anthropic/plugin.json`. The marketplace shares its routing guide with Codex in `integrations/openai/workflows.md`. Both editions use task descriptions from `skills/`. Regenerate and review both trees.
 
 ```sh
 python scripts/package_claude.py --sync

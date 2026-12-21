@@ -34,13 +34,19 @@ def test_claude_catalog_and_skills():
             file = Path("skills") / name / "SKILL.md"
             body = (edition / file).read_text(encoding="utf-8")
             canonical = (ROOT / ".agents/plugins/officeagent-skills" / file).read_text(encoding="utf-8")
-            assert body.partition("\n---\n")[0] == canonical.partition("\n---\n")[0]
+            if edition == REVIEW and name == "officeagent-workflows":
+                assert body == (ROOT / "integrations/anthropic/workflows.md").read_text(encoding="utf-8")
+                assert all(f"`{task}`" in body for task in expected - {name})
+            else:
+                assert body.partition("\n---\n")[0] == canonical.partition("\n---\n")[0]
             assert f"name: {name}" in body.splitlines()
             if edition == FULL:
                 assert body == canonical
                 for target in re.findall(r"\]\(([^)]+)\)", body):
                     assert (edition / file.parent / target).is_file()
             else:
+                assert "local" in body and "Python" in body
+                assert not re.search(r"\b(mcp|server|connector|connection|cli|shell)\b", body, re.I)
                 assert not re.search(r"https?://|```|\bpip\b|\bnpx\b|\binstall\b|--save|\$\{?", body, re.I)
     assert all(p.name in {"LICENSE", "plugin.json", "SKILL.md", "icon.png"}
                for p in REVIEW.rglob("*") if p.is_file())
