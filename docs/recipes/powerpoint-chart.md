@@ -1,4 +1,4 @@
-# Update an existing PowerPoint chart in Python
+# Update a PowerPoint chart and its embedded Excel data in Python
 
 Add Q4 values to the revenue chart while keeping the slide and chart type.
 

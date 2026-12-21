@@ -105,6 +105,39 @@ def operations(client):
             yield title + ": " + (fields or "none")
 
 
+def tasks():
+    # Keep input, expected output and acceptance criteria together for programmatic discovery.
+    cases = {
+        "tracked-changes": ("services-agreement.docx", "reviewed.docx", "Check prior revisions, new author and comment anchor."),
+        "compare-docx": ("agreement-ours.docx agreement-theirs.docx", "agreement-redline.docx", "Require complete comparison and both revision pairs."),
+        "comments": ("services-agreement.docx", "thread.docx", "Check reply parent, resolution state and separate invoice question."),
+        "preserve-review": ("services-agreement.docx", "term.docx", "Keep original markup and add one replacement pair."),
+        "excel-formulas": ("pricing-model.xlsx", "updated.xlsx", "Read D6 as an expression and compare number formats."),
+        "excel-cache": ("pricing-model.xlsx", "", "Read formula and cached D8 separately. A cache cannot establish freshness."),
+        "excel-calculation": ("pricing-model.xlsx", "forecast.xlsx", "Check 21438 in memory. The formulas evaluator does not update the file."),
+        "powerpoint-chart": ("quarterly-review.pptx", "updated.pptx", "Inspect both series and the embedded workbook."),
+        "excel-to-powerpoint": ("results.xlsx quarterly-review.pptx", "from-excel.pptx", "Require verified literals and compare both series."),
+        "powerpoint-template": ("quarterly-review.pptx", "client.pptx", "Check slide count, title and subtitle."),
+        "docxtpl-review": ("notice-template.docx", "draft.docx negotiation.docx", "Check rendered buyer and native revision pair."),
+        "pandas-word": ("quote-template.docx quotes.csv", "proposal.docx", "Check both Contoso rows and exclude other orders."),
+        "csv-to-word": ("quote-template.docx quotes.csv", "Q-2026-0143.docx Q-2026-0144.docx", "Check group counts, prices and buyer names."),
+    }
+    result = []
+    for slug, (inputs, outputs, verify) in cases.items():
+        page = (DOCS / f"recipes/{slug}.md").read_text(encoding="utf-8")
+        files = []
+        for name in inputs.split():
+            folder = "samples" if (DOCS / "samples" / name).exists() else "outputs"
+            files.append(f"../{folder}/{name}")
+        requirement = page.split("python -m pip install ", 1)[1].split("`", 1)[0]
+        result.append({"title": page.splitlines()[0][2:], "guide": f"./{slug}/",
+                       "markdown": f"https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/{slug}.md",
+                       "requirements": requirement.replace('"', "").split(),
+                       "inputs": files, "outputs": [f"../outputs/{n}" for n in outputs.split()],
+                       "verify": verify})
+    yield json.dumps({"schemaVersion": 1, "tasks": result}, indent=2, ensure_ascii=False)
+
+
 def index():
     yield "# OfficeAgent for Python"
     yield "> Local Python library for editing existing DOCX, PPTX and XLSX files. Install with pip install officeagent."
@@ -112,7 +145,9 @@ def index():
     yield ("- [Agent instructions](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/agents.md)\n"
            "- [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)\n"
            "- [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)")
+    yield "- [Machine-readable task index](https://ilia-sokolov.github.io/officeagent-python/recipes/tasks.json)"
     yield "## Installable agent skills"
+    yield "- [Claude Code workflows](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-claude-code)"
     yield ("- [Install the eight workflows from the OfficeAgent GitHub marketplace for Codex]"
            "(https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-codex)")
     for path in sorted((DOCS.parent / "skills").glob("*/SKILL.md")):
@@ -132,7 +167,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with officeagent.Client() as client:
         for path, content in [("reference/python.md", api()), ("reference/operations.md", operations(client)),
-                              ("llms.txt", index())]:
+                              ("llms.txt", index()), ("recipes/tasks.json", tasks())]:
             file = DOCS / path
             expected = "\n\n".join(content).strip() + "\n"
             if args.check:

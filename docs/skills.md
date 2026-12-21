@@ -2,7 +2,7 @@
 
 Give a coding agent a reusable workflow for an existing file. Each skill works independently and includes a Python script, a JSON edit plan, a sample document and an example result. The scripts use local files and need no model key or MCP server.
 
-Install [all eight workflows in Codex](#install-with-codex) or [select skills for one project](#install-for-one-project). Choose one route to avoid duplicate skills.
+Install all eight workflows in [Claude Code](#install-with-claude-code) or [Codex](#install-with-codex) or [select skills for one project](#install-for-one-project). Choose one route to avoid duplicate skills.
 
 Browse [OfficeAgent on skills.sh](https://skills.sh/ilia-sokolov/officeagent-python) for individual task pages and audit reports. If a search misses a task, use the exact name below with `--skill` or list the repository with `npx skills add ilia-sokolov/officeagent-python --list`. For Python examples in Context7, select [OfficeAgent for Python](https://context7.com/ilia-sokolov/officeagent-python) and describe the edit you need.
 
@@ -18,6 +18,37 @@ Browse [OfficeAgent on skills.sh](https://skills.sh/ilia-sokolov/officeagent-pyt
 | "Reply to the liability question and leave it open." | [`docx-review-comments`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-review-comments) | Parent thread and resolution state |
 | "Generate a quote per customer order from this CSV." | [`csv-to-word`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/csv-to-word) | Quote numbers, customers and row counts |
 | "Refresh the chart from this workbook." | [`excel-to-powerpoint`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/excel-to-powerpoint) | Categories, numeric series and embedded workbook |
+
+## Install with Claude Code
+
+The GitHub plugin includes the eight workflows, their local examples and the `officeagent-workflows` routing guide. Use a project environment with Python 3.10+ and a Claude Code client with plugin support. The plugin supplies no MCP server or hooks.
+
+From a checkout containing the marketplace, run the following at its root. For a GitHub installation once the catalog is on the default branch, replace `.` in the marketplace command with `ilia-sokolov/officeagent-python`.
+
+```sh
+python -m pip install officeagent
+claude plugin marketplace add .
+claude plugin install officeagent-python@officeagent-python
+claude plugin details officeagent-python@officeagent-python
+```
+
+Check for nine skills. Start a new session in a writable folder with a copy of [the contract](samples/services-agreement.docx). Ask “Preview a tracked replacement of thirty days with forty-five days in services-agreement.docx as Legal review. Leave the existing review intact and do not save.” Check the proposed wording and author. If necessary select `/officeagent-python:docx-tracked-changes` explicitly. [Check the sample preview](#try-a-preview).
+
+To refresh the local catalog and plugin, first update the checkout when using a local source.
+
+```sh
+claude plugin marketplace update officeagent-python
+claude plugin update officeagent-python@officeagent-python
+```
+
+To remove the plugin and its catalog, run the following. Your Python environment and project documents remain in place.
+
+```sh
+claude plugin uninstall officeagent-python@officeagent-python
+claude plugin marketplace remove officeagent-python
+```
+
+See [Claude Code marketplace sources](https://code.claude.com/docs/en/plugins/create-marketplace) for local and GitHub installation details.
 
 ## Install with Codex
 

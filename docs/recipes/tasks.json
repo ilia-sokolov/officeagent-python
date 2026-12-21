@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "title": "Create Word tracked changes in Python without Microsoft Word",
+      "guide": "./tracked-changes/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/tracked-changes.md",
+      "requirements": [
+        "officeagent"
+      ],
+      "inputs": [
+        "../samples/services-agreement.docx"
+      ],
+      "outputs": [
+        "../outputs/reviewed.docx"
+      ],
+      "verify": "Check prior revisions, new author and comment anchor."
+    },
+    {
+      "title": "Compare two DOCX files and create a redline in Python",
+      "guide": "./compare-docx/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/compare-docx.md",
+      "requirements": [
+        "officeagent"
+      ],
+      "inputs": [
+        "../outputs/agreement-ours.docx",
+        "../outputs/agreement-theirs.docx"
+      ],
+      "outputs": [
+        "../outputs/agreement-redline.docx"
+      ],
+      "verify": "Require complete comparison and both revision pairs."
+    },
+    {
+      "title": "Reply to an existing Word comment thread in Python",
+      "guide": "./comments/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/comments.md",
+      "requirements": [
+        "officeagent"
+      ],
+      "inputs": [
+        "../samples/services-agreement.docx"
+      ],
+      "outputs": [
+        "../outputs/thread.docx"
+      ],
+      "verify": "Check reply parent, resolution state and separate invoice question."
+    },
+    {
+      "title": "Preserve existing revisions and comments when editing a DOCX in Python",
+      "guide": "./preserve-review/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/preserve-review.md",
+      "requirements": [
+        "officeagent",
+        "python-docx"
+      ],
+      "inputs": [
+        "../samples/services-agreement.docx"
+      ],
+      "outputs": [
+        "../outputs/term.docx"
+      ],
+      "verify": "Keep original markup and add one replacement pair."
+    },
+    {
+      "title": "Change Excel formulas in Python without rebuilding the workbook",
+      "guide": "./excel-formulas/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-formulas.md",
+      "requirements": [
+        "officeagent",
+        "openpyxl"
+      ],
+      "inputs": [
+        "../samples/pricing-model.xlsx"
+      ],
+      "outputs": [
+        "../outputs/updated.xlsx"
+      ],
+      "verify": "Read D6 as an expression and compare number formats."
+    },
+    {
+      "title": "Read an Excel formula and its last saved value in Python",
+      "guide": "./excel-cache/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-cache.md",
+      "requirements": [
+        "openpyxl"
+      ],
+      "inputs": [
+        "../samples/pricing-model.xlsx"
+      ],
+      "outputs": [],
+      "verify": "Read formula and cached D8 separately. A cache cannot establish freshness."
+    },
+    {
+      "title": "Recalculate Excel formulas in Python without opening Excel",
+      "guide": "./excel-calculation/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-calculation.md",
+      "requirements": [
+        "officeagent",
+        "openpyxl",
+        "formulas==1.3.4"
+      ],
+      "inputs": [
+        "../samples/pricing-model.xlsx"
+      ],
+      "outputs": [
+        "../outputs/forecast.xlsx"
+      ],
+      "verify": "Check 21438 in memory. The formulas evaluator does not update the file."
+    },
+    {
+      "title": "Update a PowerPoint chart and its embedded Excel data in Python",
+      "guide": "./powerpoint-chart/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/powerpoint-chart.md",
+      "requirements": [
+        "officeagent"
+      ],
+      "inputs": [
+        "../samples/quarterly-review.pptx"
+      ],
+      "outputs": [
+        "../outputs/updated.pptx"
+      ],
+      "verify": "Inspect both series and the embedded workbook."
+    },
+    {
+      "title": "Refresh a PowerPoint chart from an Excel workbook in Python",
+      "guide": "./excel-to-powerpoint/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-to-powerpoint.md",
+      "requirements": [
+        "officeagent",
+        "openpyxl"
+      ],
+      "inputs": [
+        "../samples/results.xlsx",
+        "../samples/quarterly-review.pptx"
+      ],
+      "outputs": [
+        "../outputs/from-excel.pptx"
+      ],
+      "verify": "Require verified literals and compare both series."
+    },
+    {
+      "title": "Fill a corporate PowerPoint template with Python and python-pptx",
+      "guide": "./powerpoint-template/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/powerpoint-template.md",
+      "requirements": [
+        "officeagent",
+        "python-pptx"
+      ],
+      "inputs": [
+        "../samples/quarterly-review.pptx"
+      ],
+      "outputs": [
+        "../outputs/client.pptx"
+      ],
+      "verify": "Check slide count, title and subtitle."
+    },
+    {
+      "title": "Review a docxtpl contract with python-docx and OfficeAgent",
+      "guide": "./docxtpl-review/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/docxtpl-review.md",
+      "requirements": [
+        "officeagent",
+        "python-docx>=1.1",
+        "docxtpl"
+      ],
+      "inputs": [
+        "../samples/notice-template.docx"
+      ],
+      "outputs": [
+        "../outputs/draft.docx",
+        "../outputs/negotiation.docx"
+      ],
+      "verify": "Check rendered buyer and native revision pair."
+    },
+    {
+      "title": "Fill a Word quote from a pandas DataFrame",
+      "guide": "./pandas-word/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/pandas-word.md",
+      "requirements": [
+        "officeagent",
+        "pandas"
+      ],
+      "inputs": [
+        "../samples/quote-template.docx",
+        "../samples/quotes.csv"
+      ],
+      "outputs": [
+        "../outputs/proposal.docx"
+      ],
+      "verify": "Check both Contoso rows and exclude other orders."
+    },
+    {
+      "title": "Generate Word documents from CSV rows in Python",
+      "guide": "./csv-to-word/",
+      "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/csv-to-word.md",
+      "requirements": [
+        "officeagent"
+      ],
+      "inputs": [
+        "../samples/quote-template.docx",
+        "../samples/quotes.csv"
+      ],
+      "outputs": [
+        "../outputs/Q-2026-0143.docx",
+        "../outputs/Q-2026-0144.docx"
+      ],
+      "verify": "Check group counts, prices and buyer names."
+    }
+  ]
+}

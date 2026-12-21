@@ -69,6 +69,18 @@ def execute(guide, tmp_path, monkeypatch):
     monkeypatch.setattr(urllib.request, "urlretrieve", _serve_samples)
     monkeypatch.setattr(urllib.request, "urlopen", lambda url, **kw: (SAMPLES / url.split("/")[-1]).open("rb"))
     monkeypatch.setattr(builtins, "input", lambda prompt: "y")
+    optional = {
+        "recipes/preserve-review.md": ["docx"],
+        "recipes/excel-formulas.md": ["openpyxl"],
+        "recipes/excel-cache.md": ["openpyxl"],
+        "recipes/excel-calculation.md": ["openpyxl", "formulas"],
+        "recipes/excel-to-powerpoint.md": ["openpyxl"],
+        "recipes/powerpoint-template.md": ["pptx"],
+        "recipes/docxtpl-review.md": ["docx", "docxtpl"],
+        "recipes/pandas-word.md": ["pandas"],
+    }
+    for module_name in optional.get(guide, []):
+        pytest.importorskip(module_name)
     if guide == "integrations.md":
         pytest.importorskip("pandas")
         openai = pytest.importorskip("openai")
@@ -111,6 +123,36 @@ def test_guide_runs(guide, tmp_path, monkeypatch):
         assert any("45 days?" in n for n in nodes)
         assert any("Priya Raman" in n for n in nodes)
         assert sum("by OfficeAgent" in n for n in nodes) == 2
+    elif guide == "recipes/pandas-word.md":
+        with officeagent.open("out/proposal.docx") as proposal:
+            assert "Contoso" in proposal.text and "1,800.00" in proposal.text
+            assert "950.00" in proposal.text and "Fabrikam" not in proposal.text
+    elif guide == "recipes/comments.md":
+        notes = summaries("thread.docx")
+        assert any("reply to comment#1" in n for n in notes)
+        assert any("(resolved)" in n for n in notes)
+    elif guide == "recipes/preserve-review.md":
+        assert sum("by Dana" in n for n in summaries("term.docx")) == 2
+    elif guide == "recipes/excel-to-powerpoint.md":
+        from io import BytesIO
+        from zipfile import ZipFile
+        from xml.etree import ElementTree as ET
+        from openpyxl import load_workbook
+
+        with ZipFile("from-excel.pptx") as deck:
+            chart, = [p for p in deck.namelist() if p.endswith("/charts/chart1.xml")]
+            series = ET.fromstring(deck.read(chart)).findall(".//{*}ser")
+            rows = [[v.text for v in node.findall(".//{*}v")] for node in series]
+            assert [r[:5] for r in rows] == [[label, "Q1", "Q2", "Q3", "Q4"]
+                                             for label in ("Revenue", "Target")]
+            assert [list(map(float, r[5:])) for r in rows] == [[41, 44.5, 47, 52.5], [40, 45, 50, 52]]
+            part, = [p for p in deck.namelist() if "/embeddings/" in p]
+            embedded = load_workbook(BytesIO(deck.read(part)), read_only=True)
+            try:
+                assert list(embedded.active.values)[1:] == [
+                    ("Q1", 41, 40), ("Q2", 44.5, 45), ("Q3", 47, 50), ("Q4", 52.5, 52)]
+            finally:
+                embedded.close()
     elif guide == "integrations.md":
         assert Path("updated.pptx").exists()
         assert any("Review assistant" in n for n in summaries("question.docx"))
@@ -194,3 +236,16 @@ def test_stale_comparison_cannot_be_applied_to_changed_copy(tmp_path, monkeypatc
     with pytest.raises(ValueError, match="Compare the current original again"):
         exec(code, {})
     assert not Path("agreement-redline.docx").exists()
+
+
+def test_chart_import_refuses_formula_inputs(tmp_path, monkeypatch):
+    xlsx = pytest.importorskip("openpyxl")
+    monkeypatch.chdir(tmp_path)
+    book = xlsx.load_workbook(SAMPLES / "results.xlsx")
+    book.active["B3"] = "=44+0.5"
+    book.save("results.xlsx")
+    book.close()
+    code, = BLOCK.findall((DOCS / "recipes/excel-to-powerpoint.md").read_text(encoding="utf-8"))
+    with pytest.raises(ValueError, match="verified numbers"):
+        exec(code, {})
+    assert not Path("from-excel.pptx").exists()

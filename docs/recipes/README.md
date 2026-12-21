@@ -1,14 +1,33 @@
 # Python recipes for Office files
 
-Choose a task. Each example includes its inputs, a complete script and a way to check the output.
+Start with the change you need to make. Each guide includes a runnable example and a way to check the output. The [JSON task index](tasks.json) lists selected workflows with Markdown sources, dependencies, downloadable files and verification steps.
 
-- [Add tracked changes to a Word document in Python](tracked-changes.md)
-- [Compare two DOCX files and create a redline in Python](compare-docx.md)
-- [Read, accept and reject tracked changes in Python](revisions.md)
-- [Add, reply to and resolve Word comments with Python](comments.md)
-- [Replace text in Word while keeping surrounding formatting](replace-text.md)
-- [Fill Word content controls and bookmarks with Python](content-controls.md)
-- [Generate Word documents from CSV rows in Python](csv-to-word.md)
-- [Update an existing PowerPoint chart in Python](powerpoint-chart.md)
-- [Update Excel cells and formulas with Python](excel-formulas.md)
-- [Let an AI agent propose Word edits with human approval](agent-approval.md)
+## Word documents under review
+
+- [Create tracked changes without Microsoft Word](tracked-changes.md)
+- [Compare clean drafts and generate a redline](compare-docx.md)
+- [Preserve earlier revisions and comments with python-docx and OfficeAgent](preserve-review.md)
+- [Reply to a specific comment thread](comments.md)
+- [Read, accept or reject revisions](revisions.md)
+- [Replace text while keeping surrounding formatting](replace-text.md)
+- [Require human approval for an agent’s proposal](agent-approval.md)
+
+## Templates and data
+
+- [Fill content controls and bookmarks](content-controls.md)
+- [Render a contract with docxtpl, then redline it](docxtpl-review.md)
+- [Populate a Word quote from a pandas DataFrame](pandas-word.md)
+- [Generate one Word document per quote number from CSV](csv-to-word.md)
+
+## Excel workbooks
+
+- [Change cells and formulas without rebuilding a workbook](excel-formulas.md)
+- [Distinguish a formula from its cached result with openpyxl](excel-cache.md)
+- [Recalculate the sample without opening Excel](excel-calculation.md)
+
+## PowerPoint presentations
+
+- [Fill named fields and verify them with python-pptx](powerpoint-template.md)
+- [Update a native chart and its embedded spreadsheet](powerpoint-chart.md)
+- [Refresh a PowerPoint chart from an Excel workbook](excel-to-powerpoint.md)
+- [Populate a chart from a pandas DataFrame](../integrations.md#build-a-powerpoint-chart-from-a-pandas-dataframe)
