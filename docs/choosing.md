@@ -11,6 +11,20 @@ under review can all end in .docx. They call for different features.
 | Replace PowerPoint chart data | [python-pptx](https://python-pptx.readthedocs.io/en/latest/api/chart.html#pptx.chart.chart.Chart.replace_data) exposes `Chart.replace_data`. | [Update the existing chart](recipes/powerpoint-chart.md) when a preview and named slide fields are useful too. |
 | Build a workbook or work cell by cell | [openpyxl](https://openpyxl.readthedocs.io/en/stable/tutorial.html) creates and loads workbooks and documents limitations on preserving shapes. | [Change selected inputs](excel.md) when the same application also updates presentations or documents. Recalculate before relying on totals. |
 
+## Combine Python libraries
+
+Keep each file under one writer at a time. Close it before handing the saved copy to the next library. Reopen for inspection without saving through the reader.
+
+| Current workflow | Where to add OfficeAgent | Verification |
+| --- | --- | --- |
+| python-docx | [Add a tracked edit to an existing paragraph](recipes/preserve-review.md) | Earlier review history and new revision pair |
+| docxtpl | [Render the buyer, then redline the term](recipes/docxtpl-review.md) | Reject the revision and keep the rendered buyer |
+| openpyxl | [Change two cells and a formula](recipes/excel-formulas.md), then [calculate in memory](recipes/excel-calculation.md) | Formula string, number format and independent total |
+| python-pptx | [Use existing slide IDs and placeholders](recipes/powerpoint-template.md) | Reopen the slide and check its title and subtitle |
+| pandas | Fill [Word line items](recipes/pandas-word.md) or [a PowerPoint chart](integrations.md#build-a-powerpoint-chart-from-a-pandas-dataframe) | Group membership, prices and category order |
+
+For an Excel source and PowerPoint destination, [refresh a chart from verified workbook values](recipes/excel-to-powerpoint.md).
+
 ## Run a small comparison
 
 These are documented capabilities, not a head-to-head performance test. Use identical input copies

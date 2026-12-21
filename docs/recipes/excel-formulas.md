@@ -1,10 +1,11 @@
-# Update Excel cells and formulas with Python
+# Change Excel formulas in Python without rebuilding the workbook
 
 Change an input and the discount calculation without rewriting the sheet.
 
-Install with `python -m pip install officeagent`. Download into an empty working directory [pricing-model.xlsx](../samples/pricing-model.xlsx).
+Install with `python -m pip install officeagent openpyxl`. Download into an empty working directory [pricing-model.xlsx](../samples/pricing-model.xlsx).
 
 ```python
+from openpyxl import load_workbook
 import officeagent
 
 with officeagent.open("pricing-model.xlsx") as book:
@@ -16,6 +17,14 @@ with officeagent.open("pricing-model.xlsx") as book:
         raise ValueError(report["errors"])
     print(report["changes"])
     book.save_as("updated.xlsx")
+
+before = load_workbook("pricing-model.xlsx", data_only=False)
+after = load_workbook("updated.xlsx", data_only=False)
+assert after["Pricing"]["D6"].value == "=-ROUND(D5*0.1,2)"
+assert after["Pricing"]["D6"].number_format == before["Pricing"]["D6"].number_format
+assert after.sheetnames == before.sheetnames
+before.close()
+after.close()
 ```
 
 ## Calculate Excel formulas
@@ -24,4 +33,4 @@ The Python API writes formulas and requests recalculation when Excel opens the f
 
 ## Check the result
 
-Check the style and formula in D6 and recalculate before using the result. The library does not evaluate formulas. [See the expected totals and cached values](../excel.md).
+Download [the edited workbook](../outputs/updated.xlsx). [Compare the saved cache with a calculated value](excel-calculation.md). Check the style and formula in D6 and recalculate before using the result. The library does not evaluate formulas. [See the expected totals and cached values](../excel.md).

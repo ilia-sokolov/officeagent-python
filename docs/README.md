@@ -7,6 +7,8 @@ about liability. With OfficeAgent, you can change the payment period and add a q
 
 [Run the first example](recipes/tracked-changes.md) · [Open the result in Word](outputs/reviewed.docx)
 
+[Browse runnable tasks](recipes/README.md) · [Combine Python libraries](choosing.md#combine-python-libraries) · [Install for Claude Code](skills.md#install-with-claude-code)
+
 [Install the Codex plugin](skills.md#install-with-codex) for all eight workflows or [choose one agent skill](skills.md#install-for-one-project) for your project.
 
 For C#, the CLI and MCP setup, visit the [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/).

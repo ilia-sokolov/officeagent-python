@@ -8,7 +8,11 @@
 - [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)
 - [Plan operations](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/operations.md)
 
+- [Machine-readable task index](https://ilia-sokolov.github.io/officeagent-python/recipes/tasks.json)
+
 ## Installable agent skills
+
+- [Claude Code workflows](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-claude-code)
 
 - [Install the eight workflows from the OfficeAgent GitHub marketplace for Codex](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-codex)
 
@@ -46,7 +50,7 @@
 
 - [Let an AI agent propose Word edits with human approval](https://ilia-sokolov.github.io/officeagent-python/recipes/agent-approval/)
 
-- [Add, reply to and resolve Word comments with Python](https://ilia-sokolov.github.io/officeagent-python/recipes/comments/)
+- [Reply to an existing Word comment thread in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/comments/)
 
 - [Compare two DOCX files and create a redline in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/compare-docx/)
 
@@ -54,9 +58,23 @@
 
 - [Generate Word documents from CSV rows in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/csv-to-word/)
 
-- [Update Excel cells and formulas with Python](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-formulas/)
+- [Review a docxtpl contract with python-docx and OfficeAgent](https://ilia-sokolov.github.io/officeagent-python/recipes/docxtpl-review/)
 
-- [Update an existing PowerPoint chart in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/powerpoint-chart/)
+- [Read an Excel formula and its last saved value in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-cache/)
+
+- [Recalculate Excel formulas in Python without opening Excel](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/)
+
+- [Change Excel formulas in Python without rebuilding the workbook](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-formulas/)
+
+- [Refresh a PowerPoint chart from an Excel workbook in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-to-powerpoint/)
+
+- [Fill a Word quote from a pandas DataFrame](https://ilia-sokolov.github.io/officeagent-python/recipes/pandas-word/)
+
+- [Update a PowerPoint chart and its embedded Excel data in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/powerpoint-chart/)
+
+- [Fill a corporate PowerPoint template with Python and python-pptx](https://ilia-sokolov.github.io/officeagent-python/recipes/powerpoint-template/)
+
+- [Preserve existing revisions and comments when editing a DOCX in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/preserve-review/)
 
 - [Python recipes for Office files](https://ilia-sokolov.github.io/officeagent-python/recipes/)
 
@@ -64,7 +82,7 @@
 
 - [Read, accept and reject tracked changes in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/revisions/)
 
-- [Add tracked changes to a Word document in Python](https://ilia-sokolov.github.io/officeagent-python/recipes/tracked-changes/)
+- [Create Word tracked changes in Python without Microsoft Word](https://ilia-sokolov.github.io/officeagent-python/recipes/tracked-changes/)
 
 - [Operation dictionaries and results](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
 

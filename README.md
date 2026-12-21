@@ -48,6 +48,8 @@ Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name
 
 ## Choose a task
 
+[Run a Python recipe](https://ilia-sokolov.github.io/officeagent-python/recipes/) · [Use python-docx, docxtpl, openpyxl, python-pptx or pandas](https://ilia-sokolov.github.io/officeagent-python/choosing/#combine-python-libraries) · [Claude Code workflows](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-claude-code)
+
 | Goal | Start with | Example |
 | --- | --- | --- |
 | Review a contract | `track_changes=True`, `replace`, `comment` | [Word revisions and replies](https://ilia-sokolov.github.io/officeagent-python/word-tracked-changes/) |
@@ -60,6 +62,8 @@ Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name
 [pandas and OpenAI examples](https://ilia-sokolov.github.io/officeagent-python/integrations/) · [Compare Python libraries](https://ilia-sokolov.github.io/officeagent-python/choosing/) · [All recipes](https://ilia-sokolov.github.io/officeagent-python/recipes/) · [Operation dictionaries](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
 
 ## Working with an agent
+
+**Claude Code** users can [install the Python plugin](https://ilia-sokolov.github.io/officeagent-python/skills/#install-with-claude-code) to preview a contract edit, check spreadsheet inputs or refresh a deck. It includes local scripts and sample documents.
 
 **Codex** users can install all eight workflows and a guide that selects the right one. Use the Python 3.10+ environment where Codex will run the scripts.
 

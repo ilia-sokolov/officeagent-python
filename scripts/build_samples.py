@@ -1,4 +1,5 @@
-"""Regenerate the downloadable files from the reviewed local guide code and sample data."""
+"""Regenerate downloads from local guide code. Install requirements-examples.txt first."""
+import argparse
 import os
 import officeagent
 import re
@@ -11,7 +12,7 @@ from unittest.mock import patch
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
-def run():
+def run(*, recipes_only=False):
     output = DOCS / "outputs"
     output.mkdir(exist_ok=True)
     for guide, files in {
@@ -21,8 +22,18 @@ def run():
         "powerpoint": ["quarterly-review-q4.pptx"],
         "excel": ["pricing-model-v2.xlsx"],
         "recipes/powerpoint-chart": ["updated.pptx"],
+        "recipes/comments": ["thread.docx"],
+        "recipes/preserve-review": ["term.docx"],
+        "recipes/excel-formulas": ["updated.xlsx"],
+        "recipes/excel-calculation": ["forecast.xlsx"],
+        "recipes/excel-to-powerpoint": ["from-excel.pptx"],
+        "recipes/powerpoint-template": ["client.pptx"],
+        "recipes/docxtpl-review": ["draft.docx", "negotiation.docx"],
+        "recipes/pandas-word": ["out/proposal.docx"],
         "redline": ["reviewed.docx"],
     }.items():
+        if recipes_only and not guide.startswith("recipes/"):
+            continue
         if guide == "redline":
             blocks = [(DOCS / "examples/redline.py").read_text(encoding="utf-8")]
         else:
@@ -33,7 +44,8 @@ def run():
             try:
                 os.chdir(work)
                 if guide.startswith("recipes/"):
-                    shutil.copy(DOCS / "samples/quarterly-review.pptx", work)
+                    for source in (DOCS / "samples").iterdir():
+                        shutil.copy(source, work)
                 scope = {}
                 with patch.object(urllib.request, "urlretrieve", download), patch.object(
                     urllib.request, "urlopen", lambda url, **kw: sample(url).open("rb")
@@ -56,4 +68,6 @@ def download(url, filename):
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recipes-only", action="store_true")
+    run(recipes_only=parser.parse_args().recipes_only)

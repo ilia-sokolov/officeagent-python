@@ -1,0 +1,14 @@
+{
+  "name": "officeagent-python",
+  "metadata": {"description": "Python workflows for Word reviews, Excel inputs and PowerPoint charts."},
+  "owner": {
+    "name": "Ilia Sokolov"
+  },
+  "plugins": [
+    {
+      "name": "officeagent-python",
+      "source": "./plugins/officeagent-python",
+      "description": "Edit existing Word, Excel and PowerPoint files with OfficeAgent for Python. Track revisions, reply to reviewers, fill templates and update editable charts."
+    }
+  ]
+}

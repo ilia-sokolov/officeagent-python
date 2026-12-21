@@ -1,4 +1,4 @@
-# Add tracked changes to a Word document in Python
+# Create Word tracked changes in Python without Microsoft Word
 
 Give the other party a Word revision they can accept or reject. The script downloads the sample in memory. It leaves the original alone.
 

@@ -1,0 +1,20 @@
+{
+  "values": {
+    "QuoteNumber": "Q-2026-0143",
+    "CustomerName": "Contoso Ltd",
+    "QuoteDate": "14 December 2026",
+    "ValidUntil": "13 January 2027"
+  },
+  "records": [
+    {
+      "Description": "Discovery workshop",
+      "Quantity": "2",
+      "UnitPrice": "1,800.00"
+    },
+    {
+      "Description": "Implementation (days)",
+      "Quantity": "15",
+      "UnitPrice": "950.00"
+    }
+  ]
+}

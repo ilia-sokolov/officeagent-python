@@ -53,6 +53,13 @@ nav:
       - CSV to Word: recipes/csv-to-word.md
       - Update a chart: recipes/powerpoint-chart.md
       - Change formulas: recipes/excel-formulas.md
+      - Preserve Word review history: recipes/preserve-review.md
+      - Review a docxtpl contract: recipes/docxtpl-review.md
+      - Generate a quote with pandas: recipes/pandas-word.md
+      - Read formula caches: recipes/excel-cache.md
+      - Recalculate without Excel: recipes/excel-calculation.md
+      - Excel to PowerPoint: recipes/excel-to-powerpoint.md
+      - Fill slide placeholders: recipes/powerpoint-template.md
       - Approve a proposal: recipes/agent-approval.md
   - Reference:
       - Python API: reference/python.md
