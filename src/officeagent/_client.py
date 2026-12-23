@@ -5,7 +5,7 @@ import base64
 import hashlib
 import os
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Union
+from typing import Any, Dict, Iterable, List, Mapping, NamedTuple, Optional, Sequence, Union
 
 from ._engine import STARTUP_TIMEOUT, Engine
 from ._errors import OfficeAgentError, WriteOutcomeUnknownError, refused
@@ -159,6 +159,21 @@ def _batch(items: Sequence[Mapping[str, Any]], options: Mapping[str, Any]) -> Di
     batch: Dict[str, Any] = {"items": [dict(item) for item in items]}
     batch.update(options)
     return batch
+
+
+class CalculationReport(NamedTuple):
+    """Excel results. Skipped cells may still contain stale cached values."""
+    engine: str
+    cells: List[Dict[str, Any]]
+    errors: List[Dict[str, Any]]
+    skipped: List[Dict[str, Any]]
+    circular_reference: bool
+    reason: Optional[str]
+
+    @property
+    def complete(self) -> bool:
+        """True only when every formula has a fresh, non-error result."""
+        return not (self.errors or self.skipped or self.reason or self.circular_reference)
 
 
 class Document:
@@ -329,6 +344,28 @@ class Document:
         self._inspection = None
         self.sha256 = outcome.get("sha256") or self.sha256
         return outcome["report"]
+
+    def calculate(self) -> CalculationReport:
+        """Apply queued edits and calculate Excel formula caches in memory. Inspect report.complete before saving. Skipped cells may retain stale values."""
+        if self.format.lower() != "excel":
+            raise ValueError("Formula calculation requires an Excel workbook.")
+        if not self._client.capabilities().get("formulaCalculation"):
+            raise OfficeAgentError("This engine cannot calculate formulas. Use an engine with "
+                                   "bridge 0.2 and formula calculation.", code="calculation-unavailable")
+        result = self._client.call("calculate", handle=self.handle, plan=self._plan())
+        if not result.get("committed"):
+            raise refused(result.get("report") or {}, "Calculation")
+        self._operations.clear()
+        self._inspection = None
+        self.sha256 = result["sha256"]
+        data = result["report"]["calculation"]
+        cells = data["cells"]
+        return CalculationReport(
+            data["engine"], cells,
+            [c for c in cells if str(c.get("valueKind")).lower() == "error"],
+            [c for c in cells if c["outcome"].lower() != "calculated"],
+            data["circularReference"], data.get("notCalculatedReason"),
+        )
 
     def refresh(self, workbook: Source) -> Dict[str, Any]:
         """Updates the bound values, tables and charts from a workbook, in memory. Refused whole if any binding fails."""

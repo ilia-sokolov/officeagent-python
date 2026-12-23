@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 - Preview-first commands and Excel calculation
+
+- Preview tracked edits, JSON field fills and CSV chart updates. Write only to a new output and verify the receipt.
+- Discover supported operations, example scripts and installed versions offline.
+- Calculate supported Excel formulas with bridge 0.2. Inspect errors and skipped cells before saving. Existing bridge 0.1 engines remain usable for ordinary workflows.
+- Install Claude Code and Codex workflows directly from GitHub and try four new Colab examples.
+
 ## 0.1.1 - Documentation and examples
 
 - Searchable documentation, runnable task recipes, downloadable inputs and outputs, a Python API and plan dictionary reference, and a coding agent guide.

@@ -1,6 +1,6 @@
 # Operation dictionaries and results
 
-Generated from library contract 0.1.0 and engine 1.4.0. Use `doc.add(operation)` for plan verbs. Each dictionary needs `op` and the values for that particular action. The field list describes the wire shape. The engine validates required combinations and target compatibility during preview.
+Generated from library contract 0.2.0. Check `officeagent doctor --json` for the installed engine. Bridge 0.1 lacks the calculate operation. Use `doc.add(operation)` for plan verbs. Each dictionary needs `op` and the values for that particular action. The field list describes the wire shape. The engine validates required combinations and target compatibility during preview.
 
 ## Targets and preview
 
@@ -549,6 +549,14 @@ Formats listed by the engine: PowerPoint
 ### `apply`
 
 Applies a plan to the open document in memory. All or nothing: a refused plan changes nothing. Call save to write the file.
+
+Arguments: `handle`, `plan`
+
+Result: `committed`, `report`, `receipt`, `sha256`
+
+### `calculate`
+
+Apply an Excel plan (possibly empty) and calculate supported formulas in memory. Inspect calculation for skipped cells and errors before saving.
 
 Arguments: `handle`, `plan`
 

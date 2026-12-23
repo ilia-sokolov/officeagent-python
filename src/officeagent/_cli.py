@@ -1,6 +1,6 @@
 """The ``officeagent`` command: the engine's command line, run from the installed engine.
 
-Arguments, stdin, stdout and stderr pass straight through, and the engine's exit code is the
+Existing engine commands pass straight through, and the engine's exit code is the
 command's: 0 done, 1 refused, 2 usage, 3 unreadable, 4 failed, 5 outcome unknown.
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ import subprocess
 import sys
 from typing import List, Optional
 
+from . import _tasks
 from ._engine import find_executable
 from ._errors import EngineError
 
@@ -21,7 +22,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     """Run ``officeagent ARGS...`` and return its exit code."""
     args = sys.argv[1:] if argv is None else argv
     try:
+        if args and (args[0] in _tasks.COMMANDS or
+                     (args[0] == "fill" and any(a == "--data" or a.startswith("--data=") for a in args))):
+            return _tasks.run(args)
         executable = find_executable()
+        if args and args[0] in ("--help", "-h", "help"):
+            print(_tasks.HELP, flush=True)
         return subprocess.run([str(executable), "cli", *args], check=False).returncode
     except EngineError as error:
         return _fail(error.code or "engine-not-found", str(error))

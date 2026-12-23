@@ -7,11 +7,37 @@ about liability. With OfficeAgent, you can change the payment period and add a q
 
 [Run the first example](recipes/tracked-changes.md) · [Open the result in Word](outputs/reviewed.docx)
 
-[Browse runnable tasks](recipes/README.md) · [Combine Python libraries](choosing.md#combine-python-libraries) · [Install for Claude Code](skills.md#install-with-claude-code)
+[Open a Colab notebook](notebooks.md) · [Try the CLI](cli.md) · [Browse runnable tasks](recipes/README.md) · [Combine Python libraries](choosing.md#combine-python-libraries) · [Install for Claude Code](skills.md#install-with-claude-code)
 
 [Install the Codex plugin](skills.md#install-with-codex) for all eight workflows or [choose one agent skill](skills.md#install-for-one-project) for your project.
 
 For C#, the CLI and MCP setup, visit the [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/).
+
+## Install for Claude Code or Codex
+
+Install `officeagent` in the Python environment your agent uses. Choose one GitHub marketplace below. No repository checkout is needed.
+
+**Claude Code**
+
+```sh
+python -m pip install officeagent
+claude plugin marketplace add ilia-sokolov/officeagent-python
+claude plugin install officeagent-python@officeagent-python
+```
+
+**Codex**
+
+```sh
+python -m pip install officeagent
+codex plugin marketplace add ilia-sokolov/officeagent-python
+codex plugin add officeagent-skills@officeagent
+```
+
+Start a new session with a copy of the [sample agreement](https://ilia-sokolov.github.io/officeagent-python/samples/services-agreement.docx). Try this request.
+
+> Preview a tracked change from “thirty days” to “forty-five days” in services-agreement.docx as Legal review. Leave earlier revisions and comments intact. Do not save.
+
+Look for one replacement attributed to Legal review. [Check the installation or update skills](https://ilia-sokolov.github.io/officeagent-python/skills/) · [Run a Python or C# example](https://github.com/ilia-sokolov/officeagent-examples)
 
 ## Start with your task
 

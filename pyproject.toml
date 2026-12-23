@@ -4,18 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "officeagent"
-version = "0.1.1"
+version = "0.2.0"
 description = "Edit existing Word, PowerPoint and Excel files from Python: tracked changes, comments, templates and charts with a preview before saving."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Ilia Sokolov" }]
 requires-python = ">=3.10"
-# Any engine of contract major 0 with this package's contract minor. The client checks the
-# engine's contract version at start and names the versions it needs if they differ.
+# Supports the original 0.1 bridge and the opt-in 0.2 contract for native calculation.
 dependencies = ["officeagent-engine>=1.4.0,<2"]
 keywords = ["docx", "pptx", "xlsx", "word", "powerpoint", "excel", "office", "tracked-changes", "redline",
-            "comments", "templates", "mail-merge", "python-docx", "llm", "agents", "mcp", "langchain"]
+            "comments", "templates", "mail-merge", "python-docx", "llm", "agents", "mcp", "langchain", "claude-code", "codex", "formula-calculation", "powerpoint-charts"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -39,6 +38,8 @@ officeagent = "officeagent._cli:run"
 [project.urls]
 Homepage = "https://github.com/ilia-sokolov/officeagent-python"
 Documentation = "https://ilia-sokolov.github.io/officeagent-python/"
+"Agent workflows" = "https://ilia-sokolov.github.io/officeagent-python/skills/"
+"CLI examples" = "https://ilia-sokolov.github.io/officeagent-python/cli/"
 Changelog = "https://github.com/ilia-sokolov/officeagent-python/blob/main/CHANGELOG.md"
 Engine = "https://github.com/ilia-sokolov/OfficeAgent.NET"
 Issues = "https://github.com/ilia-sokolov/officeagent-python/issues"
@@ -47,7 +48,7 @@ Issues = "https://github.com/ilia-sokolov/officeagent-python/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-officeagent = ["py.typed"]
+officeagent = ["py.typed", "tasks.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

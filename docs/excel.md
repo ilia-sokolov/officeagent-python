@@ -86,7 +86,7 @@ Pricing!D6 |  -> Discount approved by sales on 12 December.
 
 ## When the results are calculated
 
-The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+Ordinary saves request recalculation when Excel opens the file. With bridge 0.2, [calculate supported formulas in Python](recipes/excel-calculation.md#save-calculated-values-with-the-native-evaluator) before saving a copy. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
 
 Python clears the stored result of each formula it writes. Here is how the totals change
 after Excel recalculates the example workbook.

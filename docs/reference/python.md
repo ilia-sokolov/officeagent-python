@@ -184,6 +184,16 @@ Client.merge(sources: Sequence[Source], output: PathLike, *, overwrite: bool=Fal
 
 Joins Word documents in order into `output`. Previews first; refused if any source cannot merge.
 
+## CalculationReport
+
+Excel results. Skipped cells may still contain stale cached values.
+
+### `CalculationReport.complete`
+
+Property returning `bool`.
+
+True only when every formula has a fresh, non-error result.
+
 ## Document
 
 An open document. Edits queue into one plan; :meth:`save` applies them all or none.
@@ -355,6 +365,14 @@ Document.apply() -> Dict[str, Any]
 ```
 
 Applies the queued edits in memory, all or none, and clears the queue. Raises if refused.
+
+### `Document.calculate`
+
+```text
+Document.calculate() -> CalculationReport
+```
+
+Apply queued edits and calculate Excel formula caches in memory. Inspect report.complete before saving. Skipped cells may retain stale values.
 
 ### `Document.refresh`
 

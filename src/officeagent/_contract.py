@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional, TypedDict
 
-CONTRACT_VERSION = '0.1.0'
-CONTRACT_SHA256 = '5dfce598762b75fa58397e6b69537cb10bae37abf10cf1983fb2c34c948733fd'
+CONTRACT_VERSION = '0.2.0'
+CONTRACT_SHA256 = '217039b55e386fd08c8adbc10dd1b3658f591b0cd6f316bdba690a41c9336edc'
 
 # Each operation: (required params, every param).
 OPERATIONS: Dict[str, tuple] = {
     'apply': (('handle', 'plan'), ('handle', 'plan')),
+    'calculate': (('handle', 'plan'), ('handle', 'plan')),
     'capabilities': ((), ()),
     'close': (('handle',), ('handle',)),
     'compare': (('original', 'revised'), ('original', 'revised', 'options')),
@@ -192,6 +193,14 @@ WRITE_OUTCOMES = ('notWritten', 'committed', 'writtenNotRegistered', 'unknown')
 
 class ApplyResult(TypedDict, total=False):
     """Result of ``apply``: Applies a plan to the open document in memory. All or nothing: a refused plan changes nothing. Call save to write the file."""
+
+    committed: bool
+    report: Dict[str, Any]
+    receipt: Optional[Dict[str, Any]]
+    sha256: Optional[str]
+
+class CalculateResult(TypedDict, total=False):
+    """Result of ``calculate``: Apply an Excel plan (possibly empty) and calculate supported formulas in memory. Inspect calculation for skipped cells and errors before saving."""
 
     committed: bool
     report: Dict[str, Any]

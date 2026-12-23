@@ -38,11 +38,15 @@
 
 - [Which Python library should I use for Office files?](https://ilia-sokolov.github.io/officeagent-python/choosing/)
 
+- [Preview Office edits from the command line](https://ilia-sokolov.github.io/officeagent-python/cli/)
+
 - [Update an Excel workbook from Python](https://ilia-sokolov.github.io/officeagent-python/excel/)
 
 - [Connect Python data and model workflows to OfficeAgent](https://ilia-sokolov.github.io/officeagent-python/integrations/)
 
 - [Let a LangChain agent propose Word edits for human approval](https://ilia-sokolov.github.io/officeagent-python/langchain/)
+
+- [Try OfficeAgent in Colab](https://ilia-sokolov.github.io/officeagent-python/notebooks/)
 
 - [Update a PowerPoint deck from Python](https://ilia-sokolov.github.io/officeagent-python/powerpoint/)
 
