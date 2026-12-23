@@ -1,4 +1,10 @@
-# Edit Word, PowerPoint and Excel files with Python
+# Edit Office documents where they live.
+
+**Built for AI agents.** Use the open-source OfficeAgent Python library to edit existing Word, PowerPoint and Excel files locally. Preview a change, save it and check the result without Microsoft Office installed.
+
+[Redline a contract](recipes/tracked-changes.md) · [Refresh a PowerPoint chart](powerpoint.md) · [Calculate Excel formulas](recipes/excel-calculation.md) · [Render pages with .NET](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/)
+
+## Keep the review history in Word
 
 A client asks for 45 days to pay. The contract already has a proposed interest rate change and a question
 about liability. With OfficeAgent, you can change the payment period and add a question while keeping the earlier review in Word.
@@ -11,7 +17,13 @@ about liability. With OfficeAgent, you can change the payment period and add a q
 
 [Install the Codex plugin](skills.md#install-with-codex) for all eight workflows or [choose one agent skill](skills.md#install-for-one-project) for your project.
 
-For C#, the CLI and MCP setup, visit the [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/).
+## Choose the right interface
+
+| Task | How to do it |
+| --- | --- |
+| Edit in place or save a copy | Open a local path in Python and use `save()` or `save_as()`. Python also accepts bytes. For SharePoint, Google Drive and iManage Work, use a configured [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). |
+| Calculate Excel formulas | [Recalculate a forecast](recipes/excel-calculation.md) and check the saved total. Native calculation requires `officeagent` 0.2+ and a calculation-enabled engine. Use Excel for unsupported functions. |
+| Render pages and slides | Use the optional [.NET rendering package](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) with LibreOffice and Poppler to inspect PNG images. Python's preview checks the edit plan. Exact layout can differ in Office. |
 
 ## Install for Claude Code or Codex
 
@@ -69,5 +81,5 @@ Colab runs remotely. Use the public sample there, or run Python locally for priv
 
 - **Choosing a tool?** [Compare Python libraries](choosing.md) using the supplied files.
 - **Working with a coding agent?** [Inspect, edit, verify and recover](agents.md).
-- **Looking for a small script?** [Browse ten standalone recipes](recipes/README.md).
+- **Looking for a small script?** [Browse the standalone recipes](recipes/README.md).
 - **Integrating into an application?** [Python signatures and errors](reference/python.md) · [Operation fields and formats](reference/operations.md).

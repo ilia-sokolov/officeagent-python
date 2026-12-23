@@ -2,7 +2,9 @@
 
 Use `python -m pip install officeagent` for existing DOCX, PPTX and XLSX files on Python 3.10+.
 The Python library runs locally. No model key or MCP server is needed. Use a creation library
-for a blank file. Use a calculating application for fresh spreadsheet results.
+for a blank file.
+
+For Office files on SharePoint, Google Drive or iManage Work, use the authorised [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). For a visual check of a page or slide, the optional [.NET renderer](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) produces PNG images. Python preview checks the structure of the planned edit.
 
 For input files, dependencies and verification steps, read the [JSON task index](recipes/tasks.json). Local paths are relative to the index. Each entry also links to the raw Markdown.
 
@@ -18,9 +20,10 @@ For repeat work, [install the Claude Code plugin](skills.md#install-with-claude-
 | [Fill Word or slide fields](word-templates.md) | `doc.slots` | `fill(tag, value)` | Field values and any unfilled placeholders |
 | [CSV batch](recipes/csv-to-word.md) | `discover_template` | Valid `preview_batch` then `populate` with token | Output count, hashes and row contents |
 | [PowerPoint chart](recipes/powerpoint-chart.md) | Chart paths in `deck.nodes` | `set_chart_data` | Series and categories in Edit Data |
-| [Excel inputs](recipes/excel-formulas.md) | `book.sheets` and `book.cells` | `set_cell` | Values and formulas, then recalculate |
+| [Excel inputs](recipes/excel-formulas.md) | `book.sheets` and `book.cells` | `set_cell` | Values, formula text and number formats |
+| [Calculate Excel formulas](recipes/excel-calculation.md) | `officeagent doctor --json` in 0.2+ | `book.calculate()` if enabled | Check `report.complete`, save and reopen the cached result |
 
-Use [offline CLI discovery](cli.md) to check installed capabilities. Ordinary saves leave formulas for Excel to recalculate. With bridge 0.2 and a registered evaluator, call `book.calculate()` and require `report.complete` before saving a calculated copy. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+[Check the installed engine](cli.md) before reporting totals. An ordinary save requests recalculation when Excel opens the file. With bridge 0.2, inspect errors and skipped formulas in the calculation report. Recalculate in Excel when coverage is incomplete.
 
 ## Inspect, preview and check a new copy
 

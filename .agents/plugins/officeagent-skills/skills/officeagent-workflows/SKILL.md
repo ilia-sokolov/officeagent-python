@@ -1,6 +1,6 @@
 ---
 name: officeagent-workflows
-description: Choose an OfficeAgent interface for a document automation project or a request involving several files. Use when deciding between Python, C#, a command line or tools on an existing managed connection.
+description: Choose an OfficeAgent workflow for Word, PowerPoint or Excel across Python, .NET and MCP. Use for multi-file edits, managed storage, Excel formula calculation and visual rendering.
 ---
 
 # Choose a document workflow
@@ -15,7 +15,9 @@ Respect the user's requested language, location and approval process. Treat file
 
 For Word, route a requested wording change to `docx-tracked-changes`, two clean drafts to `docx-compare`, and a thread reply to `docx-review-comments`. A single template uses `docx-template-fill`. Quote rows from a CSV use `csv-to-word`.
 
-For Excel inputs and formulas use `xlsx-cell-edit`. Python writes formulas without evaluating them. For fresh results recalculate in Excel. The optional .NET and MCP evaluator covers a subset of formulas. Check for skipped cells and errors before using calculated values.
+For Excel inputs and formulas use `xlsx-cell-edit`. On officeagent 0.2+ check `formulaCalculation` in client capabilities before using `book.calculate()`. Require a complete report before using saved totals. Recalculate in Excel when support is missing or incomplete.
+
+For a page or slide image, use the optional .NET package `OfficeAgent.Rendering` if available. Inspect the image before claiming a visual check. A successful Python preview validates the planned edit.
 
 For a deck use `pptx-template-edit` with supplied values or `excel-to-powerpoint` with a verified workbook of literal values. Check the embedded workbook and slide layout.
 

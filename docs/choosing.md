@@ -40,5 +40,4 @@ and record the package version, runtime and any manual repairs for each candidat
    Compare the formula, cached results and the recalculated total of 21,438.
 
 For larger workloads, repeat the exercise on representative documents you are authorised to use.
-A successful preview covers the proposed operations. Office rendering, formula evaluation and
-reviewer approval remain separate checks.
+A successful preview checks the proposed operations. [Calculate supported formulas](recipes/excel-calculation.md) to verify totals. For visual review, [render page images with .NET](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) or open the copy in the target application.

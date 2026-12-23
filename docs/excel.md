@@ -9,6 +9,8 @@ formula and leave a note for the next person who opens the model.
 pip install officeagent
 ```
 
+[Calculate supported Excel formulas](recipes/excel-calculation.md) to verify the new total before passing the workbook to a report or PowerPoint chart. In this example D8 should be **21,438**.
+
 ## Get the sample workbook
 
 A small pricing model: quantities and unit prices, line totals, a subtotal, a discount, VAT and
@@ -97,9 +99,9 @@ after Excel recalculates the example workbook.
 | D6 `=-ROUND(D5*0.1,2)` | -1,275 | -1,985 |
 | D8 `=D5+D6+D7` | 18,870 | 21,438 |
 
-Immediately after saving, the cached result for D6 is empty. D2 and D8 still store their old
+In this example, immediately after saving without calculation, the cached result for D6 is empty. D2 and D8 still store their old
 values (11400 and 18870). A reader using `data_only=True` can therefore see both missing and
-stale data. Recalculate and save in Excel before reading totals or refreshing a report.
+stale data. Verify a complete calculation report or recalculate and save in Excel before using totals.
 For a pandas workflow, use your DataFrame to choose the new inputs, then write just those
 cells to a copy. Check D8 against 21438 after recalculation.
 

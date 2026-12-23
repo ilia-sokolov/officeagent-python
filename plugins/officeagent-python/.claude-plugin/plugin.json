@@ -1,7 +1,7 @@
 {
   "name": "officeagent-python",
-  "version": "0.1.1",
-  "description": "Edit existing Word, Excel and PowerPoint files with OfficeAgent for Python. Track revisions, reply to reviewers, fill templates and update editable charts.",
+  "version": "0.1.2",
+  "description": "Edit existing Word, PowerPoint and Excel files with Python. Preview tracked edits, refresh charts and check formula calculation before reporting totals.",
   "author": {
     "name": "Ilia Sokolov"
   },

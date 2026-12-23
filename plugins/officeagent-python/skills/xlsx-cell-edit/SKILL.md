@@ -27,9 +27,11 @@ Read the JSON preview and compare it with the requested changes. Stop here for a
 
 ## Check the copy
 
-The script reopens the file and checks its hash against the receipt. Reopen the copy and verify the input values, stored formulas and retained number formats. The Python API does not calculate the workbook. Cached totals may be absent or stale. Recalculate in Excel before reporting totals, or disclose that recalculation is pending. The example sets Pricing!B2 to 15 and changes the discount to 10%. After recalculation D8 should be 21,438.
+The script reopens the file and checks its hash against the receipt. Reopen the copy and verify the input values, stored formulas and retained number formats. The helper saves the edits and requests recalculation when Excel opens the file. The sample changes Pricing!B2 to 15 and the discount to 10%. After recalculation Pricing!D8 should be 21,438.
 
-The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional .NET formula evaluator and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+## Calculate Excel formulas
+
+When fresh totals are requested, check `officeagent doctor --json` on version 0.2 or later. If `calculation` is true, use `officeagent calculate edited.xlsx --json` on the edited copy. Check the report for skipped formulas, errors or circular references. To persist a complete result after approval, use the same command with `-o calculated.xlsx` and a fresh destination. Verify the saved total. If calculation is unavailable or incomplete, recalculate in Excel or report that totals remain unverified.
 
 [Example input](assets/pricing-model.xlsx) · [Expected output](assets/expected.xlsx)
 
