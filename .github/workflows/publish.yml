@@ -84,6 +84,10 @@ jobs:
           python -m pip install dist/*.whl pytest
           python -m pip check
           cp -r tests docs skills context7.json skills.sh.json README.md PRIVACY.md LICENSE integrations scripts plugins .agents .claude-plugin contract "$RUNNER_TEMP/"
+          # The drift check compares this source file to the vendored JSON.
+          # Keep the source tree off sys.path so runtime tests still exercise the wheel.
+          mkdir -p "$RUNNER_TEMP/src/officeagent"
+          cp src/officeagent/_contract.py "$RUNNER_TEMP/src/officeagent/"
           cd "$RUNNER_TEMP/tests"
           python -m pytest -ra -p no:cacheprovider .
 
