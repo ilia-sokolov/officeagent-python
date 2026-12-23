@@ -159,7 +159,7 @@ class Engine:
     # ── Internals ─────────────────────────────────────────────────────
 
     def _command(self) -> List[str]:
-        return [str(self.executable), "--bridge"]
+        return [str(self.executable), "--bridge", "--contract=0.2"]
 
     def _hello(self, timeout: float) -> Dict[str, Any]:
         from . import __version__
@@ -183,12 +183,12 @@ class Engine:
         finally:
             timer.cancel()
         engine_contract = hello.get("contractVersion", "")
-        if not accepts(engine_contract):
+        if not (accepts(engine_contract) or accepts(engine_contract, "0.1.0")):
             self.close()
             raise EngineVersionMismatch(
                 f"The engine at {self.executable} (version {hello.get('engineVersion')}) speaks library contract "
                 f"{engine_contract}, and this officeagent {__version__} needs contract "
-                f"{_contract.CONTRACT_VERSION}. Install an officeagent version that matches the engine, or the "
+                f"{_contract.CONTRACT_VERSION} or 0.1.x. Install an officeagent version that matches the engine, or the "
                 f"engine version this officeagent requires.")
         return hello
 

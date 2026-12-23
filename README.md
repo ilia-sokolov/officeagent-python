@@ -6,6 +6,32 @@ Preview your edits before saving a copy.
 
 [Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
 
+## Install for Claude Code or Codex
+
+Install `officeagent` in the Python environment your agent uses. Choose one GitHub marketplace below. No repository checkout is needed.
+
+**Claude Code**
+
+```sh
+python -m pip install officeagent
+claude plugin marketplace add ilia-sokolov/officeagent-python
+claude plugin install officeagent-python@officeagent-python
+```
+
+**Codex**
+
+```sh
+python -m pip install officeagent
+codex plugin marketplace add ilia-sokolov/officeagent-python
+codex plugin add officeagent-skills@officeagent
+```
+
+Start a new session with a copy of the [sample agreement](https://ilia-sokolov.github.io/officeagent-python/samples/services-agreement.docx). Try this request.
+
+> Preview a tracked change from “thirty days” to “forty-five days” in services-agreement.docx as Legal review. Leave earlier revisions and comments intact. Do not save.
+
+Look for one replacement attributed to Legal review. [Check the installation or update skills](https://ilia-sokolov.github.io/officeagent-python/skills/) · [Run a Python or C# example](https://github.com/ilia-sokolov/officeagent-examples)
+
 ## Try a Word redline
 
 A client asks for 45 days to pay. The contract already has a proposed interest rate change and a question
@@ -45,6 +71,12 @@ Open `reviewed.docx` in Word and select **Review > All Markup**. In clause 3, **
 changes **thirty days** to **forty-five days**. The earlier interest rate revision is still
 pending. For your own document, skip the download and pass its path to `officeagent.open`.
 Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name on each run.
+
+## Try the command line
+
+Run `officeagent doctor --json` to check the engine and `officeagent examples --task tracked-changes` for a local example. Use `officeagent capabilities --json` to see supported operations. Native Excel calculation requires a calculation-enabled engine with bridge 0.2. Older engines still support ordinary edits.
+
+[Task commands](https://ilia-sokolov.github.io/officeagent-python/cli/) · [Five Colab notebooks](https://ilia-sokolov.github.io/officeagent-python/notebooks/)
 
 ## Choose a task
 
@@ -144,18 +176,14 @@ officeagent fill letter.dotx --set ClientName="Northwind" -o letter.docx
 officeagent preview deck.pptx plan.json
 ```
 
-Writing needs `-o OUT` or `--in-place`, `--dry-run` writes nothing, and `--json` prints one JSON
-object. The exit code says what happened: 0 done, 1 refused, 2 usage, 3 unreadable, 4 failed,
-5 outcome unknown. `officeagent --help` lists the commands; the
-[command line reference](https://github.com/ilia-sokolov/OfficeAgent.NET/blob/main/docs/cli.md)
-describes each.
+The engine's edit commands require `-o OUT` or `--in-place`. The new redline, JSON fill, chart and calculation shortcuts preview by default and accept only fresh output names. Use `--json` for structured results. See the [workflow commands](https://ilia-sokolov.github.io/officeagent-python/cli/) and [engine CLI](https://github.com/ilia-sokolov/OfficeAgent.NET/blob/main/docs/cli.md).
 
 ## Engines and versions
 
 `officeagent` talks to the engine over a line protocol on stdin and stdout
 ([library bridge](https://github.com/ilia-sokolov/OfficeAgent.NET/blob/main/docs/library-bridge.md)).
-Each release is generated from one version of the engine's library contract and accepts any
-`officeagent-engine` release that speaks it, so it installs beside `officeagent-mcp`, which pins
+This release supports both the original bridge 0.1 and calculation-enabled bridge 0.2
+in `officeagent-engine`, so it installs beside `officeagent-mcp`, which pins
 one exact engine version. Upgrading `officeagent-mcp` upgrades the engine both use. If the two
 packages ever need engines that are not compatible, `pip check` names the conflict and
 `officeagent` refuses to start the engine with `EngineVersionMismatch`, naming the versions it

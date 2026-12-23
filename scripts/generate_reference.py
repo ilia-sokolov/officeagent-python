@@ -2,6 +2,7 @@
 import argparse
 import ast
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -66,7 +67,7 @@ def api():
 
 def operations(client):
     yield "# Operation dictionaries and results"
-    yield (f"Generated from library contract {officeagent.CONTRACT_VERSION} and engine {client.engine_version}. "
+    yield (f"Generated from library contract {officeagent.CONTRACT_VERSION}. Check `officeagent doctor --json` for the installed engine. Bridge 0.1 lacks the calculate operation. "
            "Use `doc.add(operation)` for plan verbs. Each dictionary needs `op` and the values for "
            "that particular action. The field list describes the wire shape. The engine validates "
            "required combinations and target compatibility during preview.")
@@ -114,7 +115,7 @@ def tasks():
         "preserve-review": ("services-agreement.docx", "term.docx", "Keep original markup and add one replacement pair."),
         "excel-formulas": ("pricing-model.xlsx", "updated.xlsx", "Read D6 as an expression and compare number formats."),
         "excel-cache": ("pricing-model.xlsx", "", "Read formula and cached D8 separately. A cache cannot establish freshness."),
-        "excel-calculation": ("pricing-model.xlsx", "forecast.xlsx", "Check 21438 in memory. The formulas evaluator does not update the file."),
+        "excel-calculation": ("pricing-model.xlsx", "forecast.xlsx", "Check 21438 in memory. With native calculation, also verify D8 in calculated.xlsx."),
         "powerpoint-chart": ("quarterly-review.pptx", "updated.pptx", "Inspect both series and the embedded workbook."),
         "excel-to-powerpoint": ("results.xlsx quarterly-review.pptx", "from-excel.pptx", "Require verified literals and compare both series."),
         "powerpoint-template": ("quarterly-review.pptx", "client.pptx", "Check slide count, title and subtitle."),
@@ -130,7 +131,8 @@ def tasks():
             folder = "samples" if (DOCS / "samples" / name).exists() else "outputs"
             files.append(f"../{folder}/{name}")
         requirement = page.split("python -m pip install ", 1)[1].split("`", 1)[0]
-        result.append({"title": page.splitlines()[0][2:], "guide": f"./{slug}/",
+        snippets = re.findall(r"^```python\n(.*?)^```", page, re.MULTILINE | re.DOTALL)
+        result.append({"task": slug, "python": snippets, "title": page.splitlines()[0][2:], "guide": f"./{slug}/",
                        "markdown": f"https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/{slug}.md",
                        "requirements": requirement.replace('"', "").split(),
                        "inputs": files, "outputs": [f"../outputs/{n}" for n in outputs.split()],
@@ -167,7 +169,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with officeagent.Client() as client:
         for path, content in [("reference/python.md", api()), ("reference/operations.md", operations(client)),
-                              ("llms.txt", index()), ("recipes/tasks.json", tasks())]:
+                              ("llms.txt", index()), ("recipes/tasks.json", tasks()),
+                              ("../src/officeagent/tasks.json", tasks())]:
             file = DOCS / path
             expected = "\n\n".join(content).strip() + "\n"
             if args.check:

@@ -33,4 +33,4 @@ The Python API writes formulas and requests recalculation when Excel opens the f
 
 ## Check the result
 
-Download [the edited workbook](../outputs/updated.xlsx). [Compare the saved cache with a calculated value](excel-calculation.md). Check the style and formula in D6 and recalculate before using the result. The library does not evaluate formulas. [See the expected totals and cached values](../excel.md).
+Download [the edited workbook](../outputs/updated.xlsx). [Compare the saved cache with a calculated value](excel-calculation.md). Check the style and formula in D6 and recalculate before using the result. Ordinary saves leave calculation to Excel. With bridge 0.2 you can also [calculate explicitly](excel-calculation.md#save-calculated-values-with-the-native-evaluator). [See the expected totals and cached values](../excel.md).

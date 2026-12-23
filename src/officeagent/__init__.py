@@ -19,9 +19,9 @@ import atexit
 import threading
 from typing import Any, Optional, Union
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
-from ._client import Client, Document, PathLike, reconcile  # noqa: E402
+from ._client import CalculationReport, Client, Document, PathLike, reconcile  # noqa: E402
 from ._contract import CONTRACT_VERSION  # noqa: E402
 from ._engine import ENGINE_VARIABLE  # noqa: E402
 from ._errors import (  # noqa: E402
@@ -86,6 +86,7 @@ __all__ = [
     "AlreadyExistsError",
     "AmbiguousTargetError",
     "CONTRACT_VERSION",
+    "CalculationReport",
     "Client",
     "Document",
     "ENGINE_VARIABLE",

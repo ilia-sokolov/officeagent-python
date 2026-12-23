@@ -23,11 +23,11 @@ Browse [OfficeAgent on skills.sh](https://skills.sh/ilia-sokolov/officeagent-pyt
 
 The GitHub plugin includes the eight workflows, their local examples and the `officeagent-workflows` routing guide. Use a project environment with Python 3.10+ and a Claude Code client with plugin support. The plugin supplies no MCP server or hooks.
 
-From a checkout containing the marketplace, run the following at its root. For a GitHub installation once the catalog is on the default branch, replace `.` in the marketplace command with `ilia-sokolov/officeagent-python`.
+Use the public GitHub catalog from any project folder. Contributors testing a local checkout can replace `ilia-sokolov/officeagent-python` with `.` at its root.
 
 ```sh
 python -m pip install officeagent
-claude plugin marketplace add .
+claude plugin marketplace add ilia-sokolov/officeagent-python
 claude plugin install officeagent-python@officeagent-python
 claude plugin details officeagent-python@officeagent-python
 ```

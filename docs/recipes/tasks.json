@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "tasks": [
     {
+      "task": "tracked-changes",
+      "python": [
+        "from urllib.request import urlopen\nimport officeagent\n\nurl = \"https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/samples/services-agreement.docx\"\nwith urlopen(url, timeout=30) as response:\n    contract = response.read()\n\nwith officeagent.open(contract, name=\"contract.docx\", track_changes=True, author=\"Legal review\") as doc:\n    doc.replace(\"thirty days\", \"forty-five days\")\n    doc.comment(\"each undisputed invoice\", \"Can we agree on 45 days?\", author=\"Legal review\")\n    report = doc.preview()\n    if not report[\"isValid\"]:\n        raise ValueError(report[\"errors\"])\n    for change in report[\"changes\"]:\n        print(change[\"verb\"], change[\"context\"], \"->\", change[\"after\"])\n    doc.save_as(\"reviewed.docx\")\n"
+      ],
       "title": "Create Word tracked changes in Python without Microsoft Word",
       "guide": "./tracked-changes/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/tracked-changes.md",
@@ -17,6 +21,10 @@
       "verify": "Check prior revisions, new author and comment anchor."
     },
     {
+      "task": "compare-docx",
+      "python": [
+        "import officeagent\n\nwith officeagent.open(\"agreement-ours.docx\", track_changes=True, author=\"Northwind legal\") as doc:\n    with officeagent.open(\"agreement-theirs.docx\") as revised:\n        result = officeagent.compare(doc, revised)\n    if not result[\"isComplete\"] or result[\"plan\"] is None:\n        raise ValueError(result[\"diagnostics\"])\n    if doc.sha256 != result[\"originalSha256\"]:\n        raise ValueError(\"Compare the current original again\")\n    for operation in result[\"plan\"][\"operations\"]:\n        if operation[\"op\"] == \"changeText\":\n            operation = {**operation, \"granularity\": \"Minimal\"}\n        doc.add(operation)\n    if doc.pending:\n        report = doc.preview()\n        if not report[\"isValid\"]:\n            raise ValueError(report[\"errors\"])\n        for change in report[\"changes\"]:\n            print(change[\"before\"], \"->\", change[\"after\"])\n        doc.save_as(\"agreement-redline.docx\")\n    else:\n        print(\"No changes to mark\")\n"
+      ],
       "title": "Compare two DOCX files and create a redline in Python",
       "guide": "./compare-docx/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/compare-docx.md",
@@ -33,6 +41,10 @@
       "verify": "Require complete comparison and both revision pairs."
     },
     {
+      "task": "comments",
+      "python": [
+        "import officeagent\n\nwith officeagent.open(\"services-agreement.docx\") as doc:\n    target = {\"kind\": \"comment\", \"path\": \"comment#1\"}\n    print([n[\"summary\"] for n in doc.nodes if n[\"path\"] == target[\"path\"]])\n    doc.comment(\"each undisputed invoice\", \"Who approves it?\", author=\"Alex\")\n    doc.add({\"op\": \"comment\", \"target\": target, \"action\": \"Reply\",\n             \"author\": \"Alex\", \"text\": \"The twelve-month cap is acceptable.\"})\n    report = doc.preview()\n    if not report[\"isValid\"]:\n        raise ValueError(report[\"errors\"])\n    print(report[\"changes\"])\n    doc.apply()\n    doc.add({\"op\": \"comment\", \"target\": target, \"action\": \"Resolve\"})\n    report = doc.preview()\n    if not report[\"isValid\"]:\n        raise ValueError(report[\"errors\"])\n    print(report[\"changes\"])\n    doc.save_as(\"thread.docx\")\n"
+      ],
       "title": "Reply to an existing Word comment thread in Python",
       "guide": "./comments/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/comments.md",
@@ -48,6 +60,10 @@
       "verify": "Check reply parent, resolution state and separate invoice question."
     },
     {
+      "task": "preserve-review",
+      "python": [
+        "from collections import Counter\nfrom docx import Document\nimport officeagent\n\nsource = \"services-agreement.docx\"\nclause, = [p for p in Document(source).paragraphs if \"thirty days\" in p.text]\nprint(clause.text)\n\ndef history(doc):\n    return Counter(n[\"summary\"] for n in doc.nodes\n                   if n[\"kind\"] in {\"revision\", \"comment\"})\n\nwith officeagent.open(source, track_changes=True, author=\"Dana\") as doc:\n    before = history(doc)\n    if len(doc.find(\"thirty days\", case_sensitive=True)) != 1:\n        raise ValueError(\"Confirm the clause to change\")\n    doc.replace(\"thirty days\", \"sixty days\")\n    preview = doc.preview()\n    if not preview[\"isValid\"]:\n        raise ValueError(preview[\"errors\"])\n    doc.save_as(\"term.docx\")\n\nwith officeagent.open(\"term.docx\") as copy:\n    after = history(copy)\n    if before - after or sum((after - before).values()) != 2:\n        raise ValueError(\"Review the original markup and the new revision pair\")\n    print(after - before)\n"
+      ],
       "title": "Preserve existing revisions and comments when editing a DOCX in Python",
       "guide": "./preserve-review/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/preserve-review.md",
@@ -64,6 +80,10 @@
       "verify": "Keep original markup and add one replacement pair."
     },
     {
+      "task": "excel-formulas",
+      "python": [
+        "from openpyxl import load_workbook\nimport officeagent\n\nwith officeagent.open(\"pricing-model.xlsx\") as book:\n    book.set_cell(\"Pricing\", \"B2\", 15)\n    book.set_cell(\"Pricing\", \"C6\", \"Discount 10%\")\n    book.set_cell(\"Pricing\", \"D6\", formula=\"-ROUND(D5*0.1,2)\")\n    report = book.preview()\n    if not report[\"isValid\"]:\n        raise ValueError(report[\"errors\"])\n    print(report[\"changes\"])\n    book.save_as(\"updated.xlsx\")\n\nbefore = load_workbook(\"pricing-model.xlsx\", data_only=False)\nafter = load_workbook(\"updated.xlsx\", data_only=False)\nassert after[\"Pricing\"][\"D6\"].value == \"=-ROUND(D5*0.1,2)\"\nassert after[\"Pricing\"][\"D6\"].number_format == before[\"Pricing\"][\"D6\"].number_format\nassert after.sheetnames == before.sheetnames\nbefore.close()\nafter.close()\n"
+      ],
       "title": "Change Excel formulas in Python without rebuilding the workbook",
       "guide": "./excel-formulas/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-formulas.md",
@@ -80,6 +100,10 @@
       "verify": "Read D6 as an expression and compare number formats."
     },
     {
+      "task": "excel-cache",
+      "python": [
+        "from openpyxl import load_workbook\n\ndef read_cell(path, address, cached):\n    book = load_workbook(path, data_only=cached, read_only=True)\n    try:\n        return book[\"Pricing\"][address].value\n    finally:\n        book.close()\n\npath = \"pricing-model.xlsx\"\nfor address in (\"B2\", \"D6\", \"D8\"):\n    print(address, read_cell(path, address, False), read_cell(path, address, True))\n"
+      ],
       "title": "Read an Excel formula and its last saved value in Python",
       "guide": "./excel-cache/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-cache.md",
@@ -93,6 +117,11 @@
       "verify": "Read formula and cached D8 separately. A cache cannot establish freshness."
     },
     {
+      "task": "excel-calculation",
+      "python": [
+        "import formulas\nimport officeagent\nfrom openpyxl import load_workbook\n\nwith officeagent.open(\"pricing-model.xlsx\") as book:\n    book.set_cell(\"Pricing\", \"B2\", 15)\n    book.set_cell(\"Pricing\", \"C6\", \"Discount 10%\")\n    book.set_cell(\"Pricing\", \"D6\", formula=\"-ROUND(D5*0.1,2)\")\n    preview = book.preview()\n    if not preview[\"isValid\"]:\n        raise ValueError(preview[\"errors\"])\n    book.save_as(\"forecast.xlsx\")\n\ncached = load_workbook(\"forecast.xlsx\", data_only=True, read_only=True)\ntry:\n    print(\"Stored D8\", cached[\"Pricing\"][\"D8\"].value)\nfinally:\n    cached.close()\n\nvalues = formulas.ExcelModel().loads(\"forecast.xlsx\").finish().calculate()\ntotal = values[\"'[forecast.xlsx]PRICING'!D8\"].value[0, 0]\nif total != 21438:\n    raise ValueError(f\"Unexpected result for the sample model: {total}\")\nprint(\"Calculated D8\", total)\n",
+        "if hasattr(officeagent.Document, \"calculate\") and officeagent.default_client().capabilities().get(\"formulaCalculation\"):\n    with officeagent.open(\"pricing-model.xlsx\") as book:\n        book.set_cell(\"Pricing\", \"B2\", 15)\n        book.set_cell(\"Pricing\", \"C6\", \"Discount 10%\")\n        book.set_cell(\"Pricing\", \"D6\", formula=\"-ROUND(D5*0.1,2)\")\n        calculation = book.calculate()\n        if not calculation.complete:\n            raise ValueError(calculation.reason, calculation.circular_reference,\n                             calculation.errors, calculation.skipped)\n        book.save_as(\"calculated.xlsx\")\n    saved = load_workbook(\"calculated.xlsx\", data_only=True, read_only=True)\n    try:\n        assert saved[\"Pricing\"][\"D8\"].value == 21438\n    finally:\n        saved.close()\n"
+      ],
       "title": "Recalculate Excel formulas in Python without opening Excel",
       "guide": "./excel-calculation/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-calculation.md",
@@ -107,9 +136,13 @@
       "outputs": [
         "../outputs/forecast.xlsx"
       ],
-      "verify": "Check 21438 in memory. The formulas evaluator does not update the file."
+      "verify": "Check 21438 in memory. With native calculation, also verify D8 in calculated.xlsx."
     },
     {
+      "task": "powerpoint-chart",
+      "python": [
+        "import officeagent\n\nwith officeagent.open(\"quarterly-review.pptx\") as deck:\n    charts = [n for n in deck.nodes if n[\"kind\"] == \"chart\"]\n    chart, = charts  # the sample has exactly one chart\n    deck.set_chart_data(chart[\"path\"], [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], {\n        \"Revenue\": [41, 44.5, 47, 52.5], \"Target\": [40, 45, 50, 52],\n    })\n    report = deck.preview()\n    if not report[\"isValid\"]:\n        raise ValueError(report[\"errors\"])\n    print(report[\"changes\"])\n    deck.save_as(\"updated.pptx\")\n"
+      ],
       "title": "Update a PowerPoint chart and its embedded Excel data in Python",
       "guide": "./powerpoint-chart/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/powerpoint-chart.md",
@@ -125,6 +158,10 @@
       "verify": "Inspect both series and the embedded workbook."
     },
     {
+      "task": "excel-to-powerpoint",
+      "python": [
+        "from math import isfinite\nfrom openpyxl import load_workbook\nimport officeagent\n\nbook = load_workbook(\"results.xlsx\", read_only=True, data_only=False)\ntry:\n    sheet = book[\"Quarterly\"]\n    if [c.value for c in sheet[1]][:3] != [\"Quarter\", \"Revenue\", \"Target\"]:\n        raise ValueError(\"Check column names and order\")\n    rows = list(sheet.iter_rows(min_row=2, max_row=5, max_col=3, values_only=True))\nfinally:\n    book.close()\nif [r[0] for r in rows] != [\"Q1\", \"Q2\", \"Q3\", \"Q4\"]:\n    raise ValueError(\"Check the quarter order\")\nif not all(type(v) in (float, int) and isfinite(v) for row in rows for v in row[1:]):\n    raise ValueError(\"Supply verified numbers for Revenue and Target\")\n\nwith officeagent.open(\"quarterly-review.pptx\") as deck:\n    chart, = [n for n in deck.nodes if n[\"kind\"] == \"chart\"]\n    deck.set_chart_data(chart[\"path\"], [r[0] for r in rows], {\n        \"Revenue\": [r[1] for r in rows], \"Target\": [r[2] for r in rows],\n    })\n    preview = deck.preview()\n    if not preview[\"isValid\"]:\n        raise ValueError(preview[\"errors\"])\n    deck.save_as(\"from-excel.pptx\")\n"
+      ],
       "title": "Refresh a PowerPoint chart from an Excel workbook in Python",
       "guide": "./excel-to-powerpoint/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/excel-to-powerpoint.md",
@@ -142,6 +179,10 @@
       "verify": "Require verified literals and compare both series."
     },
     {
+      "task": "powerpoint-template",
+      "python": [
+        "from pptx import Presentation\nimport officeagent\n\nsource = \"quarterly-review.pptx\"\noriginal = Presentation(source)\nslide = original.slides[0]\ntitle = f\"slide{slide.slide_id}/{slide.shapes.title.name}\"\nwith officeagent.open(source) as deck:\n    tags = [s[\"tag\"] for s in deck.slots]\n    if tags.count(title) != 1:\n        raise ValueError(tags)\n    deck.fill(title, \"Annual client review\")\n    deck.fill(\"Subtitle 2\", \"Contoso Ltd\")\n    report = deck.preview()\n    if not report[\"isValid\"]:\n        raise ValueError(report[\"errors\"])\n    deck.save_as(\"client.pptx\")\n\nsaved = Presentation(\"client.pptx\")\nassert len(saved.slides) == len(original.slides)\nassert saved.slides[0].shapes.title.text == \"Annual client review\"\nassert any(s.has_text_frame and s.text == \"Contoso Ltd\" for s in saved.slides[0].shapes)\n"
+      ],
       "title": "Fill a corporate PowerPoint template with Python and python-pptx",
       "guide": "./powerpoint-template/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/powerpoint-template.md",
@@ -158,6 +199,10 @@
       "verify": "Check slide count, title and subtitle."
     },
     {
+      "task": "docxtpl-review",
+      "python": [
+        "from docx import Document\nfrom docxtpl import DocxTemplate\nimport officeagent\n\ntemplate = DocxTemplate(\"notice-template.docx\")\ntemplate.render({\"buyer\": \"Harbor & Co\"}, autoescape=True)\ntemplate.save(\"draft.docx\")\n\nwith officeagent.open(\"draft.docx\", track_changes=True, author=\"Commercial team\") as doc:\n    if len(doc.find(\"fourteen days\", case_sensitive=True)) != 1:\n        raise ValueError(\"Check the rendered payment term\")\n    doc.replace(\"fourteen days\", \"twenty-one days\")\n    preview = doc.preview()\n    if not preview[\"isValid\"]:\n        raise ValueError(preview[\"errors\"])\n    doc.save_as(\"negotiation.docx\")\n\nassert Document(\"negotiation.docx\").paragraphs[0].text == \"Terms for Harbor & Co\"\nwith officeagent.open(\"negotiation.docx\") as result:\n    revisions = [n for n in result.nodes if n[\"kind\"] == \"revision\"]\n    assert len(revisions) == 2\n    print([n[\"summary\"] for n in revisions])\n"
+      ],
       "title": "Review a docxtpl contract with python-docx and OfficeAgent",
       "guide": "./docxtpl-review/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/docxtpl-review.md",
@@ -176,6 +221,10 @@
       "verify": "Check rendered buyer and native revision pair."
     },
     {
+      "task": "pandas-word",
+      "python": [
+        "from pathlib import Path\nimport pandas as pd\nimport officeagent\n\ndata = pd.read_csv(\"quotes.csv\", dtype=str, keep_default_na=False)\nnumber = \"Q-2026-0143\"\nquote = data.loc[data[\"QuoteNumber\"] == number]\nif quote.empty or quote[\"CustomerName\"].nunique() != 1 or quote.eq(\"\").any().any():\n    raise ValueError(\"Check the quote number, buyer and line items\")\nlines = quote[[\"Description\", \"Quantity\", \"UnitPrice\"]].to_dict(\"records\")\nsource = \"quote-template.docx\"\nrow, = officeagent.discover_template(source)[\"repeatingRows\"]\nitems = [{\"outputName\": \"proposal.docx\", \"binding\": {\n    \"values\": {\"QuoteNumber\": number, \"CustomerName\": quote[\"CustomerName\"].iloc[0],\n               \"QuoteDate\": \"14 December 2026\", \"ValidUntil\": \"13 January 2027\"},\n    \"repeatingTables\": [{\"tablePath\": row[\"tablePath\"],\n                         \"templateRowIndex\": row[\"templateRowIndex\"], \"records\": lines}],\n}}]\nreport = officeagent.preview_batch(source, items)\nif not report[\"isValid\"]:\n    raise ValueError(report[\"items\"], report[\"diagnostics\"])\nPath(\"out\").mkdir()\nofficeagent.populate(source, items, \"out\", token=report[\"token\"])\n"
+      ],
       "title": "Fill a Word quote from a pandas DataFrame",
       "guide": "./pandas-word/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/pandas-word.md",
@@ -193,6 +242,10 @@
       "verify": "Check both Contoso rows and exclude other orders."
     },
     {
+      "task": "csv-to-word",
+      "python": [
+        "import officeagent\n\nimport csv\nimport re\nfrom pathlib import Path\n\ntemplate = \"quote-template.docx\"\nrow = officeagent.discover_template(template)[\"repeatingRows\"][0]\ngroups = {}\nwith open(\"quotes.csv\", newline=\"\", encoding=\"utf-8\") as data:\n    for line in csv.DictReader(data):\n        number = line.pop(\"QuoteNumber\")\n        name = line.pop(\"CustomerName\")\n        if not re.fullmatch(r\"Q-[0-9]{4}-[0-9]{4}\", number):\n            raise ValueError(number)\n        owner, lines = groups.setdefault(number, (name, []))\n        if owner != name:\n            raise ValueError(number)\n        lines.append(line)\n\nitems = [{\n    \"outputName\": f\"{number}.docx\",\n    \"binding\": {\n        \"values\": {\"QuoteNumber\": number, \"CustomerName\": name,\n                   \"QuoteDate\": \"14 December 2026\", \"ValidUntil\": \"13 January 2027\"},\n        \"repeatingTables\": [{\"tablePath\": row[\"tablePath\"],\n                             \"templateRowIndex\": row[\"templateRowIndex\"], \"records\": lines}],\n    },\n} for number, (name, lines) in groups.items()]\ncheck = officeagent.preview_batch(template, items)\nif not check[\"isValid\"]:\n    raise ValueError(check[\"items\"], check[\"diagnostics\"])\nprint(check[\"items\"])\nPath(\"quotes\").mkdir(exist_ok=True)\nofficeagent.populate(template, items, \"quotes\", token=check[\"token\"])\n"
+      ],
       "title": "Generate Word documents from CSV rows in Python",
       "guide": "./csv-to-word/",
       "markdown": "https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/recipes/csv-to-word.md",
