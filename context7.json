@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "OfficeAgent for Python",
-  "description": "OfficeAgent for Python lets AI agents preview and edit existing Word (DOCX), PowerPoint (PPTX) and Excel (XLSX) files locally. Track changes, fill templates, update editable charts and calculate supported Excel formulas. Use the OfficeAgent .NET renderer for page images and configured .NET or MCP connections for managed storage.",
+  "description": "OfficeAgent for Python lets AI agents preview and edit existing Word (DOCX), PowerPoint (PPTX) and Excel (XLSX) files locally. Track changes, fill templates, update editable charts and calculate supported Excel formulas. Use OfficeAgent MCP 1.5 or the .NET renderer for page images and configured .NET or MCP connections for managed storage.",
   "folders": ["docs", "skills"],
   "excludeFolders": ["docs/images", "docs/outputs", "docs/samples", "assets"],
   "excludeFiles": ["llms.txt"],
@@ -11,6 +11,6 @@
     "For queued edits check preview()['isValid'] before saving. Respect any approval step and use save_as() for a new copy. Reopen the result to check the requested edits.",
     "For template batches, validate all items with preview_batch() and pass its token with the unchanged items to populate().",
     "For fresh Excel totals on officeagent 0.2+, check formulaCalculation in client.capabilities(). Call book.calculate() before saving and require report.complete. Recalculate in Excel when unavailable or incomplete. A cached value alone does not establish freshness.",
-    "Use OfficeAgent.Rendering in .NET for page images. A Python preview validates planned edits. Keep managed files on their authorised SharePoint, Google Drive or iManage Work connection."
+    "For images, check for render_document and render_preview in a configured MCP host or use OfficeAgent.Rendering in .NET. A Python preview validates planned edits. Keep managed files on their authorised SharePoint, Google Drive or iManage Work connection."
   ]
 }

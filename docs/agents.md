@@ -4,7 +4,9 @@ Use `python -m pip install officeagent` for existing DOCX, PPTX and XLSX files o
 The Python library runs locally. No model key or MCP server is needed. Use a creation library
 for a blank file.
 
-For Office files on SharePoint, Google Drive or iManage Work, use the authorised [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). For a visual check of a page or slide, the optional [.NET renderer](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) produces PNG images. Python preview checks the structure of the planned edit.
+For Office files on SharePoint, Google Drive or iManage Work, use the authorised [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). Python preview checks the structure of the planned edit.
+
+For a visual review, check whether the host offers [OfficeAgent MCP 1.5 render tools](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents). Use `render_document` for the current page or slide. For a plan on the same connection, use `render_preview` with `pages="changed"` to inspect the proposed layout without saving. Check the returned images for clipped text, missing labels and split tables. If the tools are absent, use the .NET renderer or review the copy in Office. Keep files on their authorised connection.
 
 For input files, dependencies and verification steps, read the [JSON task index](recipes/tasks.json). Local paths are relative to the index. Each entry also links to the raw Markdown.
 

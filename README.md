@@ -9,8 +9,8 @@ or change a discount and check the new total. Preview the edits before saving.
 | Task | How to do it |
 | --- | --- |
 | Edit in place or save a copy | Open a local path in Python and use `save()` or `save_as()`. Python also accepts bytes. For SharePoint, Google Drive and iManage Work, use a configured [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). |
-| Calculate Excel formulas | [Recalculate a forecast](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/) and check the saved total. Native calculation requires `officeagent` 0.2+ and a calculation-enabled engine. Use Excel for unsupported functions. |
-| Render pages and slides | Use the optional [.NET rendering package](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) with LibreOffice and Poppler to inspect PNG images. Python's preview checks the edit plan. Exact layout can differ in Office. |
+| Calculate Excel formulas | [Recalculate a forecast](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/) and check the saved total. Use `officeagent` 0.2+ with `officeagent-engine` 1.5.0 or later. Check `officeagent doctor --json` for calculation support. Use Excel for unsupported functions. |
+| Render pages and slides | Use [OfficeAgent MCP 1.5 render tools](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents) with a configured backend or the [.NET renderer](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/). Python’s `preview()` checks the edit plan. Inspect the PNGs for layout and use Office when exact pagination matters. |
 
 [Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
 

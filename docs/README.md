@@ -2,7 +2,7 @@
 
 **Built for AI agents.** Use the open-source OfficeAgent Python library to edit existing Word, PowerPoint and Excel files locally. Preview a change, save it and check the result without Microsoft Office installed.
 
-[Redline a contract](recipes/tracked-changes.md) · [Refresh a PowerPoint chart](powerpoint.md) · [Calculate Excel formulas](recipes/excel-calculation.md) · [Render pages with .NET](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/)
+[Redline a contract](recipes/tracked-changes.md) · [Refresh a PowerPoint chart](powerpoint.md) · [Calculate Excel formulas](recipes/excel-calculation.md) · [Render pages with MCP](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents)
 
 ## Keep the review history in Word
 
@@ -22,8 +22,8 @@ about liability. With OfficeAgent, you can change the payment period and add a q
 | Task | How to do it |
 | --- | --- |
 | Edit in place or save a copy | Open a local path in Python and use `save()` or `save_as()`. Python also accepts bytes. For SharePoint, Google Drive and iManage Work, use a configured [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). |
-| Calculate Excel formulas | [Recalculate a forecast](recipes/excel-calculation.md) and check the saved total. Native calculation requires `officeagent` 0.2+ and a calculation-enabled engine. Use Excel for unsupported functions. |
-| Render pages and slides | Use the optional [.NET rendering package](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) with LibreOffice and Poppler to inspect PNG images. Python's preview checks the edit plan. Exact layout can differ in Office. |
+| Calculate Excel formulas | [Recalculate a forecast](recipes/excel-calculation.md) and check the saved total. Use `officeagent` 0.2+ with `officeagent-engine` 1.5.0 or later. Check `officeagent doctor --json` for calculation support. Use Excel for unsupported functions. |
+| Render pages and slides | Use [OfficeAgent MCP 1.5 render tools](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents) with a configured backend or the [.NET renderer](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/). Python’s `preview()` checks the edit plan. Inspect the PNGs for layout and use Office when exact pagination matters. |
 
 ## Install for Claude Code or Codex
 
