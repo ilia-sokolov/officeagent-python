@@ -1,4 +1,4 @@
 interface:
   display_name: "Excel cell edits"
-  short_description: "Update Excel inputs and formulas in an existing XLSX"
+  short_description: "Edit Excel inputs and verify formula calculation"
   default_prompt: "Use $xlsx-cell-edit to update these Excel inputs and check which formulas still need recalculation."

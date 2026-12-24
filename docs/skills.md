@@ -12,7 +12,7 @@ Browse [OfficeAgent on skills.sh](https://skills.sh/ilia-sokolov/officeagent-pyt
 | --- | --- | --- |
 | “Redline the payment term and keep the earlier comments.” | [docx-tracked-changes](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-tracked-changes) | Revision author, old and new wording, earlier review |
 | “Make a quote with two items from this Word template.” | [docx-template-fill](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-template-fill) | Customer fields, row count and remaining placeholders |
-| “Change the days to 15 and the discount to 10%.” | [xlsx-cell-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/xlsx-cell-edit) | Inputs, stored formulas and totals after Excel recalculates |
+| “Change the days to 15 and the discount to 10%.” | [xlsx-cell-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/xlsx-cell-edit) | Inputs, stored formulas and [recalculated totals](recipes/excel-calculation.md) |
 | “Update the deck title and add Q4 to this chart.” | [pptx-template-edit](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/pptx-template-edit) | Named shape, chart values, embedded workbook and slide layout |
 | "Compare the two clean drafts and mark the differences." | [`docx-compare`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-compare) | Author, coverage and revision pairs |
 | "Reply to the liability question and leave it open." | [`docx-review-comments`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/docx-review-comments) | Parent thread and resolution state |

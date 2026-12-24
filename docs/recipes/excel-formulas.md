@@ -29,8 +29,8 @@ after.close()
 
 ## Calculate Excel formulas
 
-The Python API writes formulas and requests recalculation when Excel opens the file. For server-side calculation, the optional [.NET formula evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) and MCP connections with `CalculateFormulas` can calculate supported formulas. Inspect the calculation report for errors and skipped cells before using totals. Recalculate in Excel when coverage is incomplete.
+[Calculate the new total in Python](excel-calculation.md#save-calculated-values-with-the-native-evaluator) with officeagent 0.2+ and a calculation-enabled engine. Check the report for errors and skipped cells before using totals. Ordinary saves request recalculation when Excel opens the file. Recalculate in Excel when coverage is incomplete.
 
 ## Check the result
 
-Download [the edited workbook](../outputs/updated.xlsx). [Compare the saved cache with a calculated value](excel-calculation.md). Check the style and formula in D6 and recalculate before using the result. Ordinary saves leave calculation to Excel. With bridge 0.2 you can also [calculate explicitly](excel-calculation.md#save-calculated-values-with-the-native-evaluator). [See the expected totals and cached values](../excel.md).
+Download [the edited workbook](../outputs/updated.xlsx). Check the style and formula in D6, then compare the [expected totals and cached values](../excel.md).

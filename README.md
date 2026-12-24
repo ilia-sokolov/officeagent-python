@@ -1,8 +1,16 @@
 # OfficeAgent for Python
 
-Edit existing Word, PowerPoint and Excel files. Create a Word redline that reviewers can accept
-or reject, generate quotes from CSV rows or update the data behind a PowerPoint chart.
-Preview your edits before saving a copy.
+**Edit Office documents where they live. Built for AI agents.**
+
+OfficeAgent is an open-source Python library for editing existing Word, PowerPoint and Excel files.
+Redline one clause while keeping the earlier review, refresh an editable chart on the original slide layout
+or change a discount and check the new total. Preview the edits before saving.
+
+| Task | How to do it |
+| --- | --- |
+| Edit in place or save a copy | Open a local path in Python and use `save()` or `save_as()`. Python also accepts bytes. For SharePoint, Google Drive and iManage Work, use a configured [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). |
+| Calculate Excel formulas | [Recalculate a forecast](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/) and check the saved total. Native calculation requires `officeagent` 0.2+ and a calculation-enabled engine. Use Excel for unsupported functions. |
+| Render pages and slides | Use the optional [.NET rendering package](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) with LibreOffice and Poppler to inspect PNG images. Python's preview checks the edit plan. Exact layout can differ in Office. |
 
 [Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
 
@@ -74,7 +82,7 @@ Use `doc.find("days")` to inspect candidate passages. Choose a fresh output name
 
 ## Try the command line
 
-Run `officeagent doctor --json` to check the engine and `officeagent examples --task tracked-changes` for a local example. Use `officeagent capabilities --json` to see supported operations. Native Excel calculation requires a calculation-enabled engine with bridge 0.2. Older engines still support ordinary edits.
+With `officeagent` 0.2 or later, run `officeagent doctor --json` to check the engine and `officeagent examples --task tracked-changes` for a local example. Use `officeagent capabilities --json` to see supported operations. Native Excel calculation requires a calculation-enabled engine with bridge 0.2. Older engines still support ordinary edits.
 
 [Task commands](https://ilia-sokolov.github.io/officeagent-python/cli/) · [Five Colab notebooks](https://ilia-sokolov.github.io/officeagent-python/notebooks/)
 
@@ -88,7 +96,7 @@ Run `officeagent doctor --json` to check the engine and `officeagent examples --
 | Compare two clean drafts | `compare`, `isComplete`, `diagnostics` | [Create a DOCX redline](https://ilia-sokolov.github.io/officeagent-python/recipes/compare-docx/) |
 | Generate quotations from CSV | `discover_template`, `preview_batch`, `populate` | [Word templates and repeating rows](https://ilia-sokolov.github.io/officeagent-python/word-templates/) |
 | Update a quarterly deck | `fill`, `set_chart_data` | [PowerPoint before and after](https://ilia-sokolov.github.io/officeagent-python/powerpoint/) |
-| Change spreadsheet inputs | `set_cell` | [Calculate Excel formulas and check cached values](https://ilia-sokolov.github.io/officeagent-python/excel/) |
+| Change inputs and calculate a forecast | `set_cell`, then `calculate` on a compatible engine | [Check Excel formulas and saved totals](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/) |
 | Review proposed AI edits | `preview`, `save_as` | [LangChain with approval](https://ilia-sokolov.github.io/officeagent-python/langchain/) |
 
 [pandas and OpenAI examples](https://ilia-sokolov.github.io/officeagent-python/integrations/) · [Compare Python libraries](https://ilia-sokolov.github.io/officeagent-python/choosing/) · [All recipes](https://ilia-sokolov.github.io/officeagent-python/recipes/) · [Operation dictionaries](https://ilia-sokolov.github.io/officeagent-python/reference/operations/)
@@ -182,7 +190,7 @@ The engine's edit commands require `-o OUT` or `--in-place`. The new redline, JS
 
 `officeagent` talks to the engine over a line protocol on stdin and stdout
 ([library bridge](https://github.com/ilia-sokolov/OfficeAgent.NET/blob/main/docs/library-bridge.md)).
-This release supports both the original bridge 0.1 and calculation-enabled bridge 0.2
+Version 0.2 supports both the original bridge 0.1 and calculation-enabled bridge 0.2
 in `officeagent-engine`, so it installs beside `officeagent-mcp`, which pins
 one exact engine version. Upgrading `officeagent-mcp` upgrades the engine both use. If the two
 packages ever need engines that are not compatible, `pip check` names the conflict and

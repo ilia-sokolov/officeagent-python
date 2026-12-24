@@ -8,7 +8,7 @@
     },
     {
       "title": "Excel",
-      "description": "Update inputs and formulas in an existing XLSX workbook.",
+      "description": "Update XLSX inputs and formulas, then check calculation support and verify totals.",
       "skills": ["xlsx-cell-edit"]
     },
     {

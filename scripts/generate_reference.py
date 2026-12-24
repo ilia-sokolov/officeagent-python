@@ -115,7 +115,7 @@ def tasks():
         "preserve-review": ("services-agreement.docx", "term.docx", "Keep original markup and add one replacement pair."),
         "excel-formulas": ("pricing-model.xlsx", "updated.xlsx", "Read D6 as an expression and compare number formats."),
         "excel-cache": ("pricing-model.xlsx", "", "Read formula and cached D8 separately. A cache cannot establish freshness."),
-        "excel-calculation": ("pricing-model.xlsx", "forecast.xlsx", "Check 21438 in memory. With native calculation, also verify D8 in calculated.xlsx."),
+        "excel-calculation": ("pricing-model.xlsx", "forecast.xlsx", "With native calculation, require a complete report and verify Pricing!D8 is 21438 in calculated.xlsx. The formulas fallback checks 21438 in memory only."),
         "powerpoint-chart": ("quarterly-review.pptx", "updated.pptx", "Inspect both series and the embedded workbook."),
         "excel-to-powerpoint": ("results.xlsx quarterly-review.pptx", "from-excel.pptx", "Require verified literals and compare both series."),
         "powerpoint-template": ("quarterly-review.pptx", "client.pptx", "Check slide count, title and subtitle."),
@@ -142,7 +142,11 @@ def tasks():
 
 def index():
     yield "# OfficeAgent for Python"
-    yield "> Local Python library for editing existing DOCX, PPTX and XLSX files. Install with pip install officeagent."
+    yield """> OfficeAgent is an open-source Python library for AI agents editing existing Word (DOCX), PowerPoint (PPTX) and Excel (XLSX) files. Install with `pip install officeagent`. Preview changes and preserve existing review markup and templates.
+
+- [Calculate Excel formulas](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/) with officeagent 0.2+ when `officeagent doctor --json` reports `calculation: true`. Require `report.complete` before relying on totals. On older versions, recalculate in Excel.
+- [Render page images](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) using the optional .NET renderer. Python preview validates changes without drawing pages.
+- [Edit Office files in SharePoint, Google Drive or iManage Work](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/) via configured .NET or MCP connections. Python works with local files and bytes."""
     yield "## Downloadable Markdown"
     yield ("- [Agent instructions](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/agents.md)\n"
            "- [Python API](https://raw.githubusercontent.com/ilia-sokolov/officeagent-python/main/docs/reference/python.md)\n"

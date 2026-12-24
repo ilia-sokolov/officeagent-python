@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "officeagent"
 version = "0.2.0"
-description = "Edit existing Word, PowerPoint and Excel files from Python: tracked changes, comments, templates and charts with a preview before saving."
+description = "Edit existing Word, PowerPoint and Excel files with Python for AI agents. Preview tracked edits, refresh charts and calculate supported Excel formulas with a compatible engine."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 # Supports the original 0.1 bridge and the opt-in 0.2 contract for native calculation.
 dependencies = ["officeagent-engine>=1.4.0,<2"]
 keywords = ["docx", "pptx", "xlsx", "word", "powerpoint", "excel", "office", "tracked-changes", "redline",
-            "comments", "templates", "mail-merge", "python-docx", "llm", "agents", "mcp", "langchain", "claude-code", "codex", "formula-calculation", "powerpoint-charts"]
+            "comments", "templates", "mail-merge", "python-docx", "llm", "agents", "mcp", "langchain", "claude-code", "codex", "formula-calculation", "excel-formulas", "ai-agents", "powerpoint-charts"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -39,6 +39,9 @@ officeagent = "officeagent._cli:run"
 Homepage = "https://github.com/ilia-sokolov/officeagent-python"
 Documentation = "https://ilia-sokolov.github.io/officeagent-python/"
 "Agent workflows" = "https://ilia-sokolov.github.io/officeagent-python/skills/"
+"Excel calculation" = "https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/"
+"Page rendering (.NET)" = "https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/"
+"Managed storage (.NET and MCP)" = "https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/"
 "CLI examples" = "https://ilia-sokolov.github.io/officeagent-python/cli/"
 Changelog = "https://github.com/ilia-sokolov/officeagent-python/blob/main/CHANGELOG.md"
 Engine = "https://github.com/ilia-sokolov/OfficeAgent.NET"

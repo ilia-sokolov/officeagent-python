@@ -1,5 +1,5 @@
 site_name: OfficeAgent for Python
-site_description: Edit existing DOCX, PPTX and XLSX files with Python. Try tracked changes, Word templates, PowerPoint charts, Excel formulas and agent approval.
+site_description: Edit Word, PowerPoint and Excel files with Python for AI agents. Preview redlines, update charts, calculate Excel formulas and explore page rendering with .NET.
 site_url: https://ilia-sokolov.github.io/officeagent-python/
 repo_url: https://github.com/ilia-sokolov/officeagent-python
 repo_name: officeagent-python
