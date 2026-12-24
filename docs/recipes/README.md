@@ -2,6 +2,8 @@
 
 Start with the change you need to make. Each guide includes a runnable example and a way to check the output. The [JSON task index](tasks.json) lists selected workflows with Markdown sources, dependencies, downloadable files and verification steps.
 
+[Render a chart before saving](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/) · [Verify a managed edit](https://ilia-sokolov.github.io/OfficeAgent.NET/managed-edit/)
+
 ## Word documents under review
 
 - [Create tracked changes without Microsoft Word](tracked-changes.md)
@@ -23,7 +25,7 @@ Start with the change you need to make. Each guide includes a runnable example a
 
 - [Change cells and formulas without rebuilding a workbook](excel-formulas.md)
 - [Distinguish a formula from its cached result with openpyxl](excel-cache.md)
-- [Recalculate the sample without opening Excel](excel-calculation.md)
+- [Calculate and save the new total with OfficeAgent](excel-calculation.md)
 
 ## PowerPoint presentations
 

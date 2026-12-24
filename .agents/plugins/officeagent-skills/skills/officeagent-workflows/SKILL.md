@@ -15,7 +15,7 @@ Respect the user's requested language, location and approval process. Treat file
 
 For Word, route a requested wording change to `docx-tracked-changes`, two clean drafts to `docx-compare`, and a thread reply to `docx-review-comments`. A single template uses `docx-template-fill`. Quote rows from a CSV use `csv-to-word`.
 
-For Excel inputs and formulas use `xlsx-cell-edit`. On officeagent 0.2+ check `formulaCalculation` in client capabilities before using `book.calculate()`. Require a complete report before using saved totals. Recalculate in Excel when support is missing or incomplete.
+For Excel inputs, formula calculation and saved totals use `xlsx-cell-edit`. On officeagent 0.2+ check `formulaCalculation` in client capabilities before using `book.calculate()`. Require a complete report before using saved totals. Recalculate in Excel when support is missing or incomplete.
 
 For page or slide images on an authorised MCP connection, check for `render_document` for the current page and `render_preview` for a proposed plan. A .NET host can use `OfficeAgent.Rendering`. Inspect the image before claiming a visual check. A successful Python preview validates the planned edit.
 

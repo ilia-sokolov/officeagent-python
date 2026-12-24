@@ -133,6 +133,14 @@ def test_guide_runs(guide, tmp_path, monkeypatch):
         assert any("(resolved)" in n for n in notes)
     elif guide == "recipes/preserve-review.md":
         assert sum("by Dana" in n for n in summaries("term.docx")) == 2
+    elif guide == "recipes/excel-calculation.md" and officeagent.default_client().capabilities().get("formulaCalculation"):
+        from openpyxl import load_workbook
+        for file, total in [("calculated.xlsx", 21438), ("forecast.xlsx", 18870)]:
+            saved = load_workbook(file, data_only=True, read_only=True)
+            try:
+                assert saved["Pricing"]["D8"].value == total
+            finally:
+                saved.close()
     elif guide == "recipes/excel-to-powerpoint.md":
         from io import BytesIO
         from zipfile import ZipFile

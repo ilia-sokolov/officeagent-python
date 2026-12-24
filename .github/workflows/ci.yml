@@ -71,7 +71,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install the package as the LangChain guide does, and pytest
-        run: python -m pip install . "langchain>=1,<2" langchain-anthropic openai pytest -r requirements-examples.txt -r requirements-docs.txt "officeagent-engine==1.4.0"
+        run: python -m pip install . "langchain>=1,<2" langchain-anthropic openai pytest -r requirements-examples.txt -r requirements-docs.txt "officeagent-engine==1.5.0"
       - name: Check documentation and reference
         run: |
           python scripts/generate_reference.py --check

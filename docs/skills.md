@@ -19,6 +19,8 @@ Browse [OfficeAgent on skills.sh](https://skills.sh/ilia-sokolov/officeagent-pyt
 | "Generate a quote per customer order from this CSV." | [`csv-to-word`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/csv-to-word) | Quote numbers, customers and row counts |
 | "Refresh the chart from this workbook." | [`excel-to-powerpoint`](https://github.com/ilia-sokolov/officeagent-python/tree/main/skills/excel-to-powerpoint) | Categories, numeric series and embedded workbook |
 
+For visual review, [inspect the proposed slide](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/) with configured MCP rendering tools. A Python preview checks structure. For fresh totals, [calculate supported formulas and verify the saved workbook](recipes/excel-calculation.md).
+
 ## Install with Claude Code
 
 The GitHub plugin includes the eight workflows, their local examples and the `officeagent-workflows` routing guide. Use a project environment with Python 3.10+ and a Claude Code client with plugin support. The plugin supplies no MCP server or hooks.

@@ -25,7 +25,7 @@ def run(*, recipes_only=False):
         "recipes/comments": ["thread.docx"],
         "recipes/preserve-review": ["term.docx"],
         "recipes/excel-formulas": ["updated.xlsx"],
-        "recipes/excel-calculation": ["forecast.xlsx"],
+        "recipes/excel-calculation": ["calculated.xlsx", "forecast.xlsx"],
         "recipes/excel-to-powerpoint": ["from-excel.pptx"],
         "recipes/powerpoint-template": ["client.pptx"],
         "recipes/docxtpl-review": ["draft.docx", "negotiation.docx"],

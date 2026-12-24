@@ -1,0 +1,5 @@
+{
+  "xlsx-cell-edit": "description: Edit an existing XLSX spreadsheet in Python with OfficeAgent. Change workbook inputs, update Excel formulas and check the stored formula before recalculation. Use for targeted cell edits in pricing models and budgets.",
+  "pptx-template-edit": "description: Edit a PPTX template in Python with OfficeAgent. Fill named slide placeholders, change presentation titles or update native PowerPoint chart data while keeping the deck layout. Use excel-to-powerpoint for workbook inputs.",
+  "docx-tracked-changes": "description: Redline a contract in Word using Python and OfficeAgent. Make tracked changes in an existing DOCX, add a reviewer comment and preserve earlier revisions and comments. Use for explicit wording edits, not comparing two drafts."
+}

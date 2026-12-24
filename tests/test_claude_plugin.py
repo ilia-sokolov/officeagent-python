@@ -37,6 +37,10 @@ def test_claude_catalog_and_skills():
             if edition == REVIEW and name == "officeagent-workflows":
                 assert body == (ROOT / "integrations/anthropic/workflows.md").read_text(encoding="utf-8")
                 assert all(f"`{task}`" in body for task in expected - {name})
+            elif edition == REVIEW and name in {"xlsx-cell-edit", "pptx-template-edit", "docx-tracked-changes"}:
+                labels = json.loads((ROOT / "integrations/anthropic/directory-descriptions.json").read_text(encoding="utf-8"))
+                assert body.splitlines()[2] == labels[name]
+                assert body.splitlines()[:2] == canonical.splitlines()[:2]
             else:
                 assert body.partition("\n---\n")[0] == canonical.partition("\n---\n")[0]
             assert f"name: {name}" in body.splitlines()

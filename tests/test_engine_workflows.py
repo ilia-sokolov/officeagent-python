@@ -59,7 +59,14 @@ def test_the_engine_speaks_the_vendored_contract(client: officeagent.Client) -> 
         assert client._engine.hello["contractSha256"] == "5dfce598762b75fa58397e6b69537cb10bae37abf10cf1983fb2c34c948733fd"
         return
     assert client.contract_version == _contract.CONTRACT_VERSION
-    assert client._engine.hello["contractSha256"] == _contract.CONTRACT_SHA256
+    hello = client._engine.hello
+    if hello["engineVersion"] == "1.5.0":
+        # The published 1.5.0 schema omitted the opt-in flag in its launch metadata.
+        current = (Path(__file__).resolve().parents[1] / "contract/library-contract.json").read_text(encoding="utf-8")
+        original = current.replace("officeagent-mcp --bridge --contract=0.2", "officeagent-mcp --bridge")
+        assert hello["contractSha256"] == hashlib.sha256(original.encode()).hexdigest()
+    else:
+        assert hello["contractSha256"] == _contract.CONTRACT_SHA256
 
 
 # ── 1. Word report batch ──────────────────────────────────────────────

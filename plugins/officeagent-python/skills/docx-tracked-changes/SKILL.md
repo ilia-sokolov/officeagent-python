@@ -1,6 +1,6 @@
 ---
 name: docx-tracked-changes
-description: Redline a contract in Word using Python and OfficeAgent. Make tracked changes in an existing DOCX, add a reviewer comment and preserve earlier revisions and comments. Use for explicit wording edits, not comparing two drafts.
+description: Redline an existing DOCX in Python with OfficeAgent. Preserve earlier revisions and comments, add a tracked replacement and inspect page layout with available rendering tools. Use docx-compare for two drafts.
 ---
 
 # Word tracked changes
@@ -30,6 +30,10 @@ Read the JSON preview and compare it with the requested changes. Stop here for a
 The script reopens the file and checks its hash against the receipt. Reopen the copy with `officeagent.open`. Compare the `revision` and `comment` nodes against the source, including author and text. Check the sample in Word with All Markup. The payment term changes to forty-five days and a new comment appears. The proposed 3% rate and the question about liability should still be there.
 
 [Example input](assets/services-agreement.docx) · [Expected output](assets/expected.docx)
+
+## Check the layout
+
+If the host offers `render_document` and `render_preview` on an authorised connection, inspect the affected pages for split paragraphs and overflowing tables. Check revisions separately in Word. A Python preview alone cannot verify pagination.
 
 ## Recover safely
 

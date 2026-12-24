@@ -4,26 +4,54 @@
 
 [Redline a contract](recipes/tracked-changes.md) · [Refresh a PowerPoint chart](powerpoint.md) · [Calculate Excel formulas](recipes/excel-calculation.md) · [Render pages with MCP](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents)
 
-## Keep the review history in Word
+## Try a sample and check the result
 
-A client asks for 45 days to pay. The contract already has a proposed interest rate change and a question
-about liability. With OfficeAgent, you can change the payment period and add a question while keeping the earlier review in Word.
+<div class="grid cards" markdown>
+
+-   **[Word · Redline a contract](recipes/tracked-changes.md)**
+
+    Change 30 days to 45. Check that the earlier interest revision and liability comment survive.
+
+    [Original DOCX](samples/services-agreement.docx) · [Reviewed DOCX](outputs/reviewed.docx)
+
+-   **[PowerPoint · Refresh a chart](recipes/powerpoint-chart.md)**
+
+    Add Q4 revenue of 52.5 against a target of 52. Inspect slide 3 and the embedded data.
+
+    [Original PPTX](samples/quarterly-review.pptx) · [Review the slide](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/)
+
+-   **[Excel · Recalculate a forecast](recipes/excel-calculation.md)**
+
+    Change consulting days and the discount. Verify the saved total moves from 18,870 to 21,438.
+
+    [Original XLSX](samples/pricing-model.xlsx) · [Calculated XLSX](outputs/calculated.xlsx)
+
+</div>
+
+[Open a Colab notebook](notebooks.md) · [Try the CLI](cli.md) · [Browse runnable tasks](recipes/README.md) · [Combine Python libraries](choosing.md#combine-python-libraries) · [Install for Claude Code](skills.md#install-with-claude-code) · [Install for Codex](skills.md#install-with-codex)
+
+## Choose by task
+
+| Task | Python | .NET | MCP |
+| --- | --- | --- | --- |
+| Edit existing DOCX, PPTX and XLSX files | Yes | Yes | Yes |
+| Track Word changes and keep comments | Yes | Yes | Yes |
+| Refresh an editable PowerPoint chart | Yes | Yes | Yes |
+| Calculate supported Excel formulas | `book.calculate()` | `OfficeAgent.Excel.Calculation` | `CalculateFormulas` on the connection |
+| Preview changes before saving | `preview()` | Dry run | `preview_plan` on Full or Edit |
+| Inspect page or slide images | Use MCP or .NET | `OfficeAgent.Rendering` | Configured render tools |
+| Edit in SharePoint, Google Drive or iManage Work | Use MCP or .NET | Document provider | Configured connection |
+| Save to the original local file | `save()` | Replace | Replace on a folder connection |
+
+For Python calculation use `officeagent` 0.2+ with `officeagent-engine` 1.5+ and check `officeagent doctor --json`. Review skipped formulas and errors before using totals. Rendering needs a backend. Check exact layout in Office. Managed files require an authorised connection.
+
+[Try a managed edit on SharePoint](https://ilia-sokolov.github.io/OfficeAgent.NET/managed-edit/) · [Inspect original and proposed slide images](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/)
+
+## See the payment change in Word
+
+The client wants 45 days to pay. The document already includes a proposed interest rate change and a question about liability. Open the reviewed copy to accept or reject the new payment revision independently.
 
 ![Word showing the marked payment period and comments from two reviewers](images/payment.png)
-
-[Run the first example](recipes/tracked-changes.md) · [Open the result in Word](outputs/reviewed.docx)
-
-[Open a Colab notebook](notebooks.md) · [Try the CLI](cli.md) · [Browse runnable tasks](recipes/README.md) · [Combine Python libraries](choosing.md#combine-python-libraries) · [Install for Claude Code](skills.md#install-with-claude-code)
-
-[Install the Codex plugin](skills.md#install-with-codex) for all eight workflows or [choose one agent skill](skills.md#install-for-one-project) for your project.
-
-## Choose the right interface
-
-| Task | How to do it |
-| --- | --- |
-| Edit in place or save a copy | Open a local path in Python and use `save()` or `save_as()`. Python also accepts bytes. For SharePoint, Google Drive and iManage Work, use a configured [.NET or MCP connection](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/). |
-| Calculate Excel formulas | [Recalculate a forecast](recipes/excel-calculation.md) and check the saved total. Use `officeagent` 0.2+ with `officeagent-engine` 1.5.0 or later. Check `officeagent doctor --json` for calculation support. Use Excel for unsupported functions. |
-| Render pages and slides | Use [OfficeAgent MCP 1.5 render tools](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents) with a configured backend or the [.NET renderer](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/). Python’s `preview()` checks the edit plan. Inspect the PNGs for layout and use Office when exact pagination matters. |
 
 ## Install for Claude Code or Codex
 
@@ -58,7 +86,7 @@ Look for one replacement attributed to Legal review. [Check the installation or 
 | Review a contract | [Word tracked changes, comments and revisions](word-tracked-changes.md) | [Original](samples/services-agreement.docx) · [Full review](outputs/services-agreement-reviewed.docx) |
 | Create quotes from CSV | [Fill Word templates and repeating rows](word-templates.md) | [Template](samples/quote-template.docx) · [CSV](samples/quotes.csv) · [Quote](outputs/Q-2026-0143.docx) |
 | Update a sales presentation | [PowerPoint charts, text and slides](powerpoint.md) | [Q3 deck](samples/quarterly-review.pptx) · [Q4 deck](outputs/quarterly-review-q4.pptx) |
-| Change a pricing model | [Excel inputs, formulas and recalculation](excel.md) | [Original](samples/pricing-model.xlsx) · [Edited](outputs/pricing-model-v2.xlsx) |
+| Change a pricing model | [Excel inputs, formulas and recalculation](excel.md) | [Original](samples/pricing-model.xlsx) · [Before calculation](outputs/pricing-model-v2.xlsx) · [Calculated example](outputs/calculated.xlsx) |
 | Review AI edits before saving | [LangChain proposal and human approval](langchain.md) | [Sample contract](samples/services-agreement.docx) |
 
 ## Run locally or in a notebook
