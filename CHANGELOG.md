@@ -4,7 +4,8 @@
 
 - Preview tracked edits, JSON field fills and CSV chart updates. Write only to a new output and verify the receipt.
 - Discover supported operations, example scripts and installed versions offline.
-- Calculate supported Excel formulas with bridge 0.2. Inspect errors and skipped cells before saving. Existing bridge 0.1 engines remain usable for ordinary workflows.
+- Calculate supported Excel formulas with `officeagent-engine` 1.5.0 and bridge 0.2. Inspect errors and skipped cells before saving. Existing bridge 0.1 engines remain usable for ordinary workflows.
+- Find MCP 1.5 rendering instructions for visual review alongside Python's structural preview.
 - Install Claude Code and Codex workflows directly from GitHub and try four new Colab examples.
 
 ## 0.1.1 - Documentation and examples

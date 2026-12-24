@@ -3,7 +3,7 @@
 > OfficeAgent is an open-source Python library for AI agents editing existing Word (DOCX), PowerPoint (PPTX) and Excel (XLSX) files. Install with `pip install officeagent`. Preview changes and preserve existing review markup and templates.
 
 - [Calculate Excel formulas](https://ilia-sokolov.github.io/officeagent-python/recipes/excel-calculation/) with officeagent 0.2+ when `officeagent doctor --json` reports `calculation: true`. Require `report.complete` before relying on totals. On older versions, recalculate in Excel.
-- [Render page images](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/) using the optional .NET renderer. Python preview validates changes without drawing pages.
+- [Render page images](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents) through OfficeAgent MCP 1.5 with a configured backend. Check for `render_document` and `render_preview`, or use the optional .NET renderer. Python preview validates changes without drawing pages.
 - [Edit Office files in SharePoint, Google Drive or iManage Work](https://ilia-sokolov.github.io/OfficeAgent.NET/document-providers/) via configured .NET or MCP connections. Python works with local files and bytes.
 
 ## Downloadable Markdown

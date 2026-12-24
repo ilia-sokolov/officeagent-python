@@ -6,7 +6,7 @@ Download [pricing-model.xlsx](../samples/pricing-model.xlsx). For the native exa
 
 ## Save calculated values with the native evaluator
 
-With officeagent 0.2 and a calculation-enabled engine, use the same local evaluator as .NET. Run `officeagent doctor --json` and check that `calculation` is true. Earlier engines can still use the separate in-memory example below.
+Use `officeagent` 0.2+ with `officeagent-engine` 1.5.0 or later for the same local evaluator as .NET. Run `officeagent doctor --json` and check that `calculation` is true. Earlier engines can still use the separate in-memory example below.
 
 ```python
 import officeagent

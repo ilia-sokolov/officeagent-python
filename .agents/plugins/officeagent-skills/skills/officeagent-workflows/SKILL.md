@@ -17,7 +17,7 @@ For Word, route a requested wording change to `docx-tracked-changes`, two clean 
 
 For Excel inputs and formulas use `xlsx-cell-edit`. On officeagent 0.2+ check `formulaCalculation` in client capabilities before using `book.calculate()`. Require a complete report before using saved totals. Recalculate in Excel when support is missing or incomplete.
 
-For a page or slide image, use the optional .NET package `OfficeAgent.Rendering` if available. Inspect the image before claiming a visual check. A successful Python preview validates the planned edit.
+For page or slide images on an authorised MCP connection, check for `render_document` for the current page and `render_preview` for a proposed plan. A .NET host can use `OfficeAgent.Rendering`. Inspect the image before claiming a visual check. A successful Python preview validates the planned edit.
 
 For a deck use `pptx-template-edit` with supplied values or `excel-to-powerpoint` with a verified workbook of literal values. Check the embedded workbook and slide layout.
 
