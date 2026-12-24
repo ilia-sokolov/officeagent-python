@@ -14,6 +14,23 @@ or change a discount and check the new total. Preview the edits before saving.
 
 [Documentation](https://ilia-sokolov.github.io/officeagent-python/) · [OfficeAgent hub](https://ilia-sokolov.github.io/OfficeAgent.NET/) · [Coding agents](https://ilia-sokolov.github.io/officeagent-python/agents/) · [Python API](https://ilia-sokolov.github.io/officeagent-python/reference/python/) · [PyPI](https://pypi.org/project/officeagent/) · [Try a template in Colab](https://colab.research.google.com/github/ilia-sokolov/officeagent-python/blob/main/notebooks/fill-your-template.ipynb)
 
+## Choose by task
+
+| Task | Python | .NET | MCP |
+| --- | --- | --- | --- |
+| Edit existing DOCX, PPTX and XLSX files | Yes | Yes | Yes |
+| Track Word changes and keep comments | Yes | Yes | Yes |
+| Refresh an editable PowerPoint chart | Yes | Yes | Yes |
+| Calculate supported Excel formulas | `book.calculate()` | `OfficeAgent.Excel.Calculation` | `CalculateFormulas` on the connection |
+| Preview changes before saving | `preview()` | Dry run | `preview_plan` on Full or Edit |
+| Inspect page or slide images | Use MCP or .NET | `OfficeAgent.Rendering` | Configured render tools |
+| Edit in SharePoint, Google Drive or iManage Work | Use MCP or .NET | Document provider | Configured connection |
+| Save to the original local file | `save()` | Replace | Replace on a folder connection |
+
+For Python calculation use `officeagent` 0.2+ with `officeagent-engine` 1.5+ and check `officeagent doctor --json`. Review skipped formulas and errors before using totals. Rendering needs a backend. Check exact layout in Office. Managed files require an authorised connection.
+
+[Review both slide images](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/) · [Try a managed edit on SharePoint](https://ilia-sokolov.github.io/OfficeAgent.NET/managed-edit/) · [Download the calculated workbook](https://ilia-sokolov.github.io/officeagent-python/outputs/calculated.xlsx)
+
 ## Install for Claude Code or Codex
 
 Install `officeagent` in the Python environment your agent uses. Choose one GitHub marketplace below. No repository checkout is needed.
@@ -141,6 +158,7 @@ Shell users can use `officeagent --help`. Hosts that require MCP can use
 | Change text | Yes, tracked or direct | Yes, direct only | `set_cell` value or formula |
 | Fill named fields | Content controls, bookmarks | Shape names | No |
 | Tables | Fill, insert and remove rows and columns, merge cells | Fill, insert and remove rows and columns | Append rows to an Excel table (none with a totals row) |
+| Calculate formulas | No | No | Supported functions with `book.calculate()` |
 | Charts | No | Insert, update, replace data | No |
 | Comments | Add, reply, resolve | Add, resolve | Legacy cell notes, add and remove |
 | Tracked changes | Yes | Refused | Refused |

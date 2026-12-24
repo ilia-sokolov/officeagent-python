@@ -27,10 +27,14 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.superfences
   - tables
+  - md_in_html
   - toc:
       permalink: true
 nav:
   - Get started: README.md
+  - Choose a task: recipes/README.md
+  - Render a slide ↗: https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/
+  - Edit on managed storage ↗: https://ilia-sokolov.github.io/OfficeAgent.NET/managed-edit/
   - OfficeAgent hub: https://ilia-sokolov.github.io/OfficeAgent.NET/
   - Choosing a library: choosing.md
   - Coding agents: agents.md
@@ -45,7 +49,6 @@ nav:
       - pandas and OpenAI: integrations.md
       - LangChain approval: langchain.md
   - Recipes:
-      - All recipes: recipes/README.md
       - Track a replacement: recipes/tracked-changes.md
       - Compare DOCX drafts: recipes/compare-docx.md
       - Accept or reject: recipes/revisions.md

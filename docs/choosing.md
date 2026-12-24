@@ -19,7 +19,7 @@ Keep each file under one writer at a time. Close it before handing the saved cop
 | --- | --- | --- |
 | python-docx | [Add a tracked edit to an existing paragraph](recipes/preserve-review.md) | Earlier review history and new revision pair |
 | docxtpl | [Render the buyer, then redline the term](recipes/docxtpl-review.md) | Reject the revision and keep the rendered buyer |
-| openpyxl | [Change two cells and a formula](recipes/excel-formulas.md), then [calculate in memory](recipes/excel-calculation.md) | Formula string, number format and independent total |
+| openpyxl | [Change two cells and a formula](recipes/excel-formulas.md), then [calculate and save the total](recipes/excel-calculation.md) | Formula string, number format and independent total |
 | python-pptx | [Use existing slide IDs and placeholders](recipes/powerpoint-template.md) | Reopen the slide and check its title and subtitle |
 | pandas | Fill [Word line items](recipes/pandas-word.md) or [a PowerPoint chart](integrations.md#build-a-powerpoint-chart-from-a-pandas-dataframe) | Group membership, prices and category order |
 

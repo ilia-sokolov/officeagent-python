@@ -2,7 +2,9 @@
 
 Change the consulting days from 12 to 15 and the discount to 10%, then check that D8 moves from **18,870** to **21,438**. A formula cell can still hold an old result after an edit.
 
-Download [pricing-model.xlsx](../samples/pricing-model.xlsx). For the native example, install `officeagent` and `openpyxl`. For an older engine, use the [in-memory example](#calculate-in-memory-with-the-formulas-package).
+Install with `python -m pip install "officeagent>=0.2,<1" openpyxl`. Start with [pricing-model.xlsx](../samples/pricing-model.xlsx) in a fresh directory. Compare your result with the [calculated workbook](../outputs/calculated.xlsx). Open it with `data_only=True` and check the saved value.
+
+Run `officeagent doctor --json`. If calculation is unavailable, upgrade to a compatible engine or use the [optional in-memory calculation](#calculate-in-memory-with-the-formulas-package).
 
 ## Save calculated values with the native evaluator
 
@@ -17,6 +19,9 @@ if hasattr(officeagent.Document, "calculate") and officeagent.default_client().c
         book.set_cell("Pricing", "B2", 15)
         book.set_cell("Pricing", "C6", "Discount 10%")
         book.set_cell("Pricing", "D6", formula="-ROUND(D5*0.1,2)")
+        preview = book.preview()
+        if not preview["isValid"]:
+            raise ValueError(preview["errors"])
         calculation = book.calculate()
         if not calculation.complete:
             raise ValueError(calculation.reason, calculation.circular_reference,
@@ -71,10 +76,10 @@ print("Calculated D8", total)
 
 ## Check the in-memory result
 
-[Download the edited file](../outputs/forecast.xlsx). The stored D8 can still be 18,870. The new subtotal of 19,850 less 10% discount, plus 20% tax, gives **21,438**. No updated cache is saved by this calculation. A downstream reader using `data_only=True` still needs a recalculated file.
+[Download the fallback workbook with stale cached values](../outputs/forecast.xlsx). The stored D8 can still be 18,870. The new subtotal of 19,850 less 10% discount, plus 20% tax, gives **21,438**. No updated cache is saved by this calculation. A downstream reader using `data_only=True` still needs a recalculated file.
 
 ## When you need the values saved
 
-For supported formulas, the [OfficeAgent .NET evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) or an MCP connection configured with `CalculateFormulas` can write the calculated results during an edit. Require a calculation report and check errors and skipped cells before relying on it. If the evaluator cannot cover your functions, recalculate and save in Excel. Check external links and macros separately.
+Use [native Python calculation](#save-calculated-values-with-the-native-evaluator) to save the calculated workbook. The [OfficeAgent .NET evaluator](https://ilia-sokolov.github.io/OfficeAgent.NET/excel/#formula-calculation) or an MCP connection configured with `CalculateFormulas` can write the calculated results during an edit. Require a calculation report and check errors and skipped cells before relying on it. If the evaluator cannot cover your functions, recalculate and save in Excel. Check external links and macros separately.
 
 [Inspect the expression and number format](excel-formulas.md) · [Check the original pricing model](../excel.md)

@@ -20,6 +20,10 @@ with officeagent.open("quarterly-review.pptx") as deck:
     deck.save_as("updated.pptx")
 ```
 
+## Inspect slide 3 before saving
+
+[Run the MCP rendering example](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/) on the original sample. It uses the same series and returns page images for the original and proposed slide. Check the Q4 labels, chart bounds and legend. Python `preview()` validates the plan without drawing slides. For a registered deck, [keep the edit on its connection](https://ilia-sokolov.github.io/OfficeAgent.NET/managed-edit/).
+
 ## Check the result
 
 Open the [updated deck](../outputs/updated.pptx) and check Q4 via Edit Data. On a larger deck, select a chart by its inspected path. Scatter, bubble, surface and stock charts are unsupported. [Update the entire presentation](../powerpoint.md).

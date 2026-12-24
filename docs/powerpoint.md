@@ -1,5 +1,7 @@
 # Update a PowerPoint deck from Python
 
+[Update a native chart](recipes/powerpoint-chart.md) · [Inspect slide 3 before saving](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/)
+
 The quarter has closed. Your client expects the same deck with a new revenue series and a slide
 of next steps. Update the chart and its embedded data, then save a separate copy.
 

@@ -1,6 +1,6 @@
 ---
 name: pptx-template-edit
-description: Edit a PPTX template in Python with OfficeAgent. Fill named slide placeholders, change presentation titles or update native PowerPoint chart data while keeping the deck layout. Use excel-to-powerpoint for workbook inputs.
+description: Edit a PowerPoint template or native chart with OfficeAgent. Fill slide fields, verify the embedded workbook and check slide layout with available rendering tools. Use excel-to-powerpoint for workbook inputs.
 ---
 
 # PowerPoint template edits
@@ -30,6 +30,10 @@ Read the JSON preview and compare it with the requested changes. Stop here for a
 The script reopens the file and checks its hash against the receipt. Reopen the copy and check slide count and text. Inspect the chart and its embedded workbook via Edit Data in PowerPoint. For the example expect three slides, a Q4 Client Review title, and a fourth category with Revenue 52.5 and Target 52. Check that the labels fit.
 
 [Example input](assets/quarterly-review.pptx) · [Expected output](assets/expected.pptx)
+
+## Check the layout
+
+For visual inspection on an authorised connection, check for `render_document` and `render_preview`. Compare the original slide and proposed layout for clipped labels, legend overlap and chart bounds. A Python preview only checks the plan.
 
 ## Recover safely
 

@@ -31,3 +31,44 @@ def test_context7_sources():
             for parent in page.relative_to(ROOT).parents:
                 assert parent.name not in config["excludeFolders"]
                 assert parent.as_posix() not in config["excludeFolders"]
+
+
+def test_feature_routes_and_public_downloads():
+    from xml.etree import ElementTree as ET
+    from zipfile import ZipFile
+
+    docs = ROOT / "docs"
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    home = (docs / "README.md").read_text(encoding="utf-8")
+    table = readme.split("## Choose by task\n\n")[1].split("\n\n[")[0]
+    assert table in home and "book.calculate()" in table and "OfficeAgent.Rendering" in table
+    for page in [readme, home, (docs / "llms.txt").read_text(encoding="utf-8")]:
+        assert "OfficeAgent.NET/visual-review/" in page
+        assert "OfficeAgent.NET/managed-edit/" in page
+
+    entries = json.loads((docs / "recipes/tasks.json").read_text(encoding="utf-8"))["tasks"]
+    native, = (task for task in entries if task["task"] == "excel-calculation")
+    fallback = native["fallback"]
+    assert native["requirements"] == ["officeagent>=0.2,<1", "openpyxl"]
+    assert "formulas==1.3.4" in fallback["requirements"]
+    for entry, name, total in [(native, "calculated.xlsx", 21438), (fallback, "forecast.xlsx", 18870)]:
+        assert entry["outputs"] == ["../outputs/" + name]
+        snippet, = entry["python"]
+        assert f'book.save_as("{name}")' in snippet
+        with ZipFile(docs / "outputs" / name) as package:
+            sheet = ET.fromstring(package.read("xl/worksheets/sheet1.xml"))
+            assert float(sheet.find(".//{*}c[@r='D8']/{*}v").text) == total
+            assert float(sheet.find(".//{*}c[@r='B2']/{*}v").text) == 15
+            assert "ROUND" in sheet.find(".//{*}c[@r='D6']/{*}f").text
+
+
+def test_bridge_and_skill_discovery():
+    contract = json.loads((ROOT / "contract/library-contract.json").read_text(encoding="utf-8"))
+    assert contract["protocol"]["start"] == "officeagent-mcp --bridge --contract=0.2"
+    assert "calculate" in contract["operations"]
+    for name, term in [("xlsx-cell-edit", "Calculate supported Excel formulas"),
+                       ("pptx-template-edit", "rendering"), ("docx-tracked-changes", "rendering")]:
+        text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert term in text.splitlines()[2]
+        if term == "rendering":
+            assert "render_preview" in text and "render_document" in text

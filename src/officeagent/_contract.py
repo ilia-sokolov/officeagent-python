@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Literal, Optional, TypedDict
 
 CONTRACT_VERSION = '0.2.0'
-CONTRACT_SHA256 = '217039b55e386fd08c8adbc10dd1b3658f591b0cd6f316bdba690a41c9336edc'
+CONTRACT_SHA256 = '71361ae3cd425260fece4a25a5d1e49384b25d650c2b967b1427c1509870cdff'
 
 # Each operation: (required params, every param).
 OPERATIONS: Dict[str, tuple] = {

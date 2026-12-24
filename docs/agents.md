@@ -8,6 +8,8 @@ For Office files on SharePoint, Google Drive or iManage Work, use the authorised
 
 For a visual review, check whether the host offers [OfficeAgent MCP 1.5 render tools](https://ilia-sokolov.github.io/OfficeAgent.NET/rendering/#render-tools-for-agents). Use `render_document` for the current page or slide. For a plan on the same connection, use `render_preview` with `pages="changed"` to inspect the proposed layout without saving. Check the returned images for clipped text, missing labels and split tables. If the tools are absent, use the .NET renderer or review the copy in Office. Keep files on their authorised connection.
 
+[Run a chart preview with slide images](https://ilia-sokolov.github.io/OfficeAgent.NET/visual-review/) · [Verify an approved edit on SharePoint](https://ilia-sokolov.github.io/OfficeAgent.NET/managed-edit/)
+
 For input files, dependencies and verification steps, read the [JSON task index](recipes/tasks.json). Local paths are relative to the index. Each entry also links to the raw Markdown.
 
 For repeat work, [install the Claude Code plugin](skills.md#install-with-claude-code), [install the Codex plugin](skills.md#install-with-codex) or [choose a project skill](skills.md#install-for-one-project). Each task includes a standalone preview script and sample files. For direct use without a skill, choose the matching recipe below.

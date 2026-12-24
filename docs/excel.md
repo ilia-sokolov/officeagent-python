@@ -3,7 +3,7 @@
 Sales changed the consulting days and discount. Update the inputs, revise the discount
 formula and leave a note for the next person who opens the model.
 
-[Original workbook](samples/pricing-model.xlsx) · [Edited workbook before recalculation](outputs/pricing-model-v2.xlsx) · [Short recipe](recipes/excel-formulas.md)
+[Original workbook](samples/pricing-model.xlsx) · [Edited workbook before recalculation](outputs/pricing-model-v2.xlsx) · [Calculated forecast](outputs/calculated.xlsx) · [Short recipe](recipes/excel-formulas.md)
 
 ```bash
 pip install officeagent

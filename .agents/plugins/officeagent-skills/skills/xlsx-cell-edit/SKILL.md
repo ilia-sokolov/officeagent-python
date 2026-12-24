@@ -1,6 +1,6 @@
 ---
 name: xlsx-cell-edit
-description: Edit an existing XLSX spreadsheet in Python with OfficeAgent. Change workbook inputs, update Excel formulas and check the stored formula before recalculation. Use for targeted cell edits in pricing models and budgets.
+description: Edit XLSX inputs and formulas in Python with OfficeAgent. Calculate supported Excel formulas, inspect errors and verify saved totals in pricing models and budgets.
 ---
 
 # Excel cell edits

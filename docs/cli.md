@@ -65,6 +65,8 @@ officeagent calculate pricing-model.xlsx -o calculated.xlsx --json
 
 The CLI refuses to save incomplete results. Check the error details for skipped cells, formula errors or circular references. Earlier engines report `calculation-unavailable`. [Calculate in Python and verify the saved value](recipes/excel-calculation.md).
 
+To compare a real change, [download the edited forecast with stale caches](outputs/forecast.xlsx). Run `officeagent calculate forecast.xlsx -o checked.xlsx --json` in a clean folder and check `Pricing!D8` in the saved workbook for **21,438**. See the [native example](recipes/excel-calculation.md) for the corresponding Python check. The original 0.2.0 wheel bundled the fallback download under `outputs`. Use the [current task index](recipes/tasks.json) for the separate native and fallback outputs.
+
 ## Output and errors
 
 The four shortcuts above preview by default. Supply `-o` with a fresh name to save a copy. The `verified` field checks the saved file hash against the engine receipt. Inspect the content separately. Each invocation reads the current input again.
